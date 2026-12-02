@@ -186,7 +186,7 @@ export function processTurnGlobalMarkets(
       const priceAnchor = (MARKET_ANCHORS.price[pKey] || 3000) * m.priceIndex;
       const priceScore = sCurve(priceZAREquivalent, priceAnchor, false);
 
-      const debtorDays = mDec?.debtorDays?.[pKey] ?? (m.isHome ? (decisions.finance.debtorsDays[pKey] || 30) : m.debtorDaysDefault);
+      const debtorDays = mDec?.debtorDays?.[pKey] ?? (m.isHome ? (decisions.finance.debtorsDays[pKey] ?? 30) : m.debtorDaysDefault);
       const termsScore = sCurve(debtorDays, MARKET_ANCHORS.paymentTerms, true);
 
       const features = (team.features?.[pKey] || 0) + (decisions.operations.rdSplits?.[pKey] || 0);
@@ -536,7 +536,7 @@ export function processTurnGlobalMarkets(
   const netCashFlow = operatingCashFlow + investingCashFlow + financingCashFlow;
   const closingCash = team.cashBalance + netCashFlow;
 
-  const closingEquity = (team.shareholdersEquity || 341050070) + netProfit - (prevBreached ? 0 : decisions.finance.dividends);
+  const closingEquity = (team.shareholdersEquity ?? 341050070) + netProfit - (prevBreached ? 0 : decisions.finance.dividends);
 
   // 13. Covenants Testing (§7)
   const netDebt = closingDebt + Math.max(0, -closingCash);
@@ -841,9 +841,9 @@ export function processTurnGlobalMarkets(
       net: netCashFlow
     },
     debtorDays: {
-      techbook: decisions.finance.debtorsDays.techbook || 30,
-      zroid: decisions.finance.debtorsDays.zroid || 30,
-      itab: decisions.finance.debtorsDays.itab || 30
+      techbook: decisions.finance.debtorsDays.techbook ?? 30,
+      zroid: decisions.finance.debtorsDays.zroid ?? 30,
+      itab: decisions.finance.debtorsDays.itab ?? 30
     },
     creditorDays: 45,
     interestCoverage: interestCover,

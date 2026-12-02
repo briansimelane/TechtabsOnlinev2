@@ -1,6 +1,9 @@
+import CONFIG from '../resources/config.json';
 import { Team, ProductId, HRRole, TrainingLevel, TurnDecisions, ALPOpportunityMarketResult, PeriodALPOpportunities, ZenAuctionState, ZenOpportunityResult, ZenBuyerBreakdown } from '../types';
 import { INITIAL_DECISIONS, STORE_COSTS, SUPPLIER_METRICS, FINANCE_CONSTANTS, getMarketSize, getActiveClassIsALP, COMPONENT_COSTS, FINISHED_GOODS_COSTS, ZEN_TRANSFER_COSTS, ZEN_RESERVE_PRICE, MAX_RETAIL_PRICES } from '../constants';
 import { computeMarketShareBackModel, getScaledProduction, getDecisionsForTeamPeriod } from './marketShareBackModel';
+
+const TRAINING_PROGRAMS = (CONFIG as any).training_programs || {};
 
 export function didTeamEnterBotswanaInPeriod(team: Team, period: number): boolean {
   const rec = team.history?.[period] || (team.history as any)?.[String(period)];
@@ -255,10 +258,10 @@ export function computeIndustryPerformance(
 
     // Direct Labor Cost per unit calculation
     const totalProdUnits = (dec.operations?.production?.techbook || 0) + (dec.operations?.production?.zroid || 0) + (dec.operations?.production?.itab || 0);
-    const techCount = (t.staffCounts?.technicians || 150) + (dec.hr?.hiring?.technicians || 0);
-    const semiCount = (t.staffCounts?.semiSkilled || 200) + (dec.hr?.hiring?.semiSkilled || 0);
-    const techSalary = dec.hr?.salaries?.technicians || 38000;
-    const semiSalary = dec.hr?.salaries?.semiSkilled || 30000;
+    const techCount = Math.max(0, (t.staffCounts?.technicians ?? 28) + (dec.hr?.hiring?.technicians || 0));
+    const semiCount = Math.max(0, (t.staffCounts?.semiSkilled ?? 37) + (dec.hr?.hiring?.semiSkilled || 0));
+    const techSalary = dec.hr?.salaries?.technicians ?? 38000;
+    const semiSalary = dec.hr?.salaries?.semiSkilled ?? 30000;
     const totalProdStaffCost = (techCount * techSalary + semiCount * semiSalary) * 8;
     const laborCostPerUnit = totalProdUnits > 0 ? (totalProdStaffCost / totalProdUnits) : 350;
 
@@ -306,7 +309,7 @@ export function computeIndustryPerformance(
 
     // 2. Dynamic Store Costs (Running + Opening/Closing)
     const openCloseStores = dec.marketing?.openCloseStores ?? 0;
-    const finalStoreCount = Math.max(0, (t.storeCount || 5) + openCloseStores);
+    const finalStoreCount = Math.max(0, (t.storeCount ?? 5) + openCloseStores);
     const storeRunCost = finalStoreCount * STORE_COSTS.running;
     const storeTransCost = openCloseStores > 0 
       ? openCloseStores * STORE_COSTS.opening 
@@ -324,7 +327,6 @@ export function computeIndustryPerformance(
     const hrRoles: HRRole[] = ['engineers', 'technicians', 'semiSkilled', 'adminSales', 'customerService'];
     const baseStaffCounts: Record<HRRole, number> = { engineers: 22, technicians: 28, semiSkilled: 37, adminSales: 29, customerService: 58 };
     const baseSalaries: Record<HRRole, number> = { engineers: 55000, technicians: 38000, semiSkilled: 30000, adminSales: 20000, customerService: 9250 };
-    const trainingCosts: Record<string, number> = { None: 0, Basic: 5000, Advanced: 15000, Specialized: 30000 };
 
     const staffCountsMap: Record<HRRole, number> = { engineers: 0, technicians: 0, semiSkilled: 0, adminSales: 0, customerService: 0 };
     const trainingLevelsMap: Record<HRRole, TrainingLevel> = { engineers: 'None', technicians: 'None', semiSkilled: 'None', adminSales: 'None', customerService: 'None' };
@@ -333,10 +335,10 @@ export function computeIndustryPerformance(
     hrRoles.forEach(r => {
       const count = (typeof closedPeriodStaff?.[r] === 'number' && Number.isFinite(closedPeriodStaff[r]))
         ? closedPeriodStaff[r]
-        : (t.staffCounts?.[r] ?? baseStaffCounts[r] ?? 0) + (dec.hr?.hiring?.[r] ?? 0);
+        : Math.max(0, (t.staffCounts?.[r] ?? baseStaffCounts[r] ?? 0) + (dec.hr?.hiring?.[r] ?? 0));
       const monthlySalary = dec.hr?.salaries?.[r] ?? baseSalaries[r] ?? 0;
       const trainingLevel = dec.hr?.trainingLevels?.[r] ?? 'None';
-      const trCostPer = trainingCosts[trainingLevel] || 0;
+      const trCostPer = TRAINING_PROGRAMS[trainingLevel]?.cost_per_employee ?? (trainingLevel === 'Basic' ? 9600 : trainingLevel === 'Moderate' ? 32000 : trainingLevel === 'Advanced' ? 48000 : 0);
 
       staffCountsMap[r] = count;
       trainingLevelsMap[r] = trainingLevel;
@@ -376,8 +378,8 @@ export function computeIndustryPerformance(
 
     const ebitda = grossProfit - maxRevenuePenalty - totalOpEx;
     const depr = 1535965;
-    const forecastedLongTermDebt = Math.max(0, (t.longTermDebt || 50000000) + (dec.finance?.debtChange || 0));
-    const startCash = t.cashBalance || 0;
+    const forecastedLongTermDebt = Math.max(0, (t.longTermDebt ?? 0) + (dec.finance?.debtChange || 0));
+    const startCash = t.cashBalance ?? 0;
     const overdraftInterest = startCash < 0 ? Math.round(Math.abs(startCash) * (FINANCE_CONSTANTS?.overdraftInterestRate || 0.15)) : 0;
     const debtInterest = forecastedLongTermDebt > 0 ? Math.round(forecastedLongTermDebt * (FINANCE_CONSTANTS?.interestRate || 0.065)) : 0;
     const finCharges = debtInterest + overdraftInterest;
@@ -522,7 +524,7 @@ export function computeIndustryPerformance(
     const npMargin = totalRev > 0 ? (netProfit / totalRev) * 100 : 0;
 
     // Balance Sheet Equity & ROE
-    const openEq = t.shareholdersEquity || 286564937;
+    const openEq = t.shareholdersEquity ?? 341050070;
     const equityChange = dec.finance?.equityChange || 0;
     const dividends = dec.finance?.dividends || 0;
     const equity = openEq + equityChange - dividends + netProfit;

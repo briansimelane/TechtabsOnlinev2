@@ -9,6 +9,7 @@ import {
 } from 'recharts';
 import { formatCurrency, formatNumber, formatPercent } from '../utils/numberFormat';
 import { computeIndustryPerformance, getSupplierComponentCost } from '../utils/industryPerformance';
+import { computeFinancialForecast } from '../utils/financialForecast';
 import { processTurn } from '../utils/SimulationEngine';
 import { getDecisionsForTeamPeriod, computeTeamPeriodBalanceSheet } from '../utils/marketShareBackModel';
 import { getEdition } from '../utils/editions';
@@ -196,244 +197,7 @@ const FinancialReports: React.FC = () => {
       }
     }
 
-    const currentPeriod = currentTeam.currentPeriod;
-
-    // Helper to get available inventory for sale
-    const getAvailableInventory = (productId: ProductId) => {
-      const opening = Number(currentTeam.inventory[productId]) || 0;
-      const production = Number(decisions.operations.production[productId]) || 0;
-      const reqFG = Number(decisions.operations.reqFinishedGoods?.[productId]) || 0;
-      const allocFG = (Object.values(decisions.procurement.supplierAllocation[productId] || {}) as { finishedGoods?: number }[]).reduce(
-        (sum: number, alloc) => sum + (Number(alloc?.finishedGoods) || 0),
-        0
-      );
-      const purchased = Math.max(reqFG, allocFG);
-      return opening + production + purchased;
-    };
-
-    // 1. Revenue & COGS
-    const revenueByProduct: Record<ProductId, number> = { techbook: 0, zroid: 0, itab: 0 };
-    let totalRevenue = 0;
-    
-    // Production Staff Costs (Technicians & Semi-skilled)
-    let productionPayroll = 0;
-    const techCount = (currentTeam.staffCounts?.technicians || 0) + (decisions.hr.hiring.technicians || 0);
-    const techSalary = decisions.hr.salaries.technicians || 0;
-    productionPayroll += techCount * techSalary * 8;
-
-    const semiCount = (currentTeam.staffCounts?.semiSkilled || 0) + (decisions.hr.hiring.semiSkilled || 0);
-    const semiSalary = decisions.hr.salaries.semiSkilled || 0;
-    productionPayroll += semiCount * semiSalary * 8;
-
-    const totalProdUnitsPlanned = (decisions.operations.production.techbook || 0) + 
-                                  (decisions.operations.production.zroid || 0) + 
-                                  (decisions.operations.production.itab || 0);
-
-    const laborCostPerUnit = totalProdUnitsPlanned > 0 ? (productionPayroll / totalProdUnitsPlanned) : 350;
-
-    const cogsByProduct: Record<ProductId, number> = { techbook: 0, zroid: 0, itab: 0 };
-    let totalCogs = 0;
-
-    PRODUCTS.forEach(p => {
-      const price = decisions.marketing.prices[p.id] || 0;
-      const share = (decisions.marketing.forecastedMarketShare[p.id] || 0) / 100;
-      const totalMarketSize = getMarketSize(p.id, currentPeriod);
-      const demandUnits = Math.round(totalMarketSize * share);
-      const availableUnits = getAvailableInventory(p.id);
-      const salesUnits = Math.min(demandUnits, availableUnits);
-
-      const prodRev = salesUnits * price;
-      revenueByProduct[p.id] = prodRev;
-      totalRevenue += prodRev;
-
-      // Calculate component cost based on procurement allocation
-      let componentCost = p.id === 'techbook' ? 1200 : (p.id === 'zroid' ? 1400 : 1000);
-      const alloc = decisions.procurement.supplierAllocation[p.id] || {};
-      let totalAllocComponents = 0;
-      let totalAllocCost = 0;
-
-      Object.entries(alloc).forEach(([supId, val]: [string, any]) => {
-        if (val && val.components > 0) {
-          const supPrice = getSupplierComponentCost(p.id, supId, decisions);
-          totalAllocCost += supPrice * val.components;
-          totalAllocComponents += val.components;
-        }
-      });
-
-      if (totalAllocComponents > 0) {
-        componentCost = totalAllocCost / totalAllocComponents;
-      }
-
-      const unitCogs = componentCost + laborCostPerUnit;
-      const prodCogs = salesUnits * unitCogs;
-      cogsByProduct[p.id] = prodCogs;
-      totalCogs += prodCogs;
-    });
-
-    const grossProfitTotal = totalRevenue - totalCogs;
-    const grossProfitByProduct: Record<ProductId, number> = {
-      techbook: revenueByProduct.techbook - cogsByProduct.techbook,
-      zroid: revenueByProduct.zroid - cogsByProduct.zroid,
-      itab: revenueByProduct.itab - cogsByProduct.itab,
-    };
-
-    // 2. Opex
-    const marketingOpex = decisions.marketing.advertisingBudget || 0;
-
-    const openingStores = currentTeam.storeCount || 0;
-    const netStoreChange = decisions.marketing.openCloseStores || 0;
-    const totalStores = Math.max(0, openingStores + netStoreChange);
-    const storeRunCost = totalStores * STORE_COSTS.running;
-    const storeTransCost = netStoreChange > 0 
-      ? netStoreChange * STORE_COSTS.opening 
-      : (netStoreChange < 0 ? Math.abs(netStoreChange) * STORE_COSTS.closing : 0);
-    const storeOpex = storeRunCost + storeTransCost;
-
-    const agentCommissionOpex = Math.round(totalRevenue * 0.52 * (decisions.marketing.agentCommission || 0));
-
-    // Non-production payroll (Engineers, Admin, CS)
-    let nonProdPayroll = 0;
-
-    const engCount = (currentTeam.staffCounts?.engineers || 0) + (decisions.hr.hiring.engineers || 0);
-    nonProdPayroll += engCount * (decisions.hr.salaries.engineers || 0) * 8;
-
-    const adminCount = (currentTeam.staffCounts?.adminSales || 0) + (decisions.hr.hiring.adminSales || 0);
-    nonProdPayroll += adminCount * (decisions.hr.salaries.adminSales || 0) * 8;
-
-    const csCount = (currentTeam.staffCounts?.customerService || 0) + (decisions.hr.hiring.customerService || 0);
-    nonProdPayroll += csCount * (decisions.hr.salaries.customerService || 0) * 8;
-
-    const trainingCosts: Record<string, number> = { None: 0, Basic: 5000, Advanced: 15000, Specialized: 30000 };
-    let trainingOpex = 0;
-    (['engineers', 'technicians', 'semiSkilled', 'adminSales', 'customerService'] as const).forEach(r => {
-      const count = (currentTeam.staffCounts?.[r] || 0) + (decisions.hr.hiring?.[r] || 0);
-      const level = decisions.hr?.trainingLevels?.[r] || 'None';
-      trainingOpex += count * (trainingCosts[level] || 0);
-    });
-    const rdOpex = decisions.operations.rdBudget || 0;
-
-    const subtotalOpex = marketingOpex + storeOpex + agentCommissionOpex + nonProdPayroll + trainingOpex + rdOpex;
-    const otherOpex = subtotalOpex * 0.0797;
-    const totalOpex = subtotalOpex + otherOpex;
-
-    const opexBreakdown = {
-      marketing: marketingOpex,
-      store: storeOpex,
-      agents: agentCommissionOpex,
-      payroll: nonProdPayroll,
-      training: trainingOpex,
-      rd: rdOpex,
-      other: otherOpex,
-      total: totalOpex
-    };
-
-    const ebitda = grossProfitTotal - totalOpex;
-
-    // Depreciation
-    const currentFixedAssets = actuals.balanceSheet.fixedAssets;
-    const capacityExpansionCost = calculateCapacityExpansionCost(decisions.operations.capacityChange);
-    const storeOpeningCapEx = Math.max(0, decisions.marketing.openCloseStores) * STORE_COSTS.opening;
-    const totalCapEx = capacityExpansionCost + storeOpeningCapEx;
-    const newFixedAssetsBase = currentFixedAssets + totalCapEx;
-    const depreciation = newFixedAssetsBase * 0.05;
-    const fixedAssets = newFixedAssetsBase - depreciation;
-
-    // Debt & Interest
-    const currentDebt = actuals.balanceSheet.longTermDebt;
-    const debtChange = decisions.finance.debtChange || 0;
-    const longTermDebt = Math.max(0, currentDebt + debtChange);
-    const interest = longTermDebt * FINANCE_CONSTANTS.interestRate;
-
-    const ebt = ebitda - depreciation - interest;
-    const tax = ebt > 0 ? ebt * FINANCE_CONSTANTS.taxRate : 0;
-    const netProfit = ebt - tax;
-
-    // Balance Sheet Items
-    const openingEquity = actuals.balanceSheet.equity;
-    const equityChange = decisions.finance.equityChange || 0;
-    const endingEquity = openingEquity + equityChange + netProfit;
-
-    let receivables = 0;
-    PRODUCTS.forEach(p => {
-      const pRev = revenueByProduct[p.id];
-      const pDays = decisions.finance.debtorsDays[p.id] || 30;
-      receivables += pRev * (pDays / 365);
-    });
-
-    let totalRawComponentsCount = 0;
-    PRODUCTS.forEach(p => {
-      const plannedProd = decisions.operations.production[p.id] || 0;
-      const alloc = decisions.procurement.supplierAllocation[p.id] || {};
-      Object.values(alloc).forEach((val: any) => {
-        if (val && val.components > 0) {
-          totalRawComponentsCount += val.components;
-        }
-      });
-    });
-    const estimatedRawMaterialsVal = totalRawComponentsCount * 1200;
-
-    let totalFGCount = 0;
-    PRODUCTS.forEach(p => {
-      const alloc = decisions.procurement.supplierAllocation[p.id] || {};
-      Object.values(alloc).forEach((val: any) => {
-        if (val && val.finishedGoods > 0) {
-          totalFGCount += val.finishedGoods;
-        }
-      });
-    });
-    const estimatedFGVal = totalFGCount * 2500;
-    const inventoryValue = estimatedRawMaterialsVal + estimatedFGVal;
-
-    const totalAssets = fixedAssets + receivables + inventoryValue; 
-    const currentLiabilities = Math.max(0, totalAssets - (endingEquity + longTermDebt));
-
-    // Cash Flow & Ending Cash
-    const operatingCashFlow = netProfit + depreciation;
-    const investingCashFlow = totalCapEx === 0 ? 0 : -totalCapEx;
-    const financingCashFlow = debtChange + equityChange;
-    const netCashFlow = operatingCashFlow + investingCashFlow + financingCashFlow;
-
-    const openingCash = actuals.balanceSheet.cash;
-    const endingCash = openingCash + netCashFlow;
-
-    return {
-        revenue: {
-            total: totalRevenue,
-            byProduct: revenueByProduct
-        },
-        cogs: {
-            total: totalCogs,
-            byProduct: cogsByProduct
-        },
-        grossProfit: {
-            total: grossProfitTotal,
-            byProduct: grossProfitByProduct
-        },
-        opex: opexBreakdown,
-        ebitda,
-        depreciation,
-        interest,
-        ebt,
-        tax,
-        netProfit,
-        balanceSheet: {
-            cash: endingCash,
-            receivables,
-            inventory: inventoryValue,
-            fixedAssets,
-            totalAssets,
-            equity: endingEquity,
-            longTermDebt,
-            currentLiabilities,
-            totalLiabilitiesAndEquity: endingEquity + longTermDebt + currentLiabilities
-        },
-        cashFlow: {
-            operating: operatingCashFlow,
-            investing: investingCashFlow,
-            financing: financingCashFlow,
-            net: netCashFlow
-        }
-    };
+    return computeFinancialForecast(currentTeam, decisions, actuals);
   }, [decisions, currentTeam, actuals, isGlobalMarkets, edition]);
 
   return (
@@ -1276,6 +1040,13 @@ const FinancialReports: React.FC = () => {
                                    <td className="py-1.5 px-3 text-right font-mono">{formatCurrency(forecast.netProfit)}</td>
                                    <td className="py-1.5 px-3 text-right font-mono text-slate-400">{formatCurrency(actuals.netProfit)}</td>
                                </tr>
+                               {((decisions.finance.equityChange || 0) - (decisions.finance.dividends || 0)) !== 0 && (
+                                 <tr>
+                                     <td className="py-1.5 px-6 text-slate-600">- Equity Raised / (Retired) &amp; Dividends</td>
+                                     <td className="py-1.5 px-3 text-right font-mono">{formatCurrency((decisions.finance.equityChange || 0) - (decisions.finance.dividends || 0))}</td>
+                                     <td className="py-1.5 px-3 text-right font-mono text-slate-400">—</td>
+                                 </tr>
+                               )}
                                <tr className="font-semibold bg-emerald-50/50 text-emerald-950">
                                    <td className="py-2 px-3">Total Shareholders' Equity</td>
                                    <td className="py-2 px-3 text-right font-mono font-bold text-emerald-700">{formatCurrency(forecast.balanceSheet.equity)}</td>
@@ -1325,7 +1096,7 @@ const FinancialReports: React.FC = () => {
                       </thead>
                       <tbody className="divide-y divide-slate-100 font-mono">
                           <tr>
-                              <td className="py-2 px-4 font-sans text-slate-700">Cash Flow from Operating Activities (Net Profit + Depr)</td>
+                              <td className="py-2 px-4 font-sans text-slate-700">Cash Flow from Operating Activities (incl. Working Capital)</td>
                               <td className="py-2 px-4 text-right font-bold text-slate-900">{formatCurrency(forecast.cashFlow.operating)}</td>
                           </tr>
                           <tr>

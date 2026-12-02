@@ -203,7 +203,7 @@ export const processTurn = (
         const sPrice = sCurve(decisions.marketing.prices[p.id], MARKET_ANCHORS.price[p.name.toLowerCase()] || MARKET_ANCHORS.price[p.id], false);
         
         // Payment terms (Finance Debtors Days as proxy)
-        const terms = decisions.finance.debtorsDays[p.id] || 30;
+        const terms = decisions.finance.debtorsDays[p.id] ?? 30;
         const sTerms = sCurve(terms, MARKET_ANCHORS.paymentTerms, true); // Longer terms = better for customer
 
         // Innovation (Based on R&D Spend relative to baseline)
@@ -436,7 +436,8 @@ export const processTurn = (
 
     const ebitda = grossProfit - maxRevenuePenalty - totalOpex;
     const depreciation = 1535965;
-    const longTermDebtInterest = (team.longTermDebt || 0) * FINANCE_CONSTANTS.interestRate;
+    const closingLongTermDebt = Math.max(0, (team.longTermDebt ?? 0) + (decisions.finance.debtChange || 0));
+    const longTermDebtInterest = closingLongTermDebt * FINANCE_CONSTANTS.interestRate;
     const overdraftInterest = team.cashBalance < 0 ? Math.abs(team.cashBalance) * (FINANCE_CONSTANTS.overdraftInterestRate || 0.15) : 0;
     const interest = longTermDebtInterest + overdraftInterest;
     const ebt = ebitda - depreciation - interest;
@@ -454,7 +455,7 @@ export const processTurn = (
     let collectedCashFromSales = 0;
     PRODUCTS.forEach(p => {
         const revenue = revenueByProduct[p.id] || 0;
-        const termDays = decisions.finance.debtorsDays[p.id] || ((CONFIG as any).decision_categories?.finance?.decisions?.customer_payment_terms?.products?.[p.name]?.default) || 30;
+        const termDays = decisions.finance.debtorsDays[p.id] ?? ((CONFIG as any).decision_categories?.finance?.decisions?.customer_payment_terms?.products?.[p.name]?.default) ?? 30;
         const termKey = `${termDays}_days`;
         const productTiming = (CONFIG as any).payment_timing_factors?.[p.name] || {};
         const collectionRate = productTiming?.[termKey]?.base_quarter ?? productTiming?.[termKey]?.collection_pattern?.[0] ?? 1.0;
@@ -484,7 +485,7 @@ export const processTurn = (
     const productionCost = (Object.keys(scaledProduction) as ProductId[]).reduce((s, pid) => s + (scaledProduction[pid] * (720 + laborCostPerUnit)), 0);
     const endInventoryValue = Math.max(0, startInventoryValue + productionCost + totalComponentCost + totalFGCost - totalCOGS);
     const endCreditors = Math.max(0, startCreditors + totalComponentCost + totalFGCost - purchasesPaidThisPeriod);
-    const endDebt = startDebt + debtChange;
+    const endDebt = Math.max(0, startDebt + debtChange);
     const endEquity = startEquity + netProfit + equityChange - dividends;
 
     // Reconciled cash balance (makes balance sheet check net to 0)
@@ -492,7 +493,7 @@ export const processTurn = (
 
     const netCashFlow = endCash - startCash;
     const investingCashFlow = capeX === 0 ? 0 : -capeX;
-    const financingCashFlow = debtChange + equityChange;
+    const financingCashFlow = debtChange + equityChange - dividends;
     const operatingCashFlow = netCashFlow - investingCashFlow - financingCashFlow;
     
     // Update Inventory Counts
@@ -776,9 +777,9 @@ export const processTurn = (
             net: netCashFlow
         },
         debtorDays: {
-            techbook: decisions.finance.debtorsDays.techbook || 30,
-            zroid: decisions.finance.debtorsDays.zroid || 30,
-            itab: decisions.finance.debtorsDays.itab || 30
+            techbook: decisions.finance.debtorsDays.techbook ?? 30,
+            zroid: decisions.finance.debtorsDays.zroid ?? 30,
+            itab: decisions.finance.debtorsDays.itab ?? 30
         },
         creditorDays: avgCreditorDays,
         interestCoverage,

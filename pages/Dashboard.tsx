@@ -258,8 +258,10 @@ const Dashboard: React.FC = () => {
   const storeCosts = (finalStoreCount * STORE_COSTS.running) + 
                      (decisions.marketing.openCloseStores > 0 ? decisions.marketing.openCloseStores * STORE_COSTS.opening : 0);
 
-  const interestRate = endingDebt => endingDebt > 0 ? FINANCE_CONSTANTS.interestRate : 0.0;
-  const financeCosts = currentTeam.longTermDebt * interestRate(currentTeam.longTermDebt);
+  const forecastedLongTermDebt = Math.max(0, (currentTeam.longTermDebt ?? 0) + (decisions.finance.debtChange || 0));
+  const debtInterest = forecastedLongTermDebt * FINANCE_CONSTANTS.interestRate;
+  const overdraftInterest = currentTeam.cashBalance < 0 ? Math.abs(currentTeam.cashBalance) * (FINANCE_CONSTANTS.overdraftInterestRate || 0.15) : 0;
+  const financeCosts = debtInterest + overdraftInterest;
   
   const opexResearch = decisions.operations.rdBudget;
   const opexAdmin = opexPayroll + opexTraining;
@@ -443,7 +445,7 @@ const Dashboard: React.FC = () => {
     
     const sPrice = sCurve(decisions.marketing.prices[p.id], MARKET_ANCHORS.price[p.name.toLowerCase()] || MARKET_ANCHORS.price[p.id], false);
     
-    const terms = decisions.finance.debtorsDays[p.id] || 30;
+    const terms = decisions.finance.debtorsDays[p.id] ?? 30;
     const sTerms = sCurve(terms, MARKET_ANCHORS.paymentTerms, true);
 
     const productRDSplit = decisions.operations.rdSplits[p.id] || 0;

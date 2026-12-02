@@ -142,15 +142,17 @@ const DecisionsSummary: React.FC = () => {
 
   const ebitda = grossProfit - totalOpex;
   const depreciation = 1535965;
-  const forecastedLongTermDebt = currentTeam.longTermDebt + decisions.finance.debtChange;
-  const financeCharges = forecastedLongTermDebt > 0 ? Math.round(forecastedLongTermDebt * FINANCE_CONSTANTS.interestRate) : 0;
+  const forecastedLongTermDebt = Math.max(0, (currentTeam.longTermDebt ?? 0) + (decisions.finance.debtChange || 0));
+  const debtInterest = forecastedLongTermDebt > 0 ? Math.round(forecastedLongTermDebt * FINANCE_CONSTANTS.interestRate) : 0;
+  const overdraftInterest = currentTeam.cashBalance < 0 ? Math.round(Math.abs(currentTeam.cashBalance) * (FINANCE_CONSTANTS.overdraftInterestRate || 0.15)) : 0;
+  const financeCharges = debtInterest + overdraftInterest;
   const ebt = ebitda - depreciation - financeCharges;
   const tax = ebt > 0 ? ebt * FINANCE_CONSTANTS.taxRate : 0;
   const forecastedNetProfit = ebt - tax;
 
   let finalRevenue = forecastedRevenue;
   let finalNetProfit = forecastedNetProfit;
-  let finalEquity = currentTeam.shareholdersEquity + forecastedNetProfit + decisions.finance.equityChange;
+  let finalEquity = currentTeam.shareholdersEquity + forecastedNetProfit + decisions.finance.equityChange - (decisions.finance.dividends || 0);
 
   if (isGlobalMarkets && edition) {
     try {
@@ -273,7 +275,7 @@ const DecisionsSummary: React.FC = () => {
     // Calculate sub-scores (0.0 to 1.0)
     const sPrice = sCurve(decisions.marketing.prices[p.id], MARKET_ANCHORS.price[p.name.toLowerCase()] || MARKET_ANCHORS.price[p.id], false);
     
-    const terms = decisions.finance.debtorsDays[p.id] || 30;
+    const terms = decisions.finance.debtorsDays[p.id] ?? 30;
     const sTerms = sCurve(terms, MARKET_ANCHORS.paymentTerms, true);
 
     const productRDSplit = decisions.operations.rdSplits[p.id] || 0;

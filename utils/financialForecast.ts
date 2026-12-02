@@ -1,0 +1,430 @@
+import CONFIG from '../resources/config.json';
+import {
+  PRODUCTS,
+  STORE_COSTS,
+  FINANCE_CONSTANTS,
+  SUPPLIERS,
+  YEAR_0_RECORD,
+  getMarketSize,
+} from '../constants';
+import { ProductId, Team, TurnDecisions } from '../types';
+import {
+  getSupplierComponentCost,
+  getSupplierFinishedGoodsCost,
+  getSupplierPaymentTerms,
+} from './industryPerformance';
+import { capacityExpansionCost as calculateCapacityExpansionCost } from './capex';
+
+const TRAINING_PROGRAMS = (CONFIG as any).training_programs || {};
+
+export interface FinancialActualsSnapshot {
+  balanceSheet: {
+    cash: number;
+    receivables: number;
+    inventory: number;
+    fixedAssets: number;
+    equity: number;
+    longTermDebt: number;
+    currentLiabilities: number;
+  };
+}
+
+export interface FinancialForecastResult {
+  revenue: {
+    total: number;
+    byProduct: Record<ProductId, number>;
+  };
+  cogs: {
+    total: number;
+    byProduct: Record<ProductId, number>;
+  };
+  grossProfit: {
+    total: number;
+    byProduct: Record<ProductId, number>;
+  };
+  opex: {
+    marketing: number;
+    store: number;
+    agents: number;
+    payroll: number;
+    training: number;
+    rd: number;
+    other: number;
+    total: number;
+  };
+  ebitda: number;
+  depreciation: number;
+  interest: number;
+  longTermDebtInterest: number;
+  overdraftInterest: number;
+  ebt: number;
+  tax: number;
+  netProfit: number;
+  balanceSheet: {
+    cash: number;
+    receivables: number;
+    inventory: number;
+    fixedAssets: number;
+    totalAssets: number;
+    equity: number;
+    longTermDebt: number;
+    currentLiabilities: number;
+    totalLiabilitiesAndEquity: number;
+  };
+  cashFlow: {
+    operating: number;
+    investing: number;
+    financing: number;
+    net: number;
+  };
+}
+
+export function computeFinancialForecast(
+  currentTeam: Team,
+  decisions: TurnDecisions,
+  actuals: FinancialActualsSnapshot
+): FinancialForecastResult {
+  const currentPeriod = currentTeam.currentPeriod;
+
+  // Helper to get available inventory for sale
+  const getAvailableInventory = (productId: ProductId) => {
+    const opening = Number(currentTeam.inventory?.[productId]) || 0;
+    const production = Number(decisions.operations.production?.[productId]) || 0;
+    const reqFG = Number(decisions.operations.reqFinishedGoods?.[productId]) || 0;
+    const allocFG = (
+      Object.values(decisions.procurement.supplierAllocation?.[productId] || {}) as {
+        finishedGoods?: number;
+      }[]
+    ).reduce((sum: number, alloc) => sum + (Number(alloc?.finishedGoods) || 0), 0);
+    const purchased = Math.max(reqFG, allocFG);
+    return opening + production + purchased;
+  };
+
+  // 1. Revenue & COGS
+  const revenueByProduct: Record<ProductId, number> = { techbook: 0, zroid: 0, itab: 0 };
+  let totalRevenue = 0;
+
+  // Production Staff Costs (Technicians & Semi-skilled)
+  let productionPayroll = 0;
+  const techCount =
+    Math.max(0, (currentTeam.staffCounts?.technicians ?? 0) + (decisions.hr.hiring?.technicians || 0));
+  const techSalary = decisions.hr.salaries?.technicians ?? 0;
+  productionPayroll += techCount * techSalary * 8;
+
+  const semiCount =
+    Math.max(0, (currentTeam.staffCounts?.semiSkilled ?? 0) + (decisions.hr.hiring?.semiSkilled || 0));
+  const semiSalary = decisions.hr.salaries?.semiSkilled ?? 0;
+  productionPayroll += semiCount * semiSalary * 8;
+
+  const totalProdUnitsPlanned =
+    (decisions.operations.production?.techbook || 0) +
+    (decisions.operations.production?.zroid || 0) +
+    (decisions.operations.production?.itab || 0);
+
+  const laborCostPerUnit = totalProdUnitsPlanned > 0 ? productionPayroll / totalProdUnitsPlanned : 0;
+
+  const cogsByProduct: Record<ProductId, number> = { techbook: 0, zroid: 0, itab: 0 };
+  let totalCogs = 0;
+
+  // Supplier purchases & payment tracking (matches SimulationEngine.ts)
+  let purchasesPaidThisPeriod = 0;
+  let totalComponentCost = 0;
+  let totalFGCost = 0;
+  const productionUnitCost = (CONFIG as any).costs?.production?.cost_per_unit || 720;
+
+  PRODUCTS.forEach((p) => {
+    const price = decisions.marketing.prices?.[p.id] ?? 0;
+    const share = (decisions.marketing.forecastedMarketShare?.[p.id] || 0) / 100;
+    const totalMarketSize = getMarketSize(p.id, currentPeriod);
+    const demandUnits = Math.round(totalMarketSize * share);
+    const availableUnits = getAvailableInventory(p.id);
+    const salesUnits = Math.min(demandUnits, availableUnits);
+
+    const prodRev = salesUnits * price;
+    revenueByProduct[p.id] = prodRev;
+    totalRevenue += prodRev;
+
+    const alloc = decisions.procurement.supplierAllocation?.[p.id] || {};
+    let productComponentCost = 0;
+    let productFGCost = 0;
+    let totalAllocComponents = 0;
+    let totalAllocFG = 0;
+
+    SUPPLIERS.forEach((supId) => {
+      const val = alloc[supId];
+      if (!val) return;
+      const compVal = Number(val.components) || 0;
+      const fgVal = Number(val.finishedGoods) || 0;
+      const compPrice = getSupplierComponentCost(p.id, supId, decisions);
+      const fgPrice = getSupplierFinishedGoodsCost(p.id, supId, decisions);
+      const compCost = compPrice * compVal;
+      const fgCost = fgPrice * fgVal;
+
+      productComponentCost += compCost;
+      totalAllocComponents += compVal;
+      productFGCost += fgCost;
+      totalAllocFG += fgVal;
+
+      const agreedTerms = getSupplierPaymentTerms(supId, decisions);
+      const termKey = `${agreedTerms}_days`;
+      const paymentFactor =
+        (CONFIG as any).supplier_payment_factors?.[termKey] ?? 1.0;
+      purchasesPaidThisPeriod += (compCost + fgCost) * paymentFactor;
+    });
+
+    totalComponentCost += productComponentCost;
+    totalFGCost += productFGCost;
+
+    const avgComponentCost =
+      totalAllocComponents > 0
+        ? productComponentCost / totalAllocComponents
+        : p.id === 'techbook'
+          ? 1200
+          : p.id === 'zroid'
+            ? 1400
+            : 1000;
+    const avgFGUnitCost = totalAllocFG > 0 ? productFGCost / totalAllocFG : 0;
+    const manufacturedUnits = decisions.operations.production?.[p.id] || 0;
+    const manufacturedUnitCost = avgComponentCost + productionUnitCost + laborCostPerUnit;
+
+    // Allocate sales against FG purchases, manufactured units, then opening inventory (matches SimulationEngine.ts)
+    let remainingSales = salesUnits;
+    let prodCogs = 0;
+
+    const usedFromFG = Math.min(remainingSales, totalAllocFG);
+    prodCogs += usedFromFG * avgFGUnitCost;
+    remainingSales -= usedFromFG;
+
+    const usedFromManufactured = Math.min(remainingSales, manufacturedUnits);
+    prodCogs += usedFromManufactured * manufacturedUnitCost;
+    remainingSales -= usedFromManufactured;
+
+    if (remainingSales > 0) {
+      prodCogs += remainingSales * 1500;
+    }
+
+    cogsByProduct[p.id] = prodCogs;
+    totalCogs += prodCogs;
+  });
+
+  if (totalProdUnitsPlanned === 0) {
+    totalCogs += productionPayroll;
+  }
+
+  const grossProfitTotal = totalRevenue - totalCogs;
+  const grossProfitByProduct: Record<ProductId, number> = {
+    techbook: revenueByProduct.techbook - cogsByProduct.techbook,
+    zroid: revenueByProduct.zroid - cogsByProduct.zroid,
+    itab: revenueByProduct.itab - cogsByProduct.itab,
+  };
+
+  // 2. Opex
+  const marketingOpex = decisions.marketing.advertisingBudget || 0;
+
+  const openingStores = currentTeam.storeCount ?? 0;
+  const netStoreChange = decisions.marketing.openCloseStores || 0;
+  const totalStores = Math.max(0, openingStores + netStoreChange);
+  const storeRunCost = totalStores * STORE_COSTS.running;
+  const storeTransCost =
+    netStoreChange > 0
+      ? netStoreChange * STORE_COSTS.opening
+      : netStoreChange < 0
+        ? Math.abs(netStoreChange) * STORE_COSTS.closing
+        : 0;
+  const storeOpex = storeRunCost + storeTransCost;
+
+  const agentCommissionOpex = Math.round(
+    totalRevenue * 0.52 * (decisions.marketing.agentCommission || 0)
+  );
+
+  // Non-production payroll (Engineers, Admin, CS)
+  let nonProdPayroll = 0;
+
+  const engCount = Math.max(
+    0,
+    (currentTeam.staffCounts?.engineers ?? 0) + (decisions.hr.hiring?.engineers || 0)
+  );
+  nonProdPayroll += engCount * (decisions.hr.salaries?.engineers ?? 0) * 8;
+
+  const adminCount = Math.max(
+    0,
+    (currentTeam.staffCounts?.adminSales ?? 0) + (decisions.hr.hiring?.adminSales || 0)
+  );
+  nonProdPayroll += adminCount * (decisions.hr.salaries?.adminSales ?? 0) * 8;
+
+  const csCount = Math.max(
+    0,
+    (currentTeam.staffCounts?.customerService ?? 0) +
+      (decisions.hr.hiring?.customerService || 0)
+  );
+  nonProdPayroll += csCount * (decisions.hr.salaries?.customerService ?? 0) * 8;
+
+  let trainingOpex = 0;
+  (['engineers', 'technicians', 'semiSkilled', 'adminSales', 'customerService'] as const).forEach(
+    (r) => {
+      const count = Math.max(
+        0,
+        (currentTeam.staffCounts?.[r] ?? 0) + (decisions.hr.hiring?.[r] || 0)
+      );
+      const level = decisions.hr?.trainingLevels?.[r] || 'None';
+      const costPerEmployee =
+        TRAINING_PROGRAMS[level]?.cost_per_employee ??
+        (level === 'Basic'
+          ? 9600
+          : level === 'Moderate'
+            ? 32000
+            : level === 'Advanced'
+              ? 48000
+              : 0);
+      trainingOpex += count * costPerEmployee;
+    }
+  );
+  const rdOpex = decisions.operations.rdBudget || 0;
+
+  const subtotalOpex =
+    marketingOpex + storeOpex + agentCommissionOpex + nonProdPayroll + trainingOpex + rdOpex;
+  const year0OtherOpexSum =
+    YEAR_0_RECORD.opex.marketing +
+    YEAR_0_RECORD.opex.store +
+    YEAR_0_RECORD.opex.agents +
+    YEAR_0_RECORD.opex.payroll +
+    YEAR_0_RECORD.opex.training +
+    YEAR_0_RECORD.opex.rd;
+  const otherOpexRatio = YEAR_0_RECORD.opex.other / year0OtherOpexSum;
+  const otherOpex = Math.round(subtotalOpex * otherOpexRatio);
+  const totalOpex = subtotalOpex + otherOpex;
+
+  const opexBreakdown = {
+    marketing: marketingOpex,
+    store: storeOpex,
+    agents: agentCommissionOpex,
+    payroll: nonProdPayroll,
+    training: trainingOpex,
+    rd: rdOpex,
+    other: otherOpex,
+    total: totalOpex,
+  };
+
+  const ebitda = grossProfitTotal - totalOpex;
+
+  // 3. Depreciation & Fixed Assets (matches SimulationEngine.ts: only capacity expansion is CapEx; store opening is OpEx)
+  const currentFixedAssets = actuals.balanceSheet.fixedAssets;
+  const totalCapEx = calculateCapacityExpansionCost(decisions.operations.capacityChange);
+  const depreciation = YEAR_0_RECORD.depreciation; // 1,535,965
+  const fixedAssets = currentFixedAssets + totalCapEx - depreciation;
+
+  // 4. Debt, Overdraft & Interest Expense
+  const openingCash = actuals.balanceSheet.cash;
+  const currentDebt = actuals.balanceSheet.longTermDebt ?? 0;
+  const debtChange = decisions.finance.debtChange || 0;
+  const longTermDebt = Math.max(0, currentDebt + debtChange);
+  const longTermDebtInterest = longTermDebt * FINANCE_CONSTANTS.interestRate;
+  const overdraftInterest =
+    openingCash < 0
+      ? Math.abs(openingCash) * (FINANCE_CONSTANTS.overdraftInterestRate || 0.15)
+      : 0;
+  const interest = longTermDebtInterest + overdraftInterest;
+
+  const ebt = ebitda - depreciation - interest;
+  const tax = ebt > 0 ? ebt * FINANCE_CONSTANTS.taxRate : 0;
+  const netProfit = ebt - tax;
+
+  // 5. Balance Sheet Items (aligned with SimulationEngine.ts)
+  const openingEquity = actuals.balanceSheet.equity;
+  const equityChange = decisions.finance.equityChange || 0;
+  const dividends = decisions.finance.dividends || 0;
+  const endingEquity = openingEquity + equityChange + netProfit - dividends;
+
+  // Receivables using payment timing factors (preserving 0 Days)
+  let collectedCashFromSales = 0;
+  PRODUCTS.forEach((p) => {
+    const pRev = revenueByProduct[p.id] || 0;
+    const pDays = decisions.finance.debtorsDays?.[p.id] ?? 30;
+    const termKey = `${pDays}_days`;
+    const productTiming = (CONFIG as any).payment_timing_factors?.[p.name] || {};
+    const collectionRate =
+      productTiming?.[termKey]?.base_quarter ??
+      productTiming?.[termKey]?.collection_pattern?.[0] ??
+      1.0;
+    collectedCashFromSales += pRev * collectionRate;
+  });
+  const changeInDebtors = totalRevenue - collectedCashFromSales;
+  const startDebtors = actuals.balanceSheet.receivables ?? YEAR_0_RECORD.balanceSheet.receivables;
+  const receivables = Math.max(0, startDebtors + changeInDebtors);
+
+  // Inventory value (matches SimulationEngine.ts)
+  const startInventoryValue =
+    actuals.balanceSheet.inventory ?? YEAR_0_RECORD.balanceSheet.inventory;
+  const productionCost = PRODUCTS.reduce(
+    (sum, p) =>
+      sum +
+      (decisions.operations.production?.[p.id] || 0) * (productionUnitCost + laborCostPerUnit),
+    0
+  );
+  const inventoryValue = Math.max(
+    0,
+    startInventoryValue + productionCost + totalComponentCost + totalFGCost - totalCogs
+  );
+
+  // Current Liabilities (Trade Payables / Creditors, matches SimulationEngine.ts)
+  const startCreditors =
+    actuals.balanceSheet.currentLiabilities ?? YEAR_0_RECORD.balanceSheet.currentLiabilities;
+  const currentLiabilities = Math.max(
+    0,
+    startCreditors + totalComponentCost + totalFGCost - purchasesPaidThisPeriod
+  );
+
+  // Reconciled Ending Cash (ensures Assets === Liabilities + Equity)
+  const endingCash =
+    endingEquity + longTermDebt + currentLiabilities - receivables - inventoryValue - fixedAssets;
+
+  const totalAssets = fixedAssets + endingCash + receivables + inventoryValue;
+  const totalLiabilitiesAndEquity = endingEquity + longTermDebt + currentLiabilities;
+
+  // Cash Flow Statement (reconciled to Ending Cash)
+  const netCashFlow = endingCash - openingCash;
+  const investingCashFlow = totalCapEx === 0 ? 0 : -totalCapEx;
+  const financingCashFlow = debtChange + equityChange - dividends;
+  const operatingCashFlow = netCashFlow - investingCashFlow - financingCashFlow;
+
+  return {
+    revenue: {
+      total: totalRevenue,
+      byProduct: revenueByProduct,
+    },
+    cogs: {
+      total: totalCogs,
+      byProduct: cogsByProduct,
+    },
+    grossProfit: {
+      total: grossProfitTotal,
+      byProduct: grossProfitByProduct,
+    },
+    opex: opexBreakdown,
+    ebitda,
+    depreciation,
+    interest,
+    longTermDebtInterest,
+    overdraftInterest,
+    ebt,
+    tax,
+    netProfit,
+    balanceSheet: {
+      cash: endingCash,
+      receivables,
+      inventory: inventoryValue,
+      fixedAssets,
+      totalAssets,
+      equity: endingEquity,
+      longTermDebt,
+      currentLiabilities,
+      totalLiabilitiesAndEquity,
+    },
+    cashFlow: {
+      operating: operatingCashFlow,
+      investing: investingCashFlow,
+      financing: financingCashFlow,
+      net: netCashFlow,
+    },
+  };
+}

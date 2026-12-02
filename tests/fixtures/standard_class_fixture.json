@@ -2346,79 +2346,79 @@
       "team_1_test": {
         "period": 1,
         "revenue": {
-          "total": 454675700,
+          "total": 437495350,
           "byProduct": {
-            "techbook": 89628500,
-            "zroid": 210135300,
-            "itab": 154911900
+            "techbook": 81844750,
+            "zroid": 204071400,
+            "itab": 151579200
           }
         },
         "cogs": {
-          "total": 185360494.09075454,
+          "total": 178912320.1898095,
           "byProduct": {
-            "techbook": 56514211.97259863,
-            "zroid": 83631835.97259863,
-            "itab": 45214446.14555728
+            "techbook": 52921711.97259863,
+            "zroid": 81848335.97259863,
+            "itab": 44142272.24461223
           }
         },
         "grossProfit": {
-          "total": 269315205.9092455,
+          "total": 258583029.8101905,
           "byProduct": {
-            "techbook": 33114288.027401373,
-            "zroid": 126503464.02740137,
-            "itab": 109697453.85444272
+            "techbook": 28923038.027401373,
+            "zroid": 122223064.02740137,
+            "itab": 107436927.75538777
           }
         },
         "opex": {
           "marketing": 29000000,
           "store": 44912040,
-          "agents": 3546470.46,
+          "agents": 3412463.73,
           "payroll": 18612000,
           "training": 1670400,
           "rd": 15055857,
-          "other": 16957950,
-          "total": 129754717.46
+          "other": 16937803,
+          "total": 129600563.73
         },
-        "ebitda": 139560488.4492455,
+        "ebitda": 128982466.0801905,
         "depreciation": 1535965,
         "interest": 0,
-        "ebt": 138024523.4492455,
-        "tax": 38646866.565788746,
-        "netProfit": 99377656.88345677,
+        "ebt": 127446501.0801905,
+        "tax": 35685020.30245334,
+        "netProfit": 91761480.77773716,
         "balanceSheet": {
-          "cash": 201352515.97421122,
-          "receivables": 83651035,
-          "inventory": 97933991.90924546,
+          "cash": 252391282.9675467,
+          "receivables": 18547918,
+          "inventory": 104382165.8101905,
           "fixedAssets": 297923570,
-          "totalAssets": 680861112.8834567,
-          "equity": 440427726.88345677,
+          "totalAssets": 673244936.7777371,
+          "equity": 432811550.77773714,
           "longTermDebt": 0,
           "currentLiabilities": 240433386,
-          "totalLiabilitiesAndEquity": 680861112.8834567
+          "totalLiabilitiesAndEquity": 673244936.7777371
         },
         "cashFlow": {
-          "operating": 54046668.974211216,
+          "operating": 105085435.9675467,
           "investing": 0,
           "financing": 0,
-          "net": 54046668.974211216
+          "net": 105085435.9675467
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 157.8153358594175,
+        "creditorDays": 163.50315394135825,
         "interestCoverage": 0,
         "kpis": {
-          "revenue": 454675700,
-          "netProfit": 99377656.88345677,
+          "revenue": 437495350,
+          "netProfit": 91761480.77773716,
           "marketShare": {
-            "techbook": 0.14701876464230665,
-            "zroid": 0.15832762503125103,
-            "itab": 0.17600718148214045
+            "techbook": 0.13424791692945698,
+            "zroid": 0.15375919170307717,
+            "itab": 0.1722232266042591
           },
-          "customerSatisfaction": 0.7222212945720082,
-          "employeeSatisfaction": 0.7073991365063901
+          "customerSatisfaction": 0.7196889728435711,
+          "employeeSatisfaction": 0.7103448338873486
         },
         "prices": {
           "techbook": 3250,
@@ -2458,7 +2458,7 @@
           "adminSales": 21,
           "customerService": 42
         },
-        "requiredCS": 71,
+        "requiredCS": 68,
         "market": {
           "marketSize": {
             "techbook": 187588,
@@ -2471,14 +2471,14 @@
             "itab": 21302
           },
           "demandUnits": {
-            "techbook": 27578,
-            "zroid": 41203,
-            "itab": 22451
+            "techbook": 25183,
+            "zroid": 40014,
+            "itab": 21968
           },
           "actualUnits": {
-            "techbook": 27578,
-            "zroid": 41203,
-            "itab": 22451
+            "techbook": 25183,
+            "zroid": 40014,
+            "itab": 21968
           },
           "availableUnits": {
             "techbook": 31916,
@@ -2486,98 +2486,98 @@
             "itab": 22732
           },
           "actualShare": {
-            "techbook": 0.14701876464230665,
-            "zroid": 0.15832762503125103,
-            "itab": 0.17600718148214045
+            "techbook": 0.13424791692945698,
+            "zroid": 0.15375919170307717,
+            "itab": 0.1722232266042591
           },
           "valueScore": {
-            "techbook": 0.4594336395072082,
-            "zroid": 0.4947738282226594,
-            "itab": 0.5500224421316889
+            "techbook": 0.419524740404553,
+            "zroid": 0.4804974740721161,
+            "itab": 0.5381975831383097
           },
           "valueScoreExPrice": {
-            "techbook": 0.4594336395072082,
-            "zroid": 0.4947738282226594,
-            "itab": 0.5500224421316889
+            "techbook": 0.419524740404553,
+            "zroid": 0.4804974740721161,
+            "itab": 0.5381975831383097
           }
         }
       },
       "team_2_test": {
         "period": 1,
         "revenue": {
-          "total": 393967150,
+          "total": 378630850,
           "byProduct": {
-            "techbook": 78155550,
-            "zroid": 180122200,
-            "itab": 135689400
+            "techbook": 71326950,
+            "zroid": 174657400,
+            "itab": 132646500
           }
         },
         "cogs": {
-          "total": 177642583.6,
+          "total": 171227071,
           "byProduct": {
-            "techbook": 55402500,
-            "zroid": 79663500,
-            "itab": 42576583.599999994
+            "techbook": 51808500,
+            "zroid": 77881500,
+            "itab": 41537071
           }
         },
         "grossProfit": {
-          "total": 216324566.4,
+          "total": 207403779,
           "byProduct": {
-            "techbook": 22753050,
-            "zroid": 100458700,
-            "itab": 93112816.4
+            "techbook": 19518450,
+            "zroid": 96775900,
+            "itab": 91109429
           }
         },
         "opex": {
           "marketing": 22000000,
           "store": 44912040,
-          "agents": 3072943.77,
+          "agents": 2953320.63,
           "payroll": 18612000,
           "training": 1718400,
           "rd": 15055857,
-          "other": 15841591,
-          "total": 121212831.77
+          "other": 15823607,
+          "total": 121075224.63
         },
-        "ebitda": 95111734.63000001,
+        "ebitda": 86328554.37,
         "depreciation": 1535965,
         "interest": 0,
-        "ebt": 93575769.63000001,
-        "tax": 26201215.496400006,
-        "netProfit": 67374554.1336,
+        "ebt": 84792589.37,
+        "tax": 23741925.023600005,
+        "netProfit": 61050664.3464,
         "balanceSheet": {
-          "cash": 173055895.23360002,
-          "receivables": 74929202.5,
-          "inventory": 102949342.4,
+          "cash": 216697777.34640002,
+          "receivables": 18547918,
+          "inventory": 109364855,
           "fixedAssets": 297923570,
-          "totalAssets": 648858010.1336,
-          "equity": 408424624.1336,
+          "totalAssets": 642534120.3464,
+          "equity": 402100734.3464,
           "longTermDebt": 0,
           "currentLiabilities": 240433386,
-          "totalLiabilitiesAndEquity": 648858010.1336
+          "totalLiabilitiesAndEquity": 642534120.3464
         },
         "cashFlow": {
-          "operating": 25750048.23360002,
+          "operating": 69391930.34640002,
           "investing": 0,
           "financing": 0,
-          "net": 25750048.23360002
+          "net": 69391930.34640002
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 164.67182607447737,
+        "creditorDays": 170.84172764947894,
         "interestCoverage": 0,
         "kpis": {
-          "revenue": 393967150,
-          "netProfit": 67374554.1336,
+          "revenue": 378630850,
+          "netProfit": 61050664.3464,
           "marketShare": {
-            "techbook": 0.14618981482693202,
-            "zroid": 0.15046763264381155,
-            "itab": 0.16884829632524137
+            "techbook": 0.13341896711408233,
+            "zroid": 0.14589919931563766,
+            "itab": 0.16506434144735999
           },
-          "customerSatisfaction": 0.7201930022181575,
-          "employeeSatisfaction": 0.7009877613362276
+          "customerSatisfaction": 0.7176855069400183,
+          "employeeSatisfaction": 0.7023622006952089
         },
         "prices": {
           "techbook": 2850,
@@ -2617,7 +2617,7 @@
           "adminSales": 21,
           "customerService": 41
         },
-        "requiredCS": 68,
+        "requiredCS": 65,
         "market": {
           "marketSize": {
             "techbook": 187588,
@@ -2630,14 +2630,14 @@
             "itab": 21302
           },
           "demandUnits": {
-            "techbook": 27423,
-            "zroid": 39157,
-            "itab": 21538
+            "techbook": 25027,
+            "zroid": 37969,
+            "itab": 21055
           },
           "actualUnits": {
-            "techbook": 27423,
-            "zroid": 39157,
-            "itab": 21538
+            "techbook": 25027,
+            "zroid": 37969,
+            "itab": 21055
           },
           "availableUnits": {
             "techbook": 32033,
@@ -2645,98 +2645,98 @@
             "itab": 22500
           },
           "actualShare": {
-            "techbook": 0.14618981482693202,
-            "zroid": 0.15046763264381155,
-            "itab": 0.16884829632524137
+            "techbook": 0.13341896711408233,
+            "zroid": 0.14589919931563766,
+            "itab": 0.16506434144735999
           },
           "valueScore": {
-            "techbook": 0.4568431713341626,
-            "zroid": 0.47021135201191105,
-            "itab": 0.5276509260163793
+            "techbook": 0.41693427223150725,
+            "zroid": 0.4559349978613677,
+            "itab": 0.5158260670229999
           },
           "valueScoreExPrice": {
-            "techbook": 0.4568431713341626,
-            "zroid": 0.47021135201191105,
-            "itab": 0.5276509260163793
+            "techbook": 0.41693427223150725,
+            "zroid": 0.4559349978613677,
+            "itab": 0.5158260670229999
           }
         }
       },
       "team_3_test": {
         "period": 1,
         "revenue": {
-          "total": 436262400,
+          "total": 423370200,
           "byProduct": {
-            "techbook": 87030000,
-            "zroid": 202982400,
+            "techbook": 79845000,
+            "zroid": 197275200,
             "itab": 146250000
           }
         },
         "cogs": {
-          "total": 189494000,
+          "total": 184118000,
           "byProduct": {
-            "techbook": 58797000,
-            "zroid": 85374000,
+            "techbook": 55204500,
+            "zroid": 83590500,
             "itab": 45323000
           }
         },
         "grossProfit": {
-          "total": 246768400,
+          "total": 239252200,
           "byProduct": {
-            "techbook": 28233000,
-            "zroid": 117608400,
+            "techbook": 24640500,
+            "zroid": 113684700,
             "itab": 100927000
           }
         },
         "opex": {
           "marketing": 25000000,
           "store": 74847850,
-          "agents": 3402846.7199999997,
+          "agents": 3302287.56,
           "payroll": 18612000,
           "training": 1670400,
           "rd": 18000000,
-          "other": 21278191,
-          "total": 162811287.72
+          "other": 21263073,
+          "total": 162695610.56
         },
-        "ebitda": 83957112.28,
+        "ebitda": 76556589.44,
         "depreciation": 1535965,
-        "interest": 0,
-        "ebt": 82421147.28,
-        "tax": 23077921.2384,
-        "netProfit": 59343226.041600004,
+        "interest": 650000,
+        "ebt": 74370624.44,
+        "tax": 20823774.843200002,
+        "netProfit": 53546849.5968,
         "balanceSheet": {
-          "cash": 178038908.0416,
-          "receivables": 81062278,
-          "inventory": 93801926,
+          "cash": 229380891.59679997,
+          "receivables": 18547918,
+          "inventory": 99177926,
           "fixedAssets": 297923570,
-          "totalAssets": 650826682.0416,
-          "equity": 400393296.0416,
+          "totalAssets": 645030305.5968,
+          "equity": 394596919.59679997,
           "longTermDebt": 10000000,
           "currentLiabilities": 240433386,
-          "totalLiabilitiesAndEquity": 650826682.0416
+          "totalLiabilitiesAndEquity": 645030305.5968
         },
         "cashFlow": {
-          "operating": 20733061.04159999,
+          "operating": 72075044.59679997,
           "investing": 0,
           "financing": 10000000,
-          "net": 30733061.04159999
+          "net": 82075044.59679997
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 154.37284890286764,
-        "interestCoverage": 0,
+        "creditorDays": 158.8803301686962,
+        "interestCoverage": 115.41634529230768,
         "kpis": {
-          "revenue": 436262400,
-          "netProfit": 59343226.041600004,
+          "revenue": 423370200,
+          "netProfit": 53546849.5968,
           "marketShare": {
-            "techbook": 0.15465226887507305,
-            "zroid": 0.16249705644992593,
-            "itab": 0.18484650084856977
+            "techbook": 0.14188142116222338,
+            "zroid": 0.15792862312175207,
+            "itab": 0.18106254597068838
           },
-          "customerSatisfaction": 0.7250609730181548,
-          "employeeSatisfaction": 0.7094247101106497
+          "customerSatisfaction": 0.7224667591806803,
+          "employeeSatisfaction": 0.7120205742398248
         },
         "prices": {
           "techbook": 3000,
@@ -2776,7 +2776,7 @@
           "adminSales": 21,
           "customerService": 42
         },
-        "requiredCS": 73,
+        "requiredCS": 70,
         "market": {
           "marketSize": {
             "techbook": 187588,
@@ -2789,13 +2789,13 @@
             "itab": 21302
           },
           "demandUnits": {
-            "techbook": 29010,
-            "zroid": 42288,
-            "itab": 23578
+            "techbook": 26615,
+            "zroid": 41099,
+            "itab": 23096
           },
           "actualUnits": {
-            "techbook": 29010,
-            "zroid": 42288,
+            "techbook": 26615,
+            "zroid": 41099,
             "itab": 22500
           },
           "availableUnits": {
@@ -2804,98 +2804,98 @@
             "itab": 22500
           },
           "actualShare": {
-            "techbook": 0.15465226887507305,
-            "zroid": 0.16249705644992593,
-            "itab": 0.18484650084856977
+            "techbook": 0.14188142116222338,
+            "zroid": 0.15792862312175207,
+            "itab": 0.18106254597068838
           },
           "valueScore": {
-            "techbook": 0.48328834023460326,
-            "zroid": 0.5078033014060185,
-            "itab": 0.5776453151517805
+            "techbook": 0.44337944113194805,
+            "zroid": 0.4935269472554752,
+            "itab": 0.5658204561584012
           },
           "valueScoreExPrice": {
-            "techbook": 0.48328834023460326,
-            "zroid": 0.5078033014060185,
-            "itab": 0.5776453151517805
+            "techbook": 0.44337944113194805,
+            "zroid": 0.4935269472554752,
+            "itab": 0.5658204561584012
           }
         }
       },
       "team_4_test": {
         "period": 1,
         "revenue": {
-          "total": 417457300,
+          "total": 401422600,
           "byProduct": {
-            "techbook": 82533000,
-            "zroid": 192268800,
-            "itab": 142655500
+            "techbook": 75345000,
+            "zroid": 186561600,
+            "itab": 139516000
           }
         },
         "cogs": {
-          "total": 182669950.6,
+          "total": 176220287.2,
           "byProduct": {
-            "techbook": 56548500,
-            "zroid": 82026000,
-            "itab": 44095450.6
+            "techbook": 52954500,
+            "zroid": 80242500,
+            "itab": 43023287.2
           }
         },
         "grossProfit": {
-          "total": 234787349.4,
+          "total": 225202312.8,
           "byProduct": {
-            "techbook": 25984500,
-            "zroid": 110242800,
-            "itab": 98560049.4
+            "techbook": 22390500,
+            "zroid": 106319100,
+            "itab": 96492712.8
           }
         },
         "opex": {
           "marketing": 25000000,
           "store": 44912040,
-          "agents": 3256166.94,
+          "agents": 3131096.28,
           "payroll": 18612000,
           "training": 1670400,
           "rd": 15055857,
-          "other": 16312943,
-          "total": 124819406.94
+          "other": 16294139,
+          "total": 124675532.28
         },
-        "ebitda": 109967942.46000001,
+        "ebitda": 100526780.52000001,
         "depreciation": 1535965,
         "interest": 0,
-        "ebt": 108431977.46000001,
-        "tax": 30360953.688800003,
-        "netProfit": 78071023.7712,
+        "ebt": 98990815.52000001,
+        "tax": 27717428.345600005,
+        "netProfit": 71273387.1744,
         "balanceSheet": {
-          "cash": 182691531.37119997,
-          "receivables": 78313403,
-          "inventory": 100625975.4,
+          "cash": 229209716.37439996,
+          "receivables": 18547918,
+          "inventory": 107075638.80000001,
           "fixedAssets": 297923570,
-          "totalAssets": 659554479.7712,
-          "equity": 419121093.7712,
+          "totalAssets": 652756843.1744,
+          "equity": 412323457.1744,
           "longTermDebt": 0,
           "currentLiabilities": 240433386,
-          "totalLiabilitiesAndEquity": 659554479.7712
+          "totalLiabilitiesAndEquity": 652756843.1744
         },
         "cashFlow": {
-          "operating": 35385684.371199965,
+          "operating": 81903869.37439996,
           "investing": 0,
           "financing": 0,
-          "net": 35385684.371199965
+          "net": 81903869.37439996
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 160.13979603057933,
+        "creditorDays": 166.00091337270277,
         "interestCoverage": 0,
         "kpis": {
-          "revenue": 417457300,
-          "netProfit": 78071023.7712,
+          "revenue": 401422600,
+          "netProfit": 71273387.1744,
           "marketShare": {
-            "techbook": 0.14665994866683632,
-            "zroid": 0.1539199323240133,
-            "itab": 0.17205765960976158
+            "techbook": 0.13388910095398662,
+            "zroid": 0.14935149899583944,
+            "itab": 0.1682737047318802
           },
-          "customerSatisfaction": 0.721228497996367,
-          "employeeSatisfaction": 0.7125275789525543
+          "customerSatisfaction": 0.7187201869347004,
+          "employeeSatisfaction": 0.7154740006259596
         },
         "prices": {
           "techbook": 3000,
@@ -2923,19 +2923,19 @@
         },
         "staffAttrition": {
           "engineers": 6,
-          "technicians": 8,
+          "technicians": 7,
           "semiSkilled": 10,
           "adminSales": 8,
           "customerService": 16
         },
         "closingStaffAfterAttrition": {
           "engineers": 16,
-          "technicians": 20,
+          "technicians": 21,
           "semiSkilled": 27,
           "adminSales": 21,
           "customerService": 42
         },
-        "requiredCS": 69,
+        "requiredCS": 66,
         "market": {
           "marketSize": {
             "techbook": 187588,
@@ -2948,14 +2948,14 @@
             "itab": 21302
           },
           "demandUnits": {
-            "techbook": 27511,
-            "zroid": 40056,
-            "itab": 21947
+            "techbook": 25115,
+            "zroid": 38867,
+            "itab": 21464
           },
           "actualUnits": {
-            "techbook": 27511,
-            "zroid": 40056,
-            "itab": 21947
+            "techbook": 25115,
+            "zroid": 38867,
+            "itab": 21464
           },
           "availableUnits": {
             "techbook": 32033,
@@ -2963,19 +2963,19 @@
             "itab": 22500
           },
           "actualShare": {
-            "techbook": 0.14665994866683632,
-            "zroid": 0.1539199323240133,
-            "itab": 0.17205765960976158
+            "techbook": 0.13388910095398662,
+            "zroid": 0.14935149899583944,
+            "itab": 0.1682737047318802
           },
           "valueScore": {
-            "techbook": 0.45831233958386347,
-            "zroid": 0.48099978851254155,
-            "itab": 0.537680186280505
+            "techbook": 0.41840344048120814,
+            "zroid": 0.4667234343619982,
+            "itab": 0.5258553272871256
           },
           "valueScoreExPrice": {
-            "techbook": 0.45831233958386347,
-            "zroid": 0.48099978851254155,
-            "itab": 0.537680186280505
+            "techbook": 0.41840344048120814,
+            "zroid": 0.4667234343619982,
+            "itab": 0.5258553272871256
           }
         }
       }
@@ -2984,79 +2984,79 @@
       "team_1_test": {
         "period": 2,
         "revenue": {
-          "total": 448937900,
+          "total": 454832100,
           "byProduct": {
-            "techbook": 91479300,
-            "zroid": 196367600,
-            "itab": 161091000
+            "techbook": 87809700,
+            "zroid": 202550400,
+            "itab": 164472000
           }
         },
         "cogs": {
-          "total": 176628264,
+          "total": 177468264,
           "byProduct": {
-            "techbook": 54930755.674783744,
-            "zroid": 76673879.67478374,
-            "itab": 45023628.65043253
+            "techbook": 53262755.674783744,
+            "zroid": 78457379.67478374,
+            "itab": 45748128.65043253
           }
         },
         "grossProfit": {
-          "total": 272309636,
+          "total": 277363836,
           "byProduct": {
-            "techbook": 36548544.325216256,
-            "zroid": 119693720.32521626,
-            "itab": 116067371.34956747
+            "techbook": 34546944.325216256,
+            "zroid": 124093020.32521626,
+            "itab": 118723871.34956747
           }
         },
         "opex": {
           "marketing": 30000000,
           "store": 44912040,
-          "agents": 3501715.6199999996,
+          "agents": 3547690.38,
           "payroll": 13508000,
           "training": 1209600,
           "rd": 15055857,
-          "other": 16264946,
-          "total": 124452158.62
+          "other": 16271858,
+          "total": 124505045.38
         },
-        "ebitda": 147857477.38,
+        "ebitda": 152858790.62,
         "depreciation": 1535965,
         "interest": 0,
-        "ebt": 146321512.38,
-        "tax": 40970023.466400005,
-        "netProfit": 105351488.9136,
+        "ebt": 151322825.62,
+        "tax": 42370391.1736,
+        "netProfit": 108952434.4464,
         "balanceSheet": {
-          "cash": 258457038.8878113,
-          "receivables": 147769900,
-          "inventory": 87433287.90924546,
+          "cash": 378055616.4139466,
+          "receivables": 18547918,
+          "inventory": 93041461.8101905,
           "fixedAssets": 296387605,
-          "totalAssets": 790047831.7970568,
-          "equity": 545779215.7970568,
+          "totalAssets": 786032601.2241371,
+          "equity": 541763985.2241372,
           "longTermDebt": 0,
           "currentLiabilities": 244268616,
-          "totalLiabilitiesAndEquity": 790047831.7970568
+          "totalLiabilitiesAndEquity": 786032601.2241372
         },
         "cashFlow": {
-          "operating": 57104522.91360009,
+          "operating": 125664333.44639993,
           "investing": 0,
           "financing": 0,
-          "net": 57104522.91360009
+          "net": 125664333.44639993
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 168.25930124071195,
+        "creditorDays": 167.4628894775237,
         "interestCoverage": 0,
         "kpis": {
-          "revenue": 448937900,
-          "netProfit": 105351488.9136,
+          "revenue": 454832100,
+          "netProfit": 108952434.4464,
           "marketShare": {
-            "techbook": 0.14722807147764147,
-            "zroid": 0.1593281385027594,
-            "itab": 0.17696062016028022
+            "techbook": 0.13445722376479183,
+            "zroid": 0.15475970517458554,
+            "itab": 0.17317666528239883
           },
-          "customerSatisfaction": 0.7311914535024849,
-          "employeeSatisfaction": 0.6678229638451718
+          "customerSatisfaction": 0.7268748370318264,
+          "employeeSatisfaction": 0.6688829779125407
         },
         "prices": {
           "techbook": 3300,
@@ -3109,113 +3109,113 @@
             "itab": 23539
           },
           "demandUnits": {
-            "techbook": 29137,
-            "zroid": 44573,
-            "itab": 24943
+            "techbook": 26609,
+            "zroid": 43295,
+            "itab": 24409
           },
           "actualUnits": {
-            "techbook": 27721,
-            "zroid": 37763,
-            "itab": 23013
+            "techbook": 26609,
+            "zroid": 38952,
+            "itab": 23496
           },
           "availableUnits": {
-            "techbook": 27721,
-            "zroid": 37763,
-            "itab": 23013
+            "techbook": 30116,
+            "zroid": 38952,
+            "itab": 23496
           },
           "actualShare": {
-            "techbook": 0.14722807147764147,
-            "zroid": 0.1593281385027594,
-            "itab": 0.17696062016028022
+            "techbook": 0.13445722376479183,
+            "zroid": 0.15475970517458554,
+            "itab": 0.17317666528239883
           },
           "valueScore": {
-            "techbook": 0.46008772336762954,
-            "zroid": 0.4979004328211231,
-            "itab": 0.5530019380008757
+            "techbook": 0.42017882426497444,
+            "zroid": 0.48362407867057977,
+            "itab": 0.5411770790074963
           },
           "valueScoreExPrice": {
-            "techbook": 0.46008772336762954,
-            "zroid": 0.4979004328211231,
-            "itab": 0.5530019380008757
+            "techbook": 0.42017882426497444,
+            "zroid": 0.48362407867057977,
+            "itab": 0.5411770790074963
           }
         }
       },
       "team_2_test": {
         "period": 2,
         "revenue": {
-          "total": 412121900,
+          "total": 409580800,
           "byProduct": {
-            "techbook": 80113500,
-            "zroid": 184197800,
-            "itab": 147810600
+            "techbook": 75251400,
+            "zroid": 187753600,
+            "itab": 146575800
           }
         },
         "cogs": {
-          "total": 180171500,
+          "total": 178478000,
           "byProduct": {
-            "techbook": 55179000,
-            "zroid": 79738500,
-            "itab": 45254000
+            "techbook": 52620000,
+            "zroid": 80898000,
+            "itab": 44960000
           }
         },
         "grossProfit": {
-          "total": 231950400,
+          "total": 231102800,
           "byProduct": {
-            "techbook": 24934500,
-            "zroid": 104459300,
-            "itab": 102556600
+            "techbook": 22631400,
+            "zroid": 106855600,
+            "itab": 101615800
           }
         },
         "opex": {
           "marketing": 22000000,
           "store": 44912040,
-          "agents": 3214550.82,
+          "agents": 3194730.2399999998,
           "payroll": 13434000,
           "training": 1276800,
           "rd": 15055857,
-          "other": 15018025,
-          "total": 114911272.82
+          "other": 15015045,
+          "total": 114888472.24
         },
-        "ebitda": 117039127.18,
+        "ebitda": 116214327.76,
         "depreciation": 1535965,
         "interest": 0,
-        "ebt": 115503162.18,
-        "tax": 32340885.410400007,
-        "netProfit": 83162276.7696,
+        "ebt": 114678362.76,
+        "tax": 32109941.572800003,
+        "netProfit": 82568421.18720001,
         "balanceSheet": {
-          "cash": 217985794.00320005,
-          "receivables": 133791275.5,
-          "inventory": 87690842.4,
+          "cash": 318202393.5336001,
+          "receivables": 18547918,
+          "inventory": 95799855,
           "fixedAssets": 296387605,
-          "totalAssets": 735855516.9032,
-          "equity": 491586900.90320003,
+          "totalAssets": 728937771.5336001,
+          "equity": 484669155.53360003,
           "longTermDebt": 0,
           "currentLiabilities": 244268616,
-          "totalLiabilitiesAndEquity": 735855516.9032
+          "totalLiabilitiesAndEquity": 728937771.5336001
         },
         "cashFlow": {
-          "operating": 44929898.769600034,
+          "operating": 101504616.18720007,
           "investing": 0,
           "financing": 0,
-          "net": 44929898.769600034
+          "net": 101504616.18720007
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 164.9503294361206,
+        "creditorDays": 166.51547126256457,
         "interestCoverage": 0,
         "kpis": {
-          "revenue": 412121900,
-          "netProfit": 83162276.7696,
+          "revenue": 409580800,
+          "netProfit": 82568421.18720001,
           "marketShare": {
-            "techbook": 0.14618981482693202,
-            "zroid": 0.15046763264381155,
-            "itab": 0.16884829632524137
+            "techbook": 0.13341896711408233,
+            "zroid": 0.14589919931563766,
+            "itab": 0.16506434144735999
           },
-          "customerSatisfaction": 0.7261750764790016,
-          "employeeSatisfaction": 0.6630444395958133
+          "customerSatisfaction": 0.7211394926085561,
+          "employeeSatisfaction": 0.6648701884161516
         },
         "prices": {
           "techbook": 2850,
@@ -3255,7 +3255,7 @@
           "adminSales": 14,
           "customerService": 28
         },
-        "requiredCS": 71,
+        "requiredCS": 70,
         "market": {
           "marketSize": {
             "techbook": 197905,
@@ -3268,113 +3268,113 @@
             "itab": 23539
           },
           "demandUnits": {
-            "techbook": 28931,
-            "zroid": 42094,
-            "itab": 23799
+            "techbook": 26404,
+            "zroid": 40816,
+            "itab": 23266
           },
           "actualUnits": {
-            "techbook": 28110,
-            "zroid": 40043,
-            "itab": 23462
+            "techbook": 26404,
+            "zroid": 40816,
+            "itab": 23266
           },
           "availableUnits": {
-            "techbook": 28110,
-            "zroid": 40043,
-            "itab": 23462
+            "techbook": 30506,
+            "zroid": 41231,
+            "itab": 23945
           },
           "actualShare": {
-            "techbook": 0.14618981482693202,
-            "zroid": 0.15046763264381155,
-            "itab": 0.16884829632524137
+            "techbook": 0.13341896711408233,
+            "zroid": 0.14589919931563766,
+            "itab": 0.16506434144735999
           },
           "valueScore": {
-            "techbook": 0.4568431713341626,
-            "zroid": 0.47021135201191105,
-            "itab": 0.5276509260163793
+            "techbook": 0.41693427223150725,
+            "zroid": 0.4559349978613677,
+            "itab": 0.5158260670229999
           },
           "valueScoreExPrice": {
-            "techbook": 0.4568431713341626,
-            "zroid": 0.47021135201191105,
-            "itab": 0.5276509260163793
+            "techbook": 0.41693427223150725,
+            "zroid": 0.4559349978613677,
+            "itab": 0.5158260670229999
           }
         }
       },
       "team_3_test": {
         "period": 2,
         "revenue": {
-          "total": 402996600,
+          "total": 415888800,
           "byProduct": {
-            "techbook": 79569000,
-            "zroid": 177177600,
+            "techbook": 86754000,
+            "zroid": 182884800,
             "itab": 146250000
           }
         },
         "cogs": {
-          "total": 172867500,
+          "total": 178243500,
           "byProduct": {
-            "techbook": 53254500,
-            "zroid": 75498000,
+            "techbook": 56847000,
+            "zroid": 77281500,
             "itab": 44115000
           }
         },
         "grossProfit": {
-          "total": 230129100,
+          "total": 237645300,
           "byProduct": {
-            "techbook": 26314500,
-            "zroid": 101679600,
+            "techbook": 29907000,
+            "zroid": 105603300,
             "itab": 102135000
           }
         },
         "opex": {
           "marketing": 25000000,
           "store": 86075860,
-          "agents": 3143373.48,
+          "agents": 3243932.6399999997,
           "payroll": 13508000,
           "training": 1209600,
           "rd": 18000000,
-          "other": 22090593,
-          "total": 169027426.48000002
+          "other": 22105711,
+          "total": 169143103.64
         },
-        "ebitda": 61101673.51999998,
+        "ebitda": 68502196.36000001,
         "depreciation": 1535965,
-        "interest": 650000,
-        "ebt": 58915708.51999998,
-        "tax": 16496398.385599997,
-        "netProfit": 42419310.13439998,
+        "interest": 1300000,
+        "ebt": 65666231.360000014,
+        "tax": 18386544.780800007,
+        "netProfit": 47279686.57920001,
         "balanceSheet": {
-          "cash": 185043423.176,
-          "receivables": 138586768,
+          "cash": 304146273.176,
+          "receivables": 18547918,
           "inventory": 87063426,
           "fixedAssets": 296387605,
-          "totalAssets": 707081222.176,
-          "equity": 442812606.176,
+          "totalAssets": 706145222.176,
+          "equity": 441876606.176,
           "longTermDebt": 20000000,
           "currentLiabilities": 244268616,
-          "totalLiabilitiesAndEquity": 707081222.176
+          "totalLiabilitiesAndEquity": 706145222.176
         },
         "cashFlow": {
-          "operating": -2995484.86559999,
+          "operating": 64765381.57920003,
           "investing": 0,
           "financing": 10000000,
-          "net": 7004515.13440001
+          "net": 74765381.57920003
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 171.91981303599582,
-        "interestCoverage": 91.63955156923075,
+        "creditorDays": 166.73454168034178,
+        "interestCoverage": 51.51248566153847,
         "kpis": {
-          "revenue": 402996600,
-          "netProfit": 42419310.13439998,
+          "revenue": 415888800,
+          "netProfit": 47279686.57920001,
           "marketShare": {
-            "techbook": 0.1596857001024955,
-            "zroid": 0.16789878752325732,
-            "itab": 0.18904102687142182
+            "techbook": 0.14691485238964583,
+            "zroid": 0.16333035419508346,
+            "itab": 0.1852570719935404
           },
-          "customerSatisfaction": 0.7375789070414849,
-          "employeeSatisfaction": 0.6768633442258751
+          "customerSatisfaction": 0.7328480280888694,
+          "employeeSatisfaction": 0.6747063047471082
         },
         "prices": {
           "techbook": 3000,
@@ -3414,7 +3414,7 @@
           "adminSales": 15,
           "customerService": 29
         },
-        "requiredCS": 67,
+        "requiredCS": 69,
         "market": {
           "marketSize": {
             "techbook": 197905,
@@ -3427,113 +3427,113 @@
             "itab": 23539
           },
           "demandUnits": {
-            "techbook": 31602,
-            "zroid": 46971,
-            "itab": 26645
+            "techbook": 29075,
+            "zroid": 45693,
+            "itab": 26112
           },
           "actualUnits": {
-            "techbook": 26523,
-            "zroid": 36912,
+            "techbook": 28918,
+            "zroid": 38101,
             "itab": 22500
           },
           "availableUnits": {
-            "techbook": 26523,
-            "zroid": 36912,
+            "techbook": 28918,
+            "zroid": 38101,
             "itab": 22500
           },
           "actualShare": {
-            "techbook": 0.1596857001024955,
-            "zroid": 0.16789878752325732,
-            "itab": 0.18904102687142182
+            "techbook": 0.14691485238964583,
+            "zroid": 0.16333035419508346,
+            "itab": 0.1852570719935404
           },
           "valueScore": {
-            "techbook": 0.49901781282029845,
-            "zroid": 0.5246837110101791,
-            "itab": 0.5907532089731932
+            "techbook": 0.4591089137176432,
+            "zroid": 0.5104073568596358,
+            "itab": 0.5789283499798138
           },
           "valueScoreExPrice": {
-            "techbook": 0.49901781282029845,
-            "zroid": 0.5246837110101791,
-            "itab": 0.5907532089731932
+            "techbook": 0.4591089137176432,
+            "zroid": 0.5104073568596358,
+            "itab": 0.5789283499798138
           }
         }
       },
       "team_4_test": {
         "period": 2,
         "revenue": {
-          "total": 421801700,
+          "total": 426073400,
           "byProduct": {
-            "techbook": 84066000,
-            "zroid": 187891200,
-            "itab": 149844500
+            "techbook": 79491000,
+            "zroid": 193598400,
+            "itab": 152984000
           }
         },
         "cogs": {
-          "total": 179293500,
+          "total": 179818000,
           "byProduct": {
-            "techbook": 55503000,
-            "zroid": 78846000,
-            "itab": 44944500
+            "techbook": 53329500,
+            "zroid": 80743500,
+            "itab": 45745000
           }
         },
         "grossProfit": {
-          "total": 242508200,
+          "total": 246255400,
           "byProduct": {
-            "techbook": 28563000,
-            "zroid": 109045200,
-            "itab": 104900000
+            "techbook": 26161500,
+            "zroid": 112854900,
+            "itab": 107239000
           }
         },
         "opex": {
           "marketing": 25000000,
           "store": 44912040,
-          "agents": 3290053.26,
+          "agents": 3323372.52,
           "payroll": 13508000,
-          "training": 1209600,
+          "training": 1219200,
           "rd": 15055857,
-          "other": 15481421,
-          "total": 118456971.26
+          "other": 15487873,
+          "total": 118506342.52
         },
-        "ebitda": 124051228.74,
+        "ebitda": 127749057.48,
         "depreciation": 1535965,
         "interest": 0,
-        "ebt": 122515263.74,
-        "tax": 34304273.8472,
-        "netProfit": 88210989.8928,
+        "ebt": 126213092.48,
+        "tax": 35339665.89440001,
+        "netProfit": 90873426.58559999,
         "balanceSheet": {
-          "cash": 229164851.26400006,
-          "receivables": 138586768,
-          "inventory": 87461475.4,
+          "cash": 338839337.96000004,
+          "receivables": 18547918,
+          "inventory": 93690638.80000001,
           "fixedAssets": 296387605,
-          "totalAssets": 751600699.664,
-          "equity": 507332083.66400003,
+          "totalAssets": 747465499.76,
+          "equity": 503196883.76,
           "longTermDebt": 0,
           "currentLiabilities": 244268616,
-          "totalLiabilitiesAndEquity": 751600699.664
+          "totalLiabilitiesAndEquity": 747465499.76
         },
         "cashFlow": {
-          "operating": 46473319.89280009,
+          "operating": 109629621.58560008,
           "investing": 0,
           "financing": 0,
-          "net": 46473319.89280009
+          "net": 109629621.58560008
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 165.75809095142878,
+        "creditorDays": 165.27460143033514,
         "interestCoverage": 0,
         "kpis": {
-          "revenue": 421801700,
-          "netProfit": 88210989.8928,
+          "revenue": 426073400,
+          "netProfit": 90873426.58559999,
           "marketShare": {
-            "techbook": 0.14665994866683632,
-            "zroid": 0.1539199323240133,
-            "itab": 0.17205765960976158
+            "techbook": 0.13388910095398662,
+            "zroid": 0.14935149899583944,
+            "itab": 0.1682737047318802
           },
-          "customerSatisfaction": 0.7289958631298569,
-          "employeeSatisfaction": 0.6742850079739116
+          "customerSatisfaction": 0.7237584041921619,
+          "employeeSatisfaction": 0.6770333289355982
         },
         "prices": {
           "techbook": 3000,
@@ -3554,7 +3554,7 @@
         },
         "staffCounts": {
           "engineers": 16,
-          "technicians": 20,
+          "technicians": 21,
           "semiSkilled": 27,
           "adminSales": 21,
           "customerService": 42
@@ -3568,7 +3568,7 @@
         },
         "closingStaffAfterAttrition": {
           "engineers": 11,
-          "technicians": 14,
+          "technicians": 15,
           "semiSkilled": 19,
           "adminSales": 15,
           "customerService": 29
@@ -3586,34 +3586,34 @@
             "itab": 23539
           },
           "demandUnits": {
-            "techbook": 29024,
-            "zroid": 43060,
-            "itab": 24252
+            "techbook": 26497,
+            "zroid": 41782,
+            "itab": 23718
           },
           "actualUnits": {
-            "techbook": 28022,
-            "zroid": 39144,
-            "itab": 23053
+            "techbook": 26497,
+            "zroid": 40333,
+            "itab": 23536
           },
           "availableUnits": {
-            "techbook": 28022,
-            "zroid": 39144,
-            "itab": 23053
+            "techbook": 30418,
+            "zroid": 40333,
+            "itab": 23536
           },
           "actualShare": {
-            "techbook": 0.14665994866683632,
-            "zroid": 0.1539199323240133,
-            "itab": 0.17205765960976158
+            "techbook": 0.13388910095398662,
+            "zroid": 0.14935149899583944,
+            "itab": 0.1682737047318802
           },
           "valueScore": {
-            "techbook": 0.45831233958386347,
-            "zroid": 0.48099978851254155,
-            "itab": 0.537680186280505
+            "techbook": 0.41840344048120814,
+            "zroid": 0.4667234343619982,
+            "itab": 0.5258553272871256
           },
           "valueScoreExPrice": {
-            "techbook": 0.45831233958386347,
-            "zroid": 0.48099978851254155,
-            "itab": 0.537680186280505
+            "techbook": 0.41840344048120814,
+            "zroid": 0.4667234343619982,
+            "itab": 0.5258553272871256
           }
         }
       }
@@ -3622,25 +3622,25 @@
       "team_1_test": {
         "period": 3,
         "revenue": {
-          "total": 424610150,
+          "total": 436358600,
           "byProduct": {
-            "techbook": 78333050,
+            "techbook": 90081500,
             "zroid": 184879900,
             "itab": 161397200
           }
         },
         "cogs": {
-          "total": 161635764,
+          "total": 166896264,
           "byProduct": {
-            "techbook": 47030637.21886094,
+            "techbook": 52291137.21886094,
             "zroid": 70960761.21886094,
             "itab": 43644365.562278114
           }
         },
         "grossProfit": {
-          "total": 262974386,
+          "total": 269462336,
           "byProduct": {
-            "techbook": 31302412.78113906,
+            "techbook": 37790362.78113906,
             "zroid": 113919138.78113906,
             "itab": 117752834.43772188
           }
@@ -3648,53 +3648,53 @@
         "opex": {
           "marketing": 31000000,
           "store": 44912040,
-          "agents": 3311959.17,
+          "agents": 3403597.08,
           "payroll": 9386000,
           "training": 844800,
           "rd": 15055857,
-          "other": 15712210,
-          "total": 120222866.17
+          "other": 15725987,
+          "total": 120328281.08
         },
-        "ebitda": 142751519.82999998,
+        "ebitda": 149134054.92000002,
         "depreciation": 1535965,
         "interest": 0,
-        "ebt": 141215554.82999998,
-        "tax": 39540355.3524,
-        "netProfit": 101675199.47759998,
+        "ebt": 147598089.92000002,
+        "tax": 41327465.17760001,
+        "netProfit": 106270624.7424,
         "balanceSheet": {
-          "cash": 304292058.8654113,
-          "receivables": 208233478.5,
-          "inventory": 88181083.90924546,
+          "cash": 494210140.1563468,
+          "receivables": 18547918,
+          "inventory": 88528757.8101905,
           "fixedAssets": 294851640,
-          "totalAssets": 895558261.2746568,
-          "equity": 647454415.2746568,
+          "totalAssets": 896138455.9665372,
+          "equity": 648034609.9665372,
           "longTermDebt": 0,
           "currentLiabilities": 248103846,
-          "totalLiabilitiesAndEquity": 895558261.2746568
+          "totalLiabilitiesAndEquity": 896138455.9665372
         },
         "cashFlow": {
-          "operating": 45835019.97759998,
+          "operating": 116154523.74240017,
           "investing": 0,
           "financing": 0,
-          "net": 45835019.97759998
+          "net": 116154523.74240017
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 186.7530253391199,
+        "creditorDays": 180.8666485787842,
         "interestCoverage": 0,
         "kpis": {
-          "revenue": 424610150,
-          "netProfit": 101675199.47759998,
+          "revenue": 436358600,
+          "netProfit": 106270624.7424,
           "marketShare": {
-            "techbook": 0.14743712097817635,
-            "zroid": 0.16031300523573971,
-            "itab": 0.17789571967089698
+            "techbook": 0.1346662732653267,
+            "zroid": 0.15574457190756585,
+            "itab": 0.1741117647930156
           },
-          "customerSatisfaction": 0.7302011926649925,
-          "employeeSatisfaction": 0.5878229638451719
+          "customerSatisfaction": 0.7247282667217172,
+          "employeeSatisfaction": 0.5888829779125407
         },
         "prices": {
           "techbook": 3350,
@@ -3734,7 +3734,7 @@
           "adminSales": 9,
           "customerService": 18
         },
-        "requiredCS": 63,
+        "requiredCS": 66,
         "market": {
           "marketSize": {
             "techbook": 208790,
@@ -3747,113 +3747,113 @@
             "itab": 26011
           },
           "demandUnits": {
-            "techbook": 30783,
-            "zroid": 48212,
-            "itab": 27707
+            "techbook": 28116,
+            "zroid": 46838,
+            "itab": 27118
           },
           "actualUnits": {
-            "techbook": 23383,
+            "techbook": 26890,
             "zroid": 34883,
             "itab": 22732
           },
           "availableUnits": {
-            "techbook": 23383,
+            "techbook": 26890,
             "zroid": 34883,
             "itab": 22732
           },
           "actualShare": {
-            "techbook": 0.14743712097817635,
-            "zroid": 0.16031300523573971,
-            "itab": 0.17789571967089698
+            "techbook": 0.1346662732653267,
+            "zroid": 0.15574457190756585,
+            "itab": 0.1741117647930156
           },
           "valueScore": {
-            "techbook": 0.46074100305680105,
-            "zroid": 0.5009781413616866,
-            "itab": 0.5559241239715531
+            "techbook": 0.42083210395414594,
+            "zroid": 0.4867017872111433,
+            "itab": 0.5440992649781737
           },
           "valueScoreExPrice": {
-            "techbook": 0.46074100305680105,
-            "zroid": 0.5009781413616866,
-            "itab": 0.5559241239715531
+            "techbook": 0.42083210395414594,
+            "zroid": 0.4867017872111433,
+            "itab": 0.5440992649781737
           }
         }
       },
       "team_2_test": {
         "period": 3,
         "revenue": {
-          "total": 369725000,
+          "total": 387602400,
           "byProduct": {
-            "techbook": 66975000,
-            "zroid": 161000000,
-            "itab": 141750000
+            "techbook": 78665700,
+            "zroid": 162909000,
+            "itab": 146027700
           }
         },
         "cogs": {
-          "total": 161625000,
+          "total": 169419000,
           "byProduct": {
-            "techbook": 47280000,
-            "zroid": 71190000,
-            "itab": 43155000
+            "techbook": 53433000,
+            "zroid": 71812500,
+            "itab": 44173500
           }
         },
         "grossProfit": {
-          "total": 208100000,
+          "total": 218183400,
           "byProduct": {
-            "techbook": 19695000,
-            "zroid": 89810000,
-            "itab": 98595000
+            "techbook": 25232700,
+            "zroid": 91096500,
+            "itab": 101854200
           }
         },
         "opex": {
           "marketing": 22000000,
           "store": 44912040,
-          "agents": 2883855,
+          "agents": 3023298.7199999997,
           "payroll": 9152000,
           "training": 921600,
           "rd": 15055857,
-          "other": 14271148,
-          "total": 109196500
+          "other": 14292112,
+          "total": 109356907.72
         },
-        "ebitda": 98903500,
+        "ebitda": 108826492.28,
         "depreciation": 1535965,
         "interest": 0,
-        "ebt": 97367535,
-        "tax": 27262909.8,
-        "netProfit": 70104625.2,
+        "ebt": 107290527.28,
+        "tax": 30041347.638400003,
+        "netProfit": 77249179.6416,
         "balanceSheet": {
-          "cash": 240173864.2032001,
-          "receivables": 186415025.5,
-          "inventory": 88354842.4,
+          "cash": 407952768.1752,
+          "receivables": 18547918,
+          "inventory": 88669855,
           "fixedAssets": 294851640,
-          "totalAssets": 809795372.1032001,
-          "equity": 561691526.1032001,
+          "totalAssets": 810022181.1752,
+          "equity": 561918335.1752,
           "longTermDebt": 0,
           "currentLiabilities": 248103846,
-          "totalLiabilitiesAndEquity": 809795372.1032001
+          "totalLiabilitiesAndEquity": 810022181.1752
         },
         "cashFlow": {
-          "operating": 22188070.200000048,
+          "operating": 89750374.6415999,
           "investing": 0,
           "financing": 0,
-          "net": 22188070.200000048
+          "net": 89750374.6415999
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 186.76546283062646,
+        "creditorDays": 178.17345120677138,
         "interestCoverage": 0,
         "kpis": {
-          "revenue": 369725000,
-          "netProfit": 70104625.2,
+          "revenue": 387602400,
+          "netProfit": 77249179.6416,
           "marketShare": {
-            "techbook": 0.14618981482693202,
-            "zroid": 0.15046763264381155,
-            "itab": 0.16884829632524137
+            "techbook": 0.13341896711408233,
+            "zroid": 0.14589919931563766,
+            "itab": 0.16506434144735999
           },
-          "customerSatisfaction": 0.7239812810048636,
-          "employeeSatisfaction": 0.5941907472684064
+          "customerSatisfaction": 0.7185487282259803,
+          "employeeSatisfaction": 0.5883737039291519
         },
         "prices": {
           "techbook": 2850,
@@ -3893,7 +3893,7 @@
           "adminSales": 9,
           "customerService": 17
         },
-        "requiredCS": 63,
+        "requiredCS": 67,
         "market": {
           "marketSize": {
             "techbook": 208790,
@@ -3906,34 +3906,34 @@
             "itab": 26011
           },
           "demandUnits": {
-            "techbook": 30522,
-            "zroid": 45251,
-            "itab": 26298
+            "techbook": 27856,
+            "zroid": 43878,
+            "itab": 25709
           },
           "actualUnits": {
-            "techbook": 23500,
-            "zroid": 35000,
-            "itab": 22500
+            "techbook": 27602,
+            "zroid": 35415,
+            "itab": 23179
           },
           "availableUnits": {
-            "techbook": 23500,
-            "zroid": 35000,
-            "itab": 22500
+            "techbook": 27602,
+            "zroid": 35415,
+            "itab": 23179
           },
           "actualShare": {
-            "techbook": 0.14618981482693202,
-            "zroid": 0.15046763264381155,
-            "itab": 0.16884829632524137
+            "techbook": 0.13341896711408233,
+            "zroid": 0.14589919931563766,
+            "itab": 0.16506434144735999
           },
           "valueScore": {
-            "techbook": 0.4568431713341626,
-            "zroid": 0.47021135201191105,
-            "itab": 0.5276509260163793
+            "techbook": 0.41693427223150725,
+            "zroid": 0.4559349978613677,
+            "itab": 0.5158260670229999
           },
           "valueScoreExPrice": {
-            "techbook": 0.4568431713341626,
-            "zroid": 0.47021135201191105,
-            "itab": 0.5276509260163793
+            "techbook": 0.41693427223150725,
+            "zroid": 0.4559349978613677,
+            "itab": 0.5158260670229999
           }
         }
       },
@@ -3975,44 +3975,44 @@
         },
         "ebitda": 46410605,
         "depreciation": 1535965,
-        "interest": 1300000,
-        "ebt": 43574640,
-        "tax": 12200899.200000001,
-        "netProfit": 31373740.799999997,
+        "interest": 1950000,
+        "ebt": 42924640,
+        "tax": 12018899.200000001,
+        "netProfit": 30905740.799999997,
         "balanceSheet": {
-          "cash": 176336858.97600007,
-          "receivables": 193374268,
+          "cash": 349759208.9760001,
+          "receivables": 18547918,
           "inventory": 87727426,
           "fixedAssets": 294851640,
-          "totalAssets": 752290192.9760001,
-          "equity": 474186346.976,
+          "totalAssets": 750886192.9760001,
+          "equity": 472782346.976,
           "longTermDebt": 30000000,
           "currentLiabilities": 248103846,
-          "totalLiabilitiesAndEquity": 752290192.9760001
+          "totalLiabilitiesAndEquity": 750886192.9760001
         },
         "cashFlow": {
-          "operating": -18706564.19999993,
+          "operating": 35612935.80000007,
           "investing": 0,
           "financing": 10000000,
-          "net": -8706564.199999928
+          "net": 45612935.80000007
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
         "creditorDays": 186.65459606359101,
-        "interestCoverage": 34.51895384615385,
+        "interestCoverage": 23.012635897435896,
         "kpis": {
           "revenue": 384750000,
-          "netProfit": 31373740.799999997,
+          "netProfit": 30905740.799999997,
           "marketShare": {
-            "techbook": 0.164092175022771,
-            "zroid": 0.17262768743769932,
-            "itab": 0.19271308930498474
+            "techbook": 0.15132132730992134,
+            "zroid": 0.16805925410952546,
+            "itab": 0.18892913442710335
           },
-          "customerSatisfaction": 0.7394219072059862,
-          "employeeSatisfaction": 0.5980236079935217
+          "customerSatisfaction": 0.7340019052393789,
+          "employeeSatisfaction": 0.5968372362801999
         },
         "prices": {
           "techbook": 3000,
@@ -4065,9 +4065,9 @@
             "itab": 26011
           },
           "demandUnits": {
-            "techbook": 34260,
-            "zroid": 51916,
-            "itab": 30015
+            "techbook": 31594,
+            "zroid": 50542,
+            "itab": 29426
           },
           "actualUnits": {
             "techbook": 23500,
@@ -4080,98 +4080,98 @@
             "itab": 22500
           },
           "actualShare": {
-            "techbook": 0.164092175022771,
-            "zroid": 0.17262768743769932,
-            "itab": 0.19271308930498474
+            "techbook": 0.15132132730992134,
+            "zroid": 0.16805925410952546,
+            "itab": 0.18892913442710335
           },
           "valueScore": {
-            "techbook": 0.5127880469461593,
-            "zroid": 0.5394615232428104,
-            "itab": 0.6022284040780773
+            "techbook": 0.47287914784350416,
+            "zroid": 0.5251851690922671,
+            "itab": 0.590403545084698
           },
           "valueScoreExPrice": {
-            "techbook": 0.5127880469461593,
-            "zroid": 0.5394615232428104,
-            "itab": 0.6022284040780773
+            "techbook": 0.47287914784350416,
+            "zroid": 0.5251851690922671,
+            "itab": 0.590403545084698
           }
         }
       },
       "team_4_test": {
         "period": 3,
         "revenue": {
-          "total": 384750000,
+          "total": 396513000,
           "byProduct": {
-            "techbook": 70500000,
+            "techbook": 82263000,
             "zroid": 168000000,
             "itab": 146250000
           }
         },
         "cogs": {
-          "total": 161721000,
+          "total": 167906500,
           "byProduct": {
-            "techbook": 47316000,
-            "zroid": 71226000,
-            "itab": 43179000
+            "techbook": 53311500,
+            "zroid": 71340000,
+            "itab": 43255000
           }
         },
         "grossProfit": {
-          "total": 223029000,
+          "total": 228606500,
           "byProduct": {
-            "techbook": 23184000,
-            "zroid": 96774000,
-            "itab": 103071000
+            "techbook": 28951500,
+            "zroid": 96660000,
+            "itab": 102995000
           }
         },
         "opex": {
           "marketing": 25000000,
           "store": 44912040,
-          "agents": 3001050,
+          "agents": 3092801.4,
           "payroll": 9386000,
-          "training": 844800,
+          "training": 854400,
           "rd": 15055857,
-          "other": 14763423,
-          "total": 112963170
+          "other": 14778660,
+          "total": 113079758.4
         },
-        "ebitda": 110065830,
+        "ebitda": 115526741.6,
         "depreciation": 1535965,
         "interest": 0,
-        "ebt": 108529865,
-        "tax": 30388362.200000003,
-        "netProfit": 78141502.8,
+        "ebt": 113990776.6,
+        "tax": 31917417.448000003,
+        "netProfit": 82073359.152,
         "balanceSheet": {
-          "cash": 257226049.064,
-          "receivables": 193374268,
-          "inventory": 88125475.4,
+          "cash": 431501392.112,
+          "receivables": 18547918,
+          "inventory": 88473138.80000001,
           "fixedAssets": 294851640,
-          "totalAssets": 833577432.464,
-          "equity": 585473586.464,
+          "totalAssets": 833374088.912,
+          "equity": 585270242.912,
           "longTermDebt": 0,
           "currentLiabilities": 248103846,
-          "totalLiabilitiesAndEquity": 833577432.464
+          "totalLiabilitiesAndEquity": 833374088.912
         },
         "cashFlow": {
-          "operating": 28061197.799999952,
+          "operating": 92662054.15199995,
           "investing": 0,
           "financing": 0,
-          "net": 28061197.799999952
+          "net": 92662054.15199995
         },
         "debtorDays": {
-          "techbook": 30,
-          "zroid": 30,
-          "itab": 30
+          "techbook": 0,
+          "zroid": 0,
+          "itab": 0
         },
-        "creditorDays": 186.65459606359101,
+        "creditorDays": 179.77843579611272,
         "interestCoverage": 0,
         "kpis": {
-          "revenue": 384750000,
-          "netProfit": 78141502.8,
+          "revenue": 396513000,
+          "netProfit": 82073359.152,
           "marketShare": {
-            "techbook": 0.14665994866683632,
-            "zroid": 0.1539199323240133,
-            "itab": 0.17205765960976158
+            "techbook": 0.13388910095398662,
+            "zroid": 0.14935149899583944,
+            "itab": 0.1682737047318802
           },
-          "customerSatisfaction": 0.7270909445092322,
-          "employeeSatisfaction": 0.5966055230549417
+          "customerSatisfaction": 0.7211527312358037,
+          "employeeSatisfaction": 0.5970333289355982
         },
         "prices": {
           "techbook": 3000,
@@ -4192,14 +4192,14 @@
         },
         "staffCounts": {
           "engineers": 11,
-          "technicians": 14,
+          "technicians": 15,
           "semiSkilled": 19,
           "adminSales": 15,
           "customerService": 29
         },
         "staffAttrition": {
           "engineers": 4,
-          "technicians": 5,
+          "technicians": 6,
           "semiSkilled": 7,
           "adminSales": 6,
           "customerService": 11
@@ -4211,7 +4211,7 @@
           "adminSales": 9,
           "customerService": 18
         },
-        "requiredCS": 63,
+        "requiredCS": 66,
         "market": {
           "marketSize": {
             "techbook": 208790,
@@ -4224,34 +4224,34 @@
             "itab": 26011
           },
           "demandUnits": {
-            "techbook": 30621,
-            "zroid": 46290,
-            "itab": 26798
+            "techbook": 27954,
+            "zroid": 44916,
+            "itab": 26209
           },
           "actualUnits": {
-            "techbook": 23500,
+            "techbook": 27421,
             "zroid": 35000,
             "itab": 22500
           },
           "availableUnits": {
-            "techbook": 23500,
+            "techbook": 27421,
             "zroid": 35000,
             "itab": 22500
           },
           "actualShare": {
-            "techbook": 0.14665994866683632,
-            "zroid": 0.1539199323240133,
-            "itab": 0.17205765960976158
+            "techbook": 0.13388910095398662,
+            "zroid": 0.14935149899583944,
+            "itab": 0.1682737047318802
           },
           "valueScore": {
-            "techbook": 0.45831233958386347,
-            "zroid": 0.48099978851254155,
-            "itab": 0.537680186280505
+            "techbook": 0.41840344048120814,
+            "zroid": 0.4667234343619982,
+            "itab": 0.5258553272871256
           },
           "valueScoreExPrice": {
-            "techbook": 0.45831233958386347,
-            "zroid": 0.48099978851254155,
-            "itab": 0.537680186280505
+            "techbook": 0.41840344048120814,
+            "zroid": 0.4667234343619982,
+            "itab": 0.5258553272871256
           }
         }
       }
@@ -4282,19 +4282,19 @@
           "payroll": 18612000,
           "rd": 15055857,
           "agents": 3786129,
-          "training": 870000,
-          "other": 8945211,
-          "total": 121181237
+          "training": 1670400,
+          "other": 9009003,
+          "total": 122045429
         },
-        "ebitda": 193660813.60465115,
+        "ebitda": 192796621.60465115,
         "depreciation": 1535965,
-        "financeCharges": 3250000,
-        "ebt": 188874848.60465115,
-        "taxation": 52884958,
-        "netProfit": 135989890.60465115,
-        "npMargin": 28.015983195063043,
-        "equity": 477039960.60465115,
-        "roe": 28.50702285659321,
+        "financeCharges": 0,
+        "ebt": 191260656.60465115,
+        "taxation": 53552984,
+        "netProfit": 137707672.60465115,
+        "npMargin": 28.369872380728257,
+        "equity": 478757742.60465115,
+        "roe": 28.76353954203671,
         "units": {
           "techbook": {
             "marketSize": 187588,
@@ -4373,19 +4373,19 @@
           "payroll": 18612000,
           "rd": 15055857,
           "agents": 3403640,
-          "training": 895000,
-          "other": 8358819,
-          "total": 113237356
+          "training": 1718400,
+          "other": 8424444,
+          "total": 114126381
         },
-        "ebitda": 156162336.39999998,
+        "ebitda": 155273311.39999998,
         "depreciation": 1535965,
-        "financeCharges": 3250000,
-        "ebt": 151376371.39999998,
-        "taxation": 42385384,
-        "netProfit": 108990987.39999998,
-        "npMargin": 24.977077602978518,
-        "equity": 450041057.4,
-        "roe": 24.218009803298447,
+        "financeCharges": 0,
+        "ebt": 153737346.39999998,
+        "taxation": 43046457,
+        "netProfit": 110690889.39999998,
+        "npMargin": 25.366638108707622,
+        "equity": 451740959.4,
+        "roe": 24.503177561543023,
         "units": {
           "techbook": {
             "marketSize": 187588,
@@ -4464,19 +4464,19 @@
           "payroll": 18612000,
           "rd": 18000000,
           "agents": 3545170,
-          "training": 870000,
-          "other": 11227739,
-          "total": 152102759
+          "training": 1670400,
+          "other": 11291531,
+          "total": 152966951
         },
-        "ebitda": 128767532.60000002,
+        "ebitda": 127903340.60000002,
         "depreciation": 1535965,
-        "financeCharges": 3900000,
-        "ebt": 123331567.60000002,
-        "taxation": 34532839,
-        "netProfit": 88798728.60000002,
-        "npMargin": 19.537287182432035,
-        "equity": 429848798.6,
-        "roe": 20.65813115895958,
+        "financeCharges": 650000,
+        "ebt": 125717375.60000002,
+        "taxation": 35200865,
+        "netProfit": 90516510.60000002,
+        "npMargin": 19.915229533408585,
+        "equity": 431566580.6,
+        "roe": 20.97393882402951,
         "units": {
           "techbook": {
             "marketSize": 187588,
@@ -4555,19 +4555,19 @@
           "payroll": 18612000,
           "rd": 15055857,
           "agents": 3545170,
-          "training": 870000,
-          "other": 8607207,
-          "total": 116602274
+          "training": 1670400,
+          "other": 8670999,
+          "total": 117466466
         },
-        "ebitda": 164268017.60000002,
+        "ebitda": 163403825.60000002,
         "depreciation": 1535965,
-        "financeCharges": 3250000,
-        "ebt": 159482052.60000002,
-        "taxation": 44654975,
-        "netProfit": 114827077.60000002,
-        "npMargin": 25.263983243456128,
-        "equity": 455877147.6,
-        "roe": 25.18816268911831,
+        "financeCharges": 0,
+        "ebt": 161867860.60000002,
+        "taxation": 45323001,
+        "netProfit": 116544859.60000002,
+        "npMargin": 25.641925594432678,
+        "equity": 457594929.6,
+        "roe": 25.469001525405016,
         "units": {
           "techbook": {
             "marketSize": 187588,
@@ -4629,59 +4629,59 @@
         "teamId": "team_1_test",
         "teamName": "Team 1",
         "revenueByProduct": {
-          "techbook": 91479300,
-          "zroid": 196367600,
-          "itab": 161091000
+          "techbook": 99382800,
+          "zroid": 202550400,
+          "itab": 164472000
         },
-        "totalRevenue": 448937900,
+        "totalRevenue": 466405200,
         "cogsByProduct": {
-          "techbook": 49678610.697674416,
-          "zroid": 61179572.8372093,
-          "itab": 31230781.744186047
+          "techbook": 53970673.488372095,
+          "zroid": 63105863.44186047,
+          "itab": 31886257.674418606
         },
-        "totalCogs": 142088965.27906975,
-        "grossProfit": 306848934.7209302,
-        "gpMargin": 68.34997328604473,
+        "totalCogs": 148962794.60465115,
+        "grossProfit": 317442405.39534885,
+        "gpMargin": 68.06150647448803,
         "opex": {
           "marketing": 30000000,
           "store": 44912040,
           "payroll": 13508000,
           "rd": 15055857,
-          "agents": 3501716,
-          "training": 630000,
-          "other": 8576327,
-          "total": 116183940
+          "agents": 3637961,
+          "training": 1209600,
+          "other": 8633380,
+          "total": 116956838
         },
-        "ebitda": 190664994.72093022,
+        "ebitda": 200485567.39534885,
         "depreciation": 1535965,
-        "financeCharges": 3250000,
-        "ebt": 185879029.72093022,
-        "taxation": 52046128,
-        "netProfit": 133832901.72093022,
-        "npMargin": 29.811005424342703,
-        "equity": 574260628.604387,
-        "roe": 23.305254627359943,
+        "financeCharges": 0,
+        "ebt": 198949602.39534885,
+        "taxation": 55705889,
+        "netProfit": 143243713.39534885,
+        "npMargin": 30.71228909869548,
+        "equity": 576055264.1730859,
+        "roe": 24.866314450050535,
         "units": {
           "techbook": {
             "marketSize": 197905,
             "forecast": 33050,
             "demand": 60641,
-            "available": 27721,
-            "actual": 27721
+            "available": 30116,
+            "actual": 30116
           },
           "zroid": {
             "marketSize": 279760,
             "forecast": 46720,
             "demand": 75375,
-            "available": 37763,
-            "actual": 37763
+            "available": 38952,
+            "actual": 38952
           },
           "itab": {
             "marketSize": 140953,
             "forecast": 23539,
             "demand": 65276,
-            "available": 23013,
-            "actual": 23013
+            "available": 23496,
+            "actual": 23496
           }
         },
         "totalScore": {
@@ -4690,9 +4690,9 @@
           "itab": 26.97802096554375
         },
         "marketShare": {
-          "techbook": 0.14007225689093253,
-          "zroid": 0.13498355733485845,
-          "itab": 0.16326718835356466
+          "techbook": 0.15217402288977033,
+          "zroid": 0.13923362882470688,
+          "itab": 0.16669386249317147
         },
         "price": {
           "techbook": 3300,
@@ -4714,65 +4714,65 @@
           "customerService": "Basic"
         },
         "unitsProduced": 39998,
-        "unitsSold": 88497
+        "unitsSold": 92564
       },
       {
         "teamId": "team_2_test",
         "teamName": "Team 2",
         "revenueByProduct": {
-          "techbook": 80113500,
-          "zroid": 184197800,
-          "itab": 147810600
+          "techbook": 86942100,
+          "zroid": 189662600,
+          "itab": 150853500
         },
-        "totalRevenue": 412121900,
+        "totalRevenue": 427458200,
         "cogsByProduct": {
-          "techbook": 50136996,
-          "zroid": 64533298.8,
-          "itab": 31640853.2
+          "techbook": 54410501.599999994,
+          "zroid": 66447879.599999994,
+          "itab": 32292226.999999996
         },
-        "totalCogs": 146311148,
-        "grossProfit": 265810752,
-        "gpMargin": 64.49808952157116,
+        "totalCogs": 153150608.2,
+        "grossProfit": 274307591.8,
+        "gpMargin": 64.17179312503538,
         "opex": {
           "marketing": 22000000,
           "store": 44912040,
           "payroll": 13434000,
           "rd": 15055857,
-          "agents": 3214551,
-          "training": 665000,
-          "other": 7912731,
-          "total": 107194179
+          "agents": 3334174,
+          "training": 1276800,
+          "other": 7971026,
+          "total": 107983897
         },
-        "ebitda": 158616573,
+        "ebitda": 166323694.8,
         "depreciation": 1535965,
-        "financeCharges": 3250000,
-        "ebt": 153830608,
-        "taxation": 43072570,
-        "netProfit": 110758038,
-        "npMargin": 26.875067304115603,
-        "equity": 519182662.1336,
-        "roe": 21.333154220681372,
+        "financeCharges": 0,
+        "ebt": 164787729.8,
+        "taxation": 46140564,
+        "netProfit": 118647165.80000001,
+        "npMargin": 27.756436956876723,
+        "equity": 520747900.14640003,
+        "roe": 22.783993131156986,
         "units": {
           "techbook": {
             "marketSize": 197905,
             "forecast": 33050,
             "demand": 56875,
-            "available": 28110,
-            "actual": 28110
+            "available": 30506,
+            "actual": 30506
           },
           "zroid": {
             "marketSize": 279760,
             "forecast": 46720,
             "demand": 64505,
-            "available": 40043,
-            "actual": 40043
+            "available": 41231,
+            "actual": 41231
           },
           "itab": {
             "marketSize": 140953,
             "forecast": 23539,
             "demand": 58913,
-            "available": 23462,
-            "actual": 23462
+            "available": 23945,
+            "actual": 23945
           }
         },
         "totalScore": {
@@ -4781,9 +4781,9 @@
           "itab": 24.348105866037535
         },
         "marketShare": {
-          "techbook": 0.14203784644147444,
-          "zroid": 0.14313340005719188,
-          "itab": 0.16645264733634615
+          "techbook": 0.1541446653697481,
+          "zroid": 0.14737989705461824,
+          "itab": 0.16987932147595297
         },
         "price": {
           "techbook": 2850,
@@ -4805,58 +4805,58 @@
           "customerService": "Basic"
         },
         "unitsProduced": 40000,
-        "unitsSold": 91615
+        "unitsSold": 95682
       },
       {
         "teamId": "team_3_test",
         "teamName": "Team 3",
         "revenueByProduct": {
-          "techbook": 79569000,
-          "zroid": 177177600,
+          "techbook": 86754000,
+          "zroid": 182884800,
           "itab": 146250000
         },
-        "totalRevenue": 402996600,
+        "totalRevenue": 415888800,
         "cogsByProduct": {
-          "techbook": 48112722,
-          "zroid": 60609504,
+          "techbook": 52457252,
+          "zroid": 62561842,
           "itab": 31027500
         },
-        "totalCogs": 139749726,
-        "grossProfit": 263246874,
-        "gpMargin": 65.3223560695053,
+        "totalCogs": 146046594,
+        "grossProfit": 269842206,
+        "gpMargin": 64.88325869799812,
         "opex": {
           "marketing": 25000000,
           "store": 86075860,
           "payroll": 13508000,
           "rd": 18000000,
-          "agents": 3143373,
-          "training": 630000,
-          "other": 11664671,
-          "total": 158021904
+          "agents": 3243933,
+          "training": 1209600,
+          "other": 11718880,
+          "total": 158756273
         },
-        "ebitda": 105224970,
+        "ebitda": 111085933,
         "depreciation": 1535965,
         "financeCharges": 1300000,
-        "ebt": 102389005,
-        "taxation": 28668921,
-        "netProfit": 73720084,
-        "npMargin": 18.29297914672233,
-        "equity": 474113380.0416,
-        "roe": 15.5490410318164,
+        "ebt": 108249968,
+        "taxation": 30309991,
+        "netProfit": 77939977,
+        "npMargin": 18.740580895662497,
+        "equity": 472536896.59679997,
+        "roe": 16.49394524773027,
         "units": {
           "techbook": {
             "marketSize": 197905,
             "forecast": 33050,
             "demand": 64787,
-            "available": 26523,
-            "actual": 26523
+            "available": 28918,
+            "actual": 28918
           },
           "zroid": {
             "marketSize": 279760,
             "forecast": 46720,
             "demand": 79281,
-            "available": 36912,
-            "actual": 36912
+            "available": 38101,
+            "actual": 38101
           },
           "itab": {
             "marketSize": 140953,
@@ -4872,8 +4872,8 @@
           "itab": 27.120474437056778
         },
         "marketShare": {
-          "techbook": 0.13401884742679568,
-          "zroid": 0.1319416642836717,
+          "techbook": 0.1461206134256335,
+          "zroid": 0.13619173577352017,
           "itab": 0.15962767731087668
         },
         "price": {
@@ -4896,65 +4896,65 @@
           "customerService": "Basic"
         },
         "unitsProduced": 40000,
-        "unitsSold": 85935
+        "unitsSold": 89519
       },
       {
         "teamId": "team_4_test",
         "teamName": "Team 4",
         "revenueByProduct": {
-          "techbook": 84066000,
-          "zroid": 187891200,
-          "itab": 149844500
+          "techbook": 91254000,
+          "zroid": 193598400,
+          "itab": 152984000
         },
-        "totalRevenue": 421801700,
+        "totalRevenue": 437836400,
         "cogsByProduct": {
-          "techbook": 50831908,
-          "zroid": 64274448,
-          "itab": 31790087
+          "techbook": 55409428.8,
+          "zroid": 66533316.8,
+          "itab": 32635017.599999998
         },
-        "totalCogs": 146896443,
-        "grossProfit": 274905257,
-        "gpMargin": 65.17405145593297,
+        "totalCogs": 154577763.2,
+        "grossProfit": 283258636.8,
+        "gpMargin": 64.69508629250561,
         "opex": {
           "marketing": 25000000,
           "store": 44912040,
           "payroll": 13508000,
           "rd": 15055857,
-          "agents": 3290053,
-          "training": 630000,
-          "other": 8160957,
-          "total": 110556907
+          "agents": 3415124,
+          "training": 1219200,
+          "other": 8217885,
+          "total": 111328106
         },
-        "ebitda": 164348350,
+        "ebitda": 171930530.8,
         "depreciation": 1535965,
-        "financeCharges": 3250000,
-        "ebt": 159562385,
-        "taxation": 44677468,
-        "netProfit": 114884917,
-        "npMargin": 27.23671265431126,
-        "equity": 534006010.7712,
-        "roe": 21.51378723885255,
+        "financeCharges": 0,
+        "ebt": 170394565.8,
+        "taxation": 47710478,
+        "netProfit": 122684087.80000001,
+        "npMargin": 28.020531824215624,
+        "equity": 535007544.9744,
+        "roe": 22.931281801992238,
         "units": {
           "techbook": {
             "marketSize": 197905,
             "forecast": 33050,
             "demand": 58497,
-            "available": 28022,
-            "actual": 28022
+            "available": 30418,
+            "actual": 30418
           },
           "zroid": {
             "marketSize": 279760,
             "forecast": 46720,
             "demand": 68769,
-            "available": 39144,
-            "actual": 39144
+            "available": 40333,
+            "actual": 40333
           },
           "itab": {
             "marketSize": 140953,
             "forecast": 23539,
             "demand": 61597,
-            "available": 23053,
-            "actual": 23053
+            "available": 23536,
+            "actual": 23536
           }
         },
         "totalScore": {
@@ -4963,9 +4963,9 @@
           "itab": 25.45752480403786
         },
         "marketShare": {
-          "techbook": 0.1415931886511205,
-          "zroid": 0.1399199313697455,
-          "itab": 0.16355097089100623
+          "techbook": 0.15370000757939414,
+          "zroid": 0.14417000285959394,
+          "itab": 0.16697764503061305
         },
         "price": {
           "techbook": 3000,
@@ -4974,7 +4974,7 @@
         },
         "staffCounts": {
           "engineers": 16,
-          "technicians": 20,
+          "technicians": 21,
           "semiSkilled": 27,
           "adminSales": 21,
           "customerService": 42
@@ -4987,7 +4987,7 @@
           "customerService": "Basic"
         },
         "unitsProduced": 40000,
-        "unitsSold": 90219
+        "unitsSold": 94287
       }
     ],
     "3": [
@@ -5014,25 +5014,25 @@
           "payroll": 9386000,
           "rd": 15055857,
           "agents": 3242241,
-          "training": 440000,
-          "other": 8291680,
-          "total": 112327818
+          "training": 844800,
+          "other": 8323943,
+          "total": 112764881
         },
-        "ebitda": 185678122.58370167,
+        "ebitda": 185241059.58370167,
         "depreciation": 1535965,
-        "financeCharges": 3250000,
-        "ebt": 180892157.58370167,
-        "taxation": 50649804,
-        "netProfit": 130242353.58370167,
-        "npMargin": 31.33297241525724,
-        "equity": 676021569.3807585,
-        "roe": 19.26600562508749,
+        "financeCharges": 0,
+        "ebt": 183705094.58370167,
+        "taxation": 51437426,
+        "netProfit": 132267668.58370167,
+        "npMargin": 31.820211299392,
+        "equity": 674031653.8078389,
+        "roe": 19.623361579011263,
         "units": {
           "techbook": {
             "marketSize": 208790,
             "forecast": 34868,
             "demand": 20715,
-            "available": 23383,
+            "available": 26890,
             "actual": 20715
           },
           "zroid": {
@@ -5087,58 +5087,58 @@
         "teamName": "Team 2",
         "revenueByProduct": {
           "techbook": 54913893.25598056,
-          "zroid": 161000000,
-          "itab": 141750000
+          "zroid": 162909000,
+          "itab": 146027700
         },
-        "totalRevenue": 357663893.25598055,
+        "totalRevenue": 363850593.25598055,
         "cogsByProduct": {
           "techbook": 33102480.21535951,
-          "zroid": 54110000,
-          "itab": 28867500
+          "zroid": 54751590,
+          "itab": 29738657
         },
-        "totalCogs": 116079980.21535951,
-        "grossProfit": 241583913.04062104,
-        "gpMargin": 67.54495424219942,
+        "totalCogs": 117592727.21535951,
+        "grossProfit": 246257866.04062104,
+        "gpMargin": 67.68104013159345,
         "opex": {
           "marketing": 22000000,
           "store": 44912040,
           "payroll": 9152000,
           "rd": 15055857,
-          "agents": 2789778,
-          "training": 480000,
-          "other": 7522857,
-          "total": 101912532
+          "agents": 2838035,
+          "training": 921600,
+          "other": 7561899,
+          "total": 102441431
         },
-        "ebitda": 139671381.04062104,
+        "ebitda": 143816435.04062104,
         "depreciation": 1535965,
-        "financeCharges": 3250000,
-        "ebt": 134885416.04062104,
-        "taxation": 37767916,
-        "netProfit": 97117500.04062104,
-        "npMargin": 27.153286052029273,
-        "equity": 588704400.9438211,
-        "roe": 16.496819097142907,
+        "financeCharges": 0,
+        "ebt": 142280470.04062104,
+        "taxation": 39838532,
+        "netProfit": 102441938.04062104,
+        "npMargin": 28.154945996899848,
+        "equity": 587111093.5742211,
+        "roe": 17.44847596337755,
         "units": {
           "techbook": {
             "marketSize": 208790,
             "forecast": 34868,
             "demand": 19268,
-            "available": 23500,
+            "available": 27602,
             "actual": 19268
           },
           "zroid": {
             "marketSize": 300742,
             "forecast": 50224,
             "demand": 35537,
-            "available": 35000,
-            "actual": 35000
+            "available": 35415,
+            "actual": 35415
           },
           "itab": {
             "marketSize": 155753,
             "forecast": 26011,
             "demand": 42335,
-            "available": 22500,
-            "actual": 22500
+            "available": 23179,
+            "actual": 23179
           }
         },
         "totalScore": {
@@ -5148,8 +5148,8 @@
         },
         "marketShare": {
           "techbook": 0.0922841132238134,
-          "zroid": 0.11637882304433701,
-          "itab": 0.14445949676731748
+          "zroid": 0.11775874337471987,
+          "itab": 0.1488189633586512
         },
         "price": {
           "techbook": 2850,
@@ -5171,7 +5171,7 @@
           "customerService": "Basic"
         },
         "unitsProduced": 40000,
-        "unitsSold": 76768
+        "unitsSold": 77862
       },
       {
         "teamId": "team_3_test",
@@ -5196,19 +5196,19 @@
           "payroll": 9386000,
           "rd": 18000000,
           "agents": 2981905,
-          "training": 440000,
-          "other": 12203008,
-          "total": 165314783
+          "training": 844800,
+          "other": 12235271,
+          "total": 165751846
         },
-        "ebitda": 94843384.86650032,
+        "ebitda": 94406321.86650032,
         "depreciation": 1535965,
         "financeCharges": 1950000,
-        "ebt": 91357419.86650032,
-        "taxation": 25580078,
-        "netProfit": 65777341.86650032,
-        "npMargin": 17.205890290049112,
-        "equity": 508589948.0425003,
-        "roe": 12.933276034980471,
+        "ebt": 90920356.86650032,
+        "taxation": 25457700,
+        "netProfit": 65462656.86650032,
+        "npMargin": 17.123575690032087,
+        "equity": 507339263.0425003,
+        "roe": 12.903132407675777,
         "units": {
           "techbook": {
             "marketSize": 208790,
@@ -5274,38 +5274,38 @@
         },
         "totalRevenue": 373755842.4272302,
         "cogsByProduct": {
-          "techbook": 34124617.103935614,
-          "zroid": 54194000,
-          "itab": 28921500.000000004
+          "techbook": 34275365.23808459,
+          "zroid": 54460000,
+          "itab": 29092500
         },
-        "totalCogs": 117240117.10393561,
-        "grossProfit": 256515725.32329458,
-        "gpMargin": 68.63189713836725,
+        "totalCogs": 117827865.23808458,
+        "grossProfit": 255927977.1891456,
+        "gpMargin": 68.4746425706976,
         "opex": {
           "marketing": 25000000,
           "store": 44912040,
           "payroll": 9386000,
           "rd": 15055857,
           "agents": 2915296,
-          "training": 440000,
-          "other": 7787423,
-          "total": 105496616
+          "training": 854400,
+          "other": 7820450,
+          "total": 105944043
         },
-        "ebitda": 151019109.32329458,
+        "ebitda": 149983934.1891456,
         "depreciation": 1535965,
-        "financeCharges": 3250000,
-        "ebt": 146233144.32329458,
-        "taxation": 40945280,
-        "netProfit": 105287864.32329458,
-        "npMargin": 28.17022568517949,
-        "equity": 612619947.9872947,
-        "roe": 17.18648971017153,
+        "financeCharges": 0,
+        "ebt": 148447969.1891456,
+        "taxation": 41565431,
+        "netProfit": 106882538.1891456,
+        "npMargin": 28.596887608507547,
+        "equity": 610079421.9491456,
+        "roe": 17.519446541511936,
         "units": {
           "techbook": {
             "marketSize": 208790,
             "forecast": 34868,
             "demand": 19835,
-            "available": 23500,
+            "available": 27421,
             "actual": 19835
           },
           "zroid": {
@@ -5340,7 +5340,7 @@
         },
         "staffCounts": {
           "engineers": 11,
-          "technicians": 14,
+          "technicians": 15,
           "semiSkilled": 19,
           "adminSales": 15,
           "customerService": 29

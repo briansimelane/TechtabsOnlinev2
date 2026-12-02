@@ -328,7 +328,7 @@ function getTeamBaseCapacity(team: Team): number {
       executedChanges += rec.decisions.operations.capacityChange;
     }
   }
-  return Math.max(0, (team.factoryCapacity || 40000) - executedChanges);
+  return Math.max(0, (team.factoryCapacity ?? 40000) - executedChanges);
 }
 
 // Helper: Get total factory capacity for a specific period P
@@ -352,7 +352,7 @@ function getTeamBaseStores(team: Team): number {
       executedChanges += rec.decisions.marketing.openCloseStores;
     }
   }
-  return Math.max(0, (team.storeCount || 5) - executedChanges);
+  return Math.max(0, (team.storeCount ?? 5) - executedChanges);
 }
 
 // Helper: Get total stores for a specific period P
