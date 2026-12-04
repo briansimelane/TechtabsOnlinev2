@@ -5,17 +5,42 @@ import {
   FINANCE_CONSTANTS,
   SUPPLIERS,
   YEAR_0_RECORD,
+  MAX_RETAIL_PRICES,
   getMarketSize,
 } from '../constants';
-import { ProductId, Team, TurnDecisions } from '../types';
+import { HRRole, ProductId, Team, TurnDecisions, ZenAuctionState } from '../types';
 import {
+  computeIndustryPerformance,
   getSupplierComponentCost,
   getSupplierFinishedGoodsCost,
   getSupplierPaymentTerms,
 } from './industryPerformance';
+import {
+  computeTeamPeriodBalanceSheet,
+  getTeamOpeningStaffForPeriod,
+} from './marketShareBackModel';
+import {
+  sCurve,
+  MARKET_ANCHORS,
+  getProductBuyingWeights,
+} from './SimulationEngine';
 import { capacityExpansionCost as calculateCapacityExpansionCost } from './capex';
 
 const TRAINING_PROGRAMS = (CONFIG as any).training_programs || {};
+
+export function getTrainingCostPerEmployee(level?: string): number {
+  const key = level || 'None';
+  return (
+    TRAINING_PROGRAMS[key]?.cost_per_employee ??
+    (key === 'Basic'
+      ? 9600
+      : key === 'Moderate'
+        ? 32000
+        : key === 'Advanced'
+          ? 48000
+          : 0)
+  );
+}
 
 export interface FinancialActualsSnapshot {
   balanceSheet: {
@@ -26,6 +51,41 @@ export interface FinancialActualsSnapshot {
     equity: number;
     longTermDebt: number;
     currentLiabilities: number;
+  };
+}
+
+export function getTeamOpeningBalanceSheet(
+  currentTeam: Team,
+  realTeams: Team[] = [],
+  zenAuction?: ZenAuctionState
+): FinancialActualsSnapshot {
+  const prevPeriod = Math.max(0, (currentTeam.currentPeriod || 1) - 1);
+  const rawRec =
+    currentTeam.history?.[prevPeriod] ||
+    (currentTeam.history as any)?.[String(prevPeriod)];
+
+  let ind = rawRec?.industry;
+  if (!ind && prevPeriod >= 1 && realTeams.length > 0) {
+    try {
+      const perfList = computeIndustryPerformance(realTeams, prevPeriod, zenAuction);
+      ind = perfList.find((p) => p.teamId === currentTeam.id);
+    } catch (e) {
+      // fallback to balance sheet record
+    }
+  }
+
+  const bs = computeTeamPeriodBalanceSheet(currentTeam, prevPeriod, realTeams, zenAuction);
+
+  return {
+    balanceSheet: {
+      cash: bs.cash,
+      receivables: bs.receivables,
+      inventory: bs.inventory,
+      fixedAssets: bs.fixedAssets,
+      equity: ind?.equity ?? bs.equity,
+      longTermDebt: bs.longTermDebt,
+      currentLiabilities: bs.currentLiabilities,
+    },
   };
 }
 
@@ -42,6 +102,7 @@ export interface FinancialForecastResult {
     total: number;
     byProduct: Record<ProductId, number>;
   };
+  maxRevenuePenalty: number;
   opex: {
     marketing: number;
     store: number;
@@ -60,6 +121,9 @@ export interface FinancialForecastResult {
   ebt: number;
   tax: number;
   netProfit: number;
+  grossProfitMargin: number;
+  netProfitMargin: number;
+  roe: number;
   balanceSheet: {
     cash: number;
     receivables: number;
@@ -82,9 +146,15 @@ export interface FinancialForecastResult {
 export function computeFinancialForecast(
   currentTeam: Team,
   decisions: TurnDecisions,
-  actuals: FinancialActualsSnapshot
+  actuals: FinancialActualsSnapshot,
+  isALPOverride?: boolean
 ): FinancialForecastResult {
   const currentPeriod = currentTeam.currentPeriod;
+  const openingStaff = getTeamOpeningStaffForPeriod(
+    currentTeam,
+    currentPeriod,
+    isALPOverride
+  );
 
   // Helper to get available inventory for sale
   const getAvailableInventory = (productId: ProductId) => {
@@ -103,16 +173,21 @@ export function computeFinancialForecast(
   // 1. Revenue & COGS
   const revenueByProduct: Record<ProductId, number> = { techbook: 0, zroid: 0, itab: 0 };
   let totalRevenue = 0;
+  let maxRevenuePenalty = 0;
 
   // Production Staff Costs (Technicians & Semi-skilled)
   let productionPayroll = 0;
-  const techCount =
-    Math.max(0, (currentTeam.staffCounts?.technicians ?? 0) + (decisions.hr.hiring?.technicians || 0));
+  const techCount = Math.max(
+    0,
+    (openingStaff.technicians ?? 0) + (decisions.hr.hiring?.technicians || 0)
+  );
   const techSalary = decisions.hr.salaries?.technicians ?? 0;
   productionPayroll += techCount * techSalary * 8;
 
-  const semiCount =
-    Math.max(0, (currentTeam.staffCounts?.semiSkilled ?? 0) + (decisions.hr.hiring?.semiSkilled || 0));
+  const semiCount = Math.max(
+    0,
+    (openingStaff.semiSkilled ?? 0) + (decisions.hr.hiring?.semiSkilled || 0)
+  );
   const semiSalary = decisions.hr.salaries?.semiSkilled ?? 0;
   productionPayroll += semiCount * semiSalary * 8;
 
@@ -121,7 +196,8 @@ export function computeFinancialForecast(
     (decisions.operations.production?.zroid || 0) +
     (decisions.operations.production?.itab || 0);
 
-  const laborCostPerUnit = totalProdUnitsPlanned > 0 ? productionPayroll / totalProdUnitsPlanned : 0;
+  const laborCostPerUnit =
+    totalProdUnitsPlanned > 0 ? productionPayroll / totalProdUnitsPlanned : 0;
 
   const cogsByProduct: Record<ProductId, number> = { techbook: 0, zroid: 0, itab: 0 };
   let totalCogs = 0;
@@ -143,6 +219,11 @@ export function computeFinancialForecast(
     const prodRev = salesUnits * price;
     revenueByProduct[p.id] = prodRev;
     totalRevenue += prodRev;
+
+    const maxP = MAX_RETAIL_PRICES[p.id];
+    if (maxP && price > maxP) {
+      maxRevenuePenalty += (price - maxP) * salesUnits;
+    }
 
     const alloc = decisions.procurement.supplierAllocation?.[p.id] || {};
     let productComponentCost = 0;
@@ -242,19 +323,19 @@ export function computeFinancialForecast(
 
   const engCount = Math.max(
     0,
-    (currentTeam.staffCounts?.engineers ?? 0) + (decisions.hr.hiring?.engineers || 0)
+    (openingStaff.engineers ?? 0) + (decisions.hr.hiring?.engineers || 0)
   );
   nonProdPayroll += engCount * (decisions.hr.salaries?.engineers ?? 0) * 8;
 
   const adminCount = Math.max(
     0,
-    (currentTeam.staffCounts?.adminSales ?? 0) + (decisions.hr.hiring?.adminSales || 0)
+    (openingStaff.adminSales ?? 0) + (decisions.hr.hiring?.adminSales || 0)
   );
   nonProdPayroll += adminCount * (decisions.hr.salaries?.adminSales ?? 0) * 8;
 
   const csCount = Math.max(
     0,
-    (currentTeam.staffCounts?.customerService ?? 0) +
+    (openingStaff.customerService ?? 0) +
       (decisions.hr.hiring?.customerService || 0)
   );
   nonProdPayroll += csCount * (decisions.hr.salaries?.customerService ?? 0) * 8;
@@ -264,19 +345,10 @@ export function computeFinancialForecast(
     (r) => {
       const count = Math.max(
         0,
-        (currentTeam.staffCounts?.[r] ?? 0) + (decisions.hr.hiring?.[r] || 0)
+        (openingStaff[r] ?? 0) + (decisions.hr.hiring?.[r] || 0)
       );
       const level = decisions.hr?.trainingLevels?.[r] || 'None';
-      const costPerEmployee =
-        TRAINING_PROGRAMS[level]?.cost_per_employee ??
-        (level === 'Basic'
-          ? 9600
-          : level === 'Moderate'
-            ? 32000
-            : level === 'Advanced'
-              ? 48000
-              : 0);
-      trainingOpex += count * costPerEmployee;
+      trainingOpex += count * getTrainingCostPerEmployee(level);
     }
   );
   const rdOpex = decisions.operations.rdBudget || 0;
@@ -305,7 +377,7 @@ export function computeFinancialForecast(
     total: totalOpex,
   };
 
-  const ebitda = grossProfitTotal - totalOpex;
+  const ebitda = grossProfitTotal - maxRevenuePenalty - totalOpex;
 
   // 3. Depreciation & Fixed Assets (matches SimulationEngine.ts: only capacity expansion is CapEx; store opening is OpEx)
   const currentFixedAssets = actuals.balanceSheet.fixedAssets;
@@ -387,6 +459,10 @@ export function computeFinancialForecast(
   const financingCashFlow = debtChange + equityChange - dividends;
   const operatingCashFlow = netCashFlow - investingCashFlow - financingCashFlow;
 
+  const grossProfitMargin = totalRevenue > 0 ? (grossProfitTotal / totalRevenue) * 100 : 0;
+  const netProfitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+  const roe = endingEquity !== 0 ? (netProfit / endingEquity) * 100 : 0;
+
   return {
     revenue: {
       total: totalRevenue,
@@ -400,6 +476,7 @@ export function computeFinancialForecast(
       total: grossProfitTotal,
       byProduct: grossProfitByProduct,
     },
+    maxRevenuePenalty,
     opex: opexBreakdown,
     ebitda,
     depreciation,
@@ -409,6 +486,9 @@ export function computeFinancialForecast(
     ebt,
     tax,
     netProfit,
+    grossProfitMargin,
+    netProfitMargin,
+    roe,
     balanceSheet: {
       cash: endingCash,
       receivables,
@@ -427,4 +507,294 @@ export function computeFinancialForecast(
       net: netCashFlow,
     },
   };
+}
+
+export function computeForecastSatisfaction(
+  currentTeam: Team,
+  decisions: TurnDecisions,
+  prevKPIs?: { customerSatisfaction?: number; employeeSatisfaction?: number },
+  isALPOverride?: boolean
+): { forecastedCSAT: number; forecastedESAT: number } {
+  const currentPeriod = currentTeam.currentPeriod || 1;
+  const pastPeriod = currentPeriod - 1;
+  const pastPeriodRecord =
+    currentTeam.history?.[pastPeriod] ||
+    (currentTeam.history as any)?.[String(pastPeriod)];
+  const pastInd = pastPeriodRecord?.industry;
+
+  const prevESAT =
+    pastInd?.kpis?.employeeSatisfaction ??
+    pastPeriodRecord?.kpis?.employeeSatisfaction ??
+    prevKPIs?.employeeSatisfaction ??
+    0.70;
+  const prevCSAT =
+    pastInd?.kpis?.customerSatisfaction ??
+    pastPeriodRecord?.kpis?.customerSatisfaction ??
+    prevKPIs?.customerSatisfaction ??
+    0.70;
+
+  const getAvailableInventory = (productId: ProductId) => {
+    const opening = Number(currentTeam.inventory?.[productId]) || 0;
+    const production = Number(decisions.operations.production?.[productId]) || 0;
+    const reqFG = Number(decisions.operations.reqFinishedGoods?.[productId]) || 0;
+    const allocFG = (
+      Object.values(decisions.procurement.supplierAllocation?.[productId] || {}) as {
+        finishedGoods?: number;
+      }[]
+    ).reduce((s, v) => s + (Number(v?.finishedGoods) || 0), 0);
+    return opening + production + Math.max(reqFG, allocFG);
+  };
+
+  const baseProductivities: Record<HRRole, number> = {
+    engineers: 1900,
+    technicians: 1500,
+    semiSkilled: 1150,
+    adminSales: 2600,
+    customerService: 1300,
+  };
+  const trainingEffects: Record<string, number> = {
+    None: 0,
+    Basic: 0.03,
+    Moderate: 0.055,
+    Advanced: 0.10,
+  };
+  const trainingFactorByLevel: Record<string, number> = {
+    None: 0.0,
+    Basic: 0.04,
+    Moderate: 0.10,
+    Advanced: 0.15,
+  };
+  const MARKET_BASE_SALARIES: Record<HRRole, number> = {
+    engineers: 55000,
+    technicians: 38000,
+    semiSkilled: 30000,
+    adminSales: 20000,
+    customerService: 9250,
+  };
+
+  const openingStaff = getTeamOpeningStaffForPeriod(
+    currentTeam,
+    currentPeriod,
+    isALPOverride
+  );
+  const hrRoles: HRRole[] = [
+    'engineers',
+    'technicians',
+    'semiSkilled',
+    'adminSales',
+    'customerService',
+  ];
+  const staffCountsForecast: Record<HRRole, number> = {
+    engineers: 0,
+    technicians: 0,
+    semiSkilled: 0,
+    adminSales: 0,
+    customerService: 0,
+  };
+  hrRoles.forEach((r) => {
+    staffCountsForecast[r] = Math.max(
+      0,
+      (openingStaff[r] || 0) + (decisions.hr.hiring?.[r] || 0)
+    );
+  });
+
+  const totalProductionUnits = PRODUCTS.reduce(
+    (sum, p) => sum + (decisions.operations.production?.[p.id] || 0),
+    0
+  );
+  let totalSalesUnits = 0;
+  PRODUCTS.forEach((p) => {
+    const share = decisions.marketing.forecastedMarketShare?.[p.id] || 0;
+    const demand = Math.round((getMarketSize(p.id, currentPeriod) * share) / 100);
+    const available = getAvailableInventory(p.id);
+    totalSalesUnits += Math.min(demand, available);
+  });
+  const requiredCS = Math.ceil(totalSalesUnits / 1300) || 20;
+
+  const getRoleCap = (r: HRRole) => {
+    const count = staffCountsForecast[r] || 0;
+    const trainLevel = decisions.hr.trainingLevels?.[r] || 'None';
+    const prodEff = trainingEffects[trainLevel] ?? 0;
+    return count * (baseProductivities[r] || 0) * (1 + prodEff);
+  };
+
+  const engCap = getRoleCap('engineers');
+  const techCap = getRoleCap('technicians');
+  const semiCap = getRoleCap('semiSkilled');
+  const adminCap = getRoleCap('adminSales');
+  const csCap = getRoleCap('customerService');
+
+  const utilizationByRole: Record<HRRole, number> = {
+    engineers: engCap > 0 ? totalProductionUnits / engCap : 1.0,
+    technicians: techCap > 0 ? totalProductionUnits / techCap : 1.0,
+    semiSkilled: semiCap > 0 ? totalProductionUnits / semiCap : 1.0,
+    adminSales: adminCap > 0 ? totalSalesUnits / adminCap : 1.0,
+    customerService: csCap > 0 ? totalSalesUnits / csCap : 1.0,
+  };
+
+  const prevSalaries =
+    currentPeriod > 1 && pastPeriodRecord?.salaries
+      ? pastPeriodRecord.salaries
+      : MARKET_BASE_SALARIES;
+
+  let totalStaffCount = 0;
+  let sumSalaryChange = 0;
+  let sumTrainingFactor = 0;
+  let sumUtilization = 0;
+
+  hrRoles.forEach((r) => {
+    const count = staffCountsForecast[r] || 0;
+    if (count <= 0) return;
+
+    totalStaffCount += count;
+
+    const baseSal = MARKET_BASE_SALARIES[r];
+    const prevSal = prevSalaries[r] ?? baseSal;
+    const newSal = decisions.hr.salaries?.[r] ?? prevSal;
+    const vsBase = baseSal > 0 ? (newSal - baseSal) / baseSal : 0;
+    const vsPrev = prevSal > 0 ? (newSal - prevSal) / prevSal : 0;
+    const change = vsPrev < 0 ? vsPrev : 0.65 * vsBase + 0.35 * vsPrev;
+    sumSalaryChange += change * count;
+
+    const trainLevel = decisions.hr.trainingLevels?.[r] || 'None';
+    const tf = trainingFactorByLevel[trainLevel] ?? 0.0;
+    sumTrainingFactor += tf * count;
+
+    const ut = utilizationByRole[r] ?? 1.0;
+    sumUtilization += ut * count;
+  });
+
+  const weightedSalaryChange =
+    totalStaffCount > 0
+      ? Math.max(-0.20, Math.min(0.50, sumSalaryChange / totalStaffCount))
+      : 0;
+  const weightedTrainingFactor =
+    totalStaffCount > 0 ? sumTrainingFactor / totalStaffCount : 0;
+  const weightedUtilization =
+    totalStaffCount > 0 ? sumUtilization / totalStaffCount : 1.0;
+
+  const salaryEffect =
+    weightedSalaryChange >= 0
+      ? 0.28 * weightedSalaryChange
+      : 0.45 * weightedSalaryChange;
+  const utilizationEffect =
+    weightedUtilization > 1.0 ? 0.25 * (weightedUtilization - 1.0) : 0.0;
+  const utilizationBonus =
+    weightedUtilization < 1.0 ? 0.12 * (1.0 - weightedUtilization) : 0.0;
+
+  const rawTargetESAT =
+    0.715 +
+    salaryEffect +
+    0.55 * weightedTrainingFactor -
+    utilizationEffect +
+    utilizationBonus;
+  const targetESAT =
+    rawTargetESAT > 0.78 ? 0.78 + 0.45 * (rawTargetESAT - 0.78) : rawTargetESAT;
+  const calculatedESAT = prevESAT * 0.55 + targetESAT * 0.45;
+  const esatChangeVal = calculatedESAT - prevESAT;
+  const limitedESAT = prevESAT + Math.max(-0.08, Math.min(0.08, esatChangeVal));
+  const forecastedESAT = Math.min(0.95, Math.max(0.10, limitedESAT));
+
+  // CSAT (matches SimulationEngine.ts & Dashboard.tsx)
+  let totalSalesUnitsForCSAT = 0;
+  let sumProductCSAT = 0;
+
+  PRODUCTS.forEach((p) => {
+    const w = getProductBuyingWeights(p.id, currentPeriod, Boolean(isALPOverride));
+    const sPrice = sCurve(
+      decisions.marketing.prices?.[p.id] ?? 0,
+      MARKET_ANCHORS.price[p.name.toLowerCase()] || MARKET_ANCHORS.price[p.id],
+      false
+    );
+    const terms = decisions.finance.debtorsDays?.[p.id] ?? 30;
+    const sTerms = sCurve(terms, MARKET_ANCHORS.paymentTerms, true);
+
+    const productRDSplit = decisions.operations.rdSplits?.[p.id] || 0;
+    const productRD = (decisions.operations.rdBudget || 0) * productRDSplit;
+    const innovBase = 2000000;
+    const estimatedInnovScore = Math.min(
+      10,
+      (productRD / innovBase) * 2 + (currentTeam.features?.[p.id] || 0) * 0.5
+    );
+    const sInnov = sCurve(estimatedInnovScore, MARKET_ANCHORS.innovation, true);
+
+    const productAd =
+      (decisions.marketing.advertisingBudget || 0) *
+        (decisions.marketing.adSplits?.[p.id] || 0) +
+      (decisions.marketing.generalAdSplit
+        ? (decisions.marketing.advertisingBudget || 0) *
+          decisions.marketing.generalAdSplit *
+          0.5
+        : 0);
+    const sAd = sCurve(productAd, MARKET_ANCHORS.adSpend, true);
+
+    const totalStores =
+      (currentTeam.storeCount ?? 0) + (decisions.marketing.openCloseStores || 0);
+    const sStores = sCurve(totalStores, MARKET_ANCHORS.stores, true);
+    const sAgents = sCurve(
+      decisions.marketing.agentCommission || 0,
+      MARKET_ANCHORS.agents,
+      true
+    );
+
+    const totalWeight =
+      (w.price || 0) +
+      (w.terms || 0) +
+      (w.innov || 0) +
+      (w.ad || 0) +
+      (w.stores || 0) +
+      (w.agents || 0);
+    const rawScore =
+      (sPrice * (w.price || 1) +
+        sTerms * (w.terms || 1) +
+        sInnov * (w.innov || 1) +
+        sAd * (w.ad || 1) +
+        sStores * (w.stores || 1) +
+        sAgents * (w.agents || 1)) /
+      Math.max(1, totalWeight);
+
+    const share = decisions.marketing.forecastedMarketShare?.[p.id] || 0;
+    const demand = Math.round((getMarketSize(p.id, currentPeriod) * share) / 100);
+    const available = getAvailableInventory(p.id);
+    const unitsSold = Math.min(demand, available);
+
+    sumProductCSAT += rawScore * unitsSold;
+    totalSalesUnitsForCSAT += unitsSold;
+  });
+
+  const weightedCustomerScore =
+    totalSalesUnitsForCSAT > 0 ? sumProductCSAT / totalSalesUnitsForCSAT : 0.5;
+
+  let totalSalesDemand = 0;
+  let sumStockoutPenalty = 0;
+  PRODUCTS.forEach((p) => {
+    const share = decisions.marketing.forecastedMarketShare?.[p.id] || 0;
+    const demand = Math.round((getMarketSize(p.id, currentPeriod) * share) / 100);
+    const available = getAvailableInventory(p.id);
+    const stockoutRatio = demand > 0 ? available / demand : 1.0;
+    const effectiveRatio = Math.min(1.0, stockoutRatio / 0.90);
+    const penalty = effectiveRatio < 1.0 ? 0.08 * (1.0 - effectiveRatio) : 0.0;
+    sumStockoutPenalty += penalty * demand;
+    totalSalesDemand += demand;
+  });
+  const avgStockoutPenalty =
+    totalSalesDemand > 0 ? sumStockoutPenalty / totalSalesDemand : 0.0;
+
+  const csAgentRatio =
+    requiredCS > 0 ? staffCountsForecast.customerService / requiredCS : 1.0;
+  const csAgentEffect =
+    csAgentRatio >= 1.0
+      ? Math.min(0.045, 0.015 + 0.03 * (csAgentRatio - 1.0))
+      : -0.08 * (1.0 - csAgentRatio);
+
+  const rawTargetCSAT =
+    0.555 + 0.42 * weightedCustomerScore + csAgentEffect - avgStockoutPenalty;
+  const targetCSAT =
+    rawTargetCSAT > 0.78 ? 0.78 + 0.45 * (rawTargetCSAT - 0.78) : rawTargetCSAT;
+  const calculatedCSAT = prevCSAT * 0.55 + targetCSAT * 0.45;
+  const csatChangeVal = calculatedCSAT - prevCSAT;
+  const limitedCSAT = prevCSAT + Math.max(-0.09, Math.min(0.09, csatChangeVal));
+  const forecastedCSAT = Math.min(0.95, Math.max(0.10, limitedCSAT));
+
+  return { forecastedCSAT, forecastedESAT };
 }

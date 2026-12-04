@@ -3,7 +3,12 @@ import { INITIAL_DECISIONS, INITIAL_STATE, YEAR_0_RECORD, FINANCE_CONSTANTS } fr
 import { Team, TurnDecisions } from '../types';
 import { processTurn } from '../utils/SimulationEngine';
 import { computeIndustryPerformance } from '../utils/industryPerformance';
-import { computeFinancialForecast } from '../utils/financialForecast';
+import {
+  computeFinancialForecast,
+  computeForecastSatisfaction,
+  getTeamOpeningBalanceSheet,
+  getTrainingCostPerEmployee,
+} from '../utils/financialForecast';
 
 function makeTeam(overrides: Partial<Team> = {}): Team {
   return {
@@ -212,6 +217,58 @@ console.log('--- Running Financial Fixes & Balance Sheet Integrity Tests ---');
   assert.strictEqual(ind.opex.payroll, 0, '0 non-prod staff must incur R0 opex payroll');
   assert.strictEqual(fcst.opex.payroll, 0, 'Forecast 0 non-prod staff must incur R0 opex payroll');
   console.log('✅ Test 8 Passed: Zero stores and zero staff do not fall back to non-zero defaults');
+}
+
+// Test 9: Forecast derived ratios (GP%, NP%, ROE) match exact recalculation from Income Statement & Balance Sheet
+{
+  const team = makeTeam({ longTermDebt: 5000000, cashBalance: -25000000 });
+  const decs = makeDecisions({
+    finance: { ...INITIAL_DECISIONS.finance, debtChange: 5000000, equityChange: -20000000, dividends: 5000000 },
+  });
+  const openingBS = getTeamOpeningBalanceSheet(team, [team]);
+  const fcst = computeFinancialForecast(team, decs, openingBS, false);
+
+  const manualGpPct = (fcst.grossProfit.total / fcst.revenue.total) * 100;
+  const manualNpPct = (fcst.netProfit / fcst.revenue.total) * 100;
+  const manualRoe = (fcst.netProfit / fcst.balanceSheet.equity) * 100;
+
+  assert.ok(Math.abs(fcst.grossProfitMargin - manualGpPct) < 1e-9, 'GP% must equal Gross Profit / Revenue * 100');
+  assert.ok(Math.abs(fcst.netProfitMargin - manualNpPct) < 1e-9, 'NP% must equal Net Profit / Revenue * 100');
+  assert.ok(Math.abs(fcst.roe - manualRoe) < 1e-9, 'ROE must equal Net Profit / Ending Equity * 100');
+  console.log('✅ Test 9 Passed: Forecast GP%, NP%, and ROE match exact manual recalculation from Financial Reports');
+}
+
+// Test 10: Max Revenue Penalty is reflected in forecast EBITDA and Net Profit
+{
+  const team = makeTeam();
+  const baseDecs = makeDecisions({ marketing: { ...INITIAL_DECISIONS.marketing, prices: { techbook: 6000, zroid: 8250, itab: 11850 } } });
+  const overDecs = makeDecisions({ marketing: { ...INITIAL_DECISIONS.marketing, prices: { techbook: 7000, zroid: 8250, itab: 11850 } } });
+  const baseFcst = computeFinancialForecast(team, baseDecs, { balanceSheet: YEAR_0_RECORD.balanceSheet });
+  const overFcst = computeFinancialForecast(team, overDecs, { balanceSheet: YEAR_0_RECORD.balanceSheet });
+
+  assert.strictEqual(baseFcst.maxRevenuePenalty, 0, 'Prices at cap must incur R0 maxRevenuePenalty');
+  assert.ok(overFcst.maxRevenuePenalty > 0, 'Prices above cap must incur positive maxRevenuePenalty');
+  assert.strictEqual(
+    overFcst.ebitda,
+    overFcst.grossProfit.total - overFcst.maxRevenuePenalty - overFcst.opex.total,
+    'Forecast EBITDA must deduct maxRevenuePenalty'
+  );
+  console.log('✅ Test 10 Passed: Max Revenue Penalty flows through forecast EBITDA and Net Profit');
+}
+
+// Test 11: Unified training cost helper & shared CSAT/ESAT forecast helper
+{
+  assert.strictEqual(getTrainingCostPerEmployee('None'), 0);
+  assert.strictEqual(getTrainingCostPerEmployee('Basic'), 9600);
+  assert.strictEqual(getTrainingCostPerEmployee('Moderate'), 32000);
+  assert.strictEqual(getTrainingCostPerEmployee('Advanced'), 48000);
+
+  const team = makeTeam();
+  const decs = makeDecisions();
+  const sat = computeForecastSatisfaction(team, decs, { customerSatisfaction: 0.70, employeeSatisfaction: 0.70 }, false);
+  assert.ok(sat.forecastedCSAT >= 0.10 && sat.forecastedCSAT <= 0.95, 'CSAT must be within [0.10, 0.95]');
+  assert.ok(sat.forecastedESAT >= 0.10 && sat.forecastedESAT <= 0.95, 'ESAT must be within [0.10, 0.95]');
+  console.log('✅ Test 11 Passed: Unified training costs & shared CSAT/ESAT forecast verified');
 }
 
 console.log('🎉 All Financial Fixes & Balance Sheet Integrity tests passed successfully!');

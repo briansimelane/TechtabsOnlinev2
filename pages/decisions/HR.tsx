@@ -7,6 +7,7 @@ import DecisionsSummary from '../../components/DecisionsSummary';
 import { formatCurrency, formatNumber, formatPercent, parseNumber } from '../../utils/numberFormat';
 import { useFlashOnChange } from '../../utils/useFlashOnChange';
 import { getTeamOpeningStaffForPeriod } from '../../utils/marketShareBackModel';
+import { getTrainingCostPerEmployee } from '../../utils/financialForecast';
 
 const HR: React.FC = () => {
   const { decisions, updateDecisions, currentTeam, lastPeriodKPIs, isReadOnly, currentRole, classes, currentClassId } = useSimulation();
@@ -89,8 +90,8 @@ const HR: React.FC = () => {
   const getTrainingCost = (role: HRRole) => {
       const level = hr.trainingLevels[role];
       const endingStaff = getEndingStaff(role);
-      // Assuming training cost is per person per year/period
-      return endingStaff * HR_CONSTANTS.trainingCosts[level];
+      // Matches config.json training_programs & Financial Reports / SimulationEngine
+      return endingStaff * getTrainingCostPerEmployee(level);
   };
 
   // Helper to get available inventory for sale
