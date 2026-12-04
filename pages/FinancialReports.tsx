@@ -204,9 +204,10 @@ const FinancialReports: React.FC = () => {
       decisions,
       actuals,
       Boolean(currentClass?.isActionLearningProject),
-      currentClass?.zenAuction
+      currentClass?.zenAuction,
+      realTeams
     );
-  }, [decisions, currentTeam, actuals, isGlobalMarkets, edition, currentClass?.isActionLearningProject, currentClass?.zenAuction]);
+  }, [decisions, currentTeam, actuals, isGlobalMarkets, edition, currentClass?.isActionLearningProject, currentClass?.zenAuction, realTeams]);
 
   const currentPeriodZenInvestment = useMemo(
     () => getTeamZenInvestmentShare(currentTeam.id, currentTeam.currentPeriod, currentClass?.zenAuction),
@@ -827,12 +828,24 @@ const FinancialReports: React.FC = () => {
                                        <td className="py-1 px-4 text-right text-slate-400">{formatCurrency(actuals.tax)}</td>
                                        <td className={`py-1 px-4 text-right ${getVarColor(forecast.tax, actuals.tax, true)}`}>{calculateVar(forecast.tax, actuals.tax)}</td>
                                    </tr>
-                                   {(Boolean(currentClass?.isActionLearningProject) || (actuals.otherIncome ?? 0) !== 0) && (
+                                   {(Boolean(currentClass?.isActionLearningProject) || (actuals.otherIncome ?? 0) !== 0 || ((forecast as any)?.otherIncome ?? 0) !== 0) && (
                                      <tr className="font-semibold bg-indigo-50/40 text-indigo-900">
-                                       <td className="py-1.5 px-4">Add: Other Income (Regional Opportunities)</td>
-                                       <td className="py-1.5 px-4 text-right text-xs text-indigo-600 italic">Allocated on submission</td>
+                                       <td className="py-1.5 px-4">
+                                         Add: Other Income ({(forecast as any)?.zenForecast?.isOwner ? 'Zen B2B Profit / Regional Opportunities' : 'Regional Opportunities'})
+                                       </td>
+                                       <td className="py-1.5 px-4 text-right">
+                                         {(forecast as any)?.zenForecast?.isOwner || ((forecast as any)?.otherIncome ?? 0) !== 0 ? (
+                                           <span className="font-mono font-bold text-indigo-800">{formatCurrency((forecast as any)?.otherIncome ?? 0)}</span>
+                                         ) : (
+                                           <span className="text-xs text-indigo-600 italic">Allocated on submission</span>
+                                         )}
+                                       </td>
                                        <td className="py-1.5 px-4 text-right">{formatCurrency(actuals.otherIncome ?? 0)}</td>
-                                       <td className="py-1.5 px-4 text-right text-slate-400">—</td>
+                                       <td className="py-1.5 px-4 text-right text-slate-400">
+                                         {((forecast as any)?.zenForecast?.isOwner || ((forecast as any)?.otherIncome ?? 0) !== 0)
+                                           ? calculateVar((forecast as any)?.otherIncome ?? 0, actuals.otherIncome ?? 0)
+                                           : '—'}
+                                       </td>
                                      </tr>
                                    )}
 
@@ -848,6 +861,67 @@ const FinancialReports: React.FC = () => {
                            </div>
                       </div>
                   </div>
+
+                  {(forecast as any)?.zenForecast && (
+                    <div className="mt-6 bg-white rounded-lg border border-emerald-200 shadow-sm overflow-hidden">
+                      <div className="bg-emerald-700 px-4 sm:px-6 py-3 text-white flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h3 className="text-sm sm:text-base font-bold">
+                            Zen Acquisition &amp; Live B2B Sales Preview — Forecast Year {currentTeam.currentPeriod}
+                          </h3>
+                          <p className="text-xs text-emerald-100">
+                            Live preview from confirmed Zen JV ownership and current third-party Zen procurement allocations
+                          </p>
+                        </div>
+                        <span className="font-mono font-bold text-sm sm:text-base bg-emerald-800/80 px-3 py-1 rounded">
+                          Forecast Other Income: +{formatCurrency((forecast as any).zenForecast.netOfOpportunity)}
+                        </span>
+                      </div>
+                      <div className="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+                        <div className="border border-slate-200 rounded-lg p-4 space-y-2.5 bg-slate-50/40">
+                          <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span className="font-bold text-slate-900">Zen Ownership &amp; Balance Sheet Impact</span>
+                            <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${(forecast as any).zenForecast.isOwner ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-600'}`}>
+                              {(forecast as any).zenForecast.isOwner ? `JV Owner (${(forecast as any).zenForecast.ownershipPct}%)` : 'External Buyer'}
+                            </span>
+                          </div>
+                          <div className="flex justify-between text-slate-600">
+                            <span>Winning Auction Bid:</span>
+                            <span className="font-mono">{formatCurrency((forecast as any).zenForecast.winningBidAmount)}</span>
+                          </div>
+                          <div className="flex justify-between text-slate-600">
+                            <span>Your Investment Share (Non-Current Asset):</span>
+                            <span className="font-mono font-bold text-indigo-700">{formatCurrency((forecast as any).zenForecast.purchasePriceShare)}</span>
+                          </div>
+                          <div className="flex justify-between text-slate-600">
+                            <span>Cash Impact (Investing Cash Flow):</span>
+                            <span className="font-mono font-bold text-rose-600">-{formatCurrency((forecast as any).zenForecast.purchasePriceShare)}</span>
+                          </div>
+                        </div>
+
+                        <div className="border border-slate-200 rounded-lg p-4 space-y-2.5 bg-slate-50/40">
+                          <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span className="font-bold text-slate-900">Live Third-Party B2B Sales Pool</span>
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                              Live Forecast
+                            </span>
+                          </div>
+                          <div className="flex justify-between text-slate-600">
+                            <span>Third-Party Units Allocated to Zen:</span>
+                            <span className="font-mono">{formatNumber((forecast as any).zenForecast.totalExternalUnitsSold, 0)} units</span>
+                          </div>
+                          <div className="flex justify-between text-slate-600">
+                            <span>Total Zen B2B Profit Pool:</span>
+                            <span className="font-mono">{formatCurrency((forecast as any).zenForecast.totalZenB2BProfit)}</span>
+                          </div>
+                          <div className="flex justify-between font-bold pt-2 border-t border-slate-200 text-slate-900">
+                            <span>Your B2B Profit Share (Added to Other Income):</span>
+                            <span className="font-mono text-emerald-700">+{formatCurrency((forecast as any).zenForecast.netOfOpportunity)}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {actuals.alpOpportunities && (
                     <div className="mt-6 bg-white rounded-lg border border-indigo-200 shadow-sm overflow-hidden">

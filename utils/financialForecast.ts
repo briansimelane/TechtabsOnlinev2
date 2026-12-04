@@ -6,6 +6,8 @@ import {
   SUPPLIERS,
   YEAR_0_RECORD,
   MAX_RETAIL_PRICES,
+  ZEN_RESERVE_PRICE,
+  ZEN_TRANSFER_COSTS,
   getMarketSize,
 } from '../constants';
 import { HRRole, ProductId, Team, TurnDecisions, ZenAuctionState } from '../types';
@@ -17,6 +19,7 @@ import {
 } from './industryPerformance';
 import {
   computeTeamPeriodBalanceSheet,
+  getDecisionsForTeamPeriod,
   getTeamOpeningStaffForPeriod,
 } from './marketShareBackModel';
 import {
@@ -92,6 +95,94 @@ export function getTeamOpeningBalanceSheet(
   };
 }
 
+export interface ZenForecastPreview {
+  isOwner: boolean;
+  ownershipPct: number;
+  winningBidAmount: number;
+  purchasePriceShare: number;
+  totalExternalUnitsSold: number;
+  totalExternalSalesRevenue: number;
+  totalExternalTransferCost: number;
+  totalZenB2BProfit: number;
+  netOfOpportunity: number;
+}
+
+export function computeTeamZenForecast(
+  teamId: string,
+  period: number,
+  allTeams: Team[] = [],
+  zenAuction?: ZenAuctionState
+): ZenForecastPreview | undefined {
+  if (period !== 3 || !zenAuction?.isAwarded) return undefined;
+
+  const winningBidAmount = zenAuction.winningAmount || ZEN_RESERVE_PRICE;
+  const ownerSplits: Record<string, number> =
+    zenAuction.jvSplits && Object.keys(zenAuction.jvSplits).length > 0
+      ? zenAuction.jvSplits
+      : zenAuction.winningTeamId
+        ? { [zenAuction.winningTeamId]: 100 }
+        : {};
+
+  const ownershipPct = Number(ownerSplits[teamId]) || 0;
+  const isOwner = ownershipPct > 0;
+  const purchasePriceShare = Math.round(winningBidAmount * (ownershipPct / 100));
+
+  const activeTransferCosts = zenAuction.transferCosts || ZEN_TRANSFER_COSTS;
+  const pIds: ProductId[] = ['techbook', 'zroid', 'itab'];
+
+  let totalExternalUnitsSold = 0;
+  let totalExternalSalesRevenue = 0;
+  let totalExternalTransferCost = 0;
+  let totalZenB2BProfit = 0;
+
+  allTeams
+    .filter((t) => !t.isArchived)
+    .forEach((buyerTeam) => {
+      const isBuyerOwner = (Number(ownerSplits[buyerTeam.id]) || 0) > 0;
+      if (isBuyerOwner) return;
+
+      const buyerDec = getDecisionsForTeamPeriod(buyerTeam, 3);
+      pIds.forEach((pId) => {
+        const zenAlloc = buyerDec.procurement?.supplierAllocation?.[pId]?.Zen;
+        const compUnits = Number(zenAlloc?.components) || 0;
+        const fgUnits = Number(zenAlloc?.finishedGoods) || 0;
+        if (compUnits <= 0 && fgUnits <= 0) return;
+
+        const compTransfer =
+          activeTransferCosts[pId]?.components ?? ZEN_TRANSFER_COSTS[pId].components;
+        const fgTransfer =
+          activeTransferCosts[pId]?.finishedGoods ?? ZEN_TRANSFER_COSTS[pId].finishedGoods;
+
+        const compPrice = getSupplierComponentCost(pId, 'Zen', buyerDec);
+        const fgPrice = getSupplierFinishedGoodsCost(pId, 'Zen', buyerDec);
+
+        const rev = compUnits * compPrice + fgUnits * fgPrice;
+        const tCost = compUnits * compTransfer + fgUnits * fgTransfer;
+
+        totalExternalUnitsSold += compUnits + fgUnits;
+        totalExternalSalesRevenue += rev;
+        totalExternalTransferCost += tCost;
+        totalZenB2BProfit += rev - tCost;
+      });
+    });
+
+  const netOfOpportunity = isOwner
+    ? Math.round(totalZenB2BProfit * (ownershipPct / 100))
+    : 0;
+
+  return {
+    isOwner,
+    ownershipPct,
+    winningBidAmount,
+    purchasePriceShare,
+    totalExternalUnitsSold,
+    totalExternalSalesRevenue,
+    totalExternalTransferCost,
+    totalZenB2BProfit,
+    netOfOpportunity,
+  };
+}
+
 export interface FinancialForecastResult {
   revenue: {
     total: number;
@@ -123,6 +214,8 @@ export interface FinancialForecastResult {
   overdraftInterest: number;
   ebt: number;
   tax: number;
+  otherIncome: number;
+  zenForecast?: ZenForecastPreview;
   netProfit: number;
   grossProfitMargin: number;
   netProfitMargin: number;
@@ -152,7 +245,8 @@ export function computeFinancialForecast(
   decisions: TurnDecisions,
   actuals: FinancialActualsSnapshot,
   isALPOverride?: boolean,
-  zenAuction?: ZenAuctionState
+  zenAuction?: ZenAuctionState,
+  allTeams: Team[] = []
 ): FinancialForecastResult {
   const currentPeriod = currentTeam.currentPeriod;
   const openingStaff = getTeamOpeningStaffForPeriod(
@@ -404,7 +498,16 @@ export function computeFinancialForecast(
 
   const ebt = ebitda - depreciation - interest;
   const tax = ebt > 0 ? ebt * FINANCE_CONSTANTS.taxRate : 0;
-  const netProfit = ebt - tax;
+
+  // Live Zen B2B Profit Preview (Other Income for owning teams in Year 3 once auction is awarded)
+  const zenForecast = computeTeamZenForecast(
+    currentTeam.id,
+    currentPeriod,
+    allTeams,
+    zenAuction
+  );
+  const otherIncome = zenForecast?.netOfOpportunity ?? 0;
+  const netProfit = ebt - tax + otherIncome;
 
   // 5. Balance Sheet Items (aligned with SimulationEngine.ts)
   const openingEquity = actuals.balanceSheet.equity;
@@ -506,6 +609,8 @@ export function computeFinancialForecast(
     overdraftInterest,
     ebt,
     tax,
+    otherIncome,
+    ...(zenForecast ? { zenForecast } : {}),
     netProfit,
     grossProfitMargin,
     netProfitMargin,

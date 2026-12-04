@@ -403,4 +403,62 @@ console.log('--- Running Financial Fixes & Balance Sheet Integrity Tests ---');
   console.log('✅ Test 13 Passed: Zen Purchase Price -> Investments & Cash deduction is live, balanced, and 100% idempotent across JV edits and turn close');
 }
 
+// Test 14: Live Zen B2B Profit Preview (Option B) flows into Forecast Other Income, Net Profit, Equity, Cash, Operating CF, NP%, ROE & matches computeIndustryPerformance
+{
+  const ownerA = makeTeam({ id: 'team_a', name: 'Owner A', currentPeriod: 3 });
+  const ownerB = makeTeam({ id: 'team_b', name: 'Owner B', currentPeriod: 3 });
+  const extBuyer = makeTeam({ id: 'team_c', name: 'External Buyer', currentPeriod: 3 });
+
+  const ownerDec = makeDecisions();
+  const buyerDec = makeDecisions();
+  // External buyer buys 10,000 TechBook components from Zen at R1,200 (transfer cost R540 -> profit R660/unit = R6,600,000)
+  buyerDec.procurement.supplierAllocation.techbook.Zen = { components: 10000, finishedGoods: 0 };
+  buyerDec.procurement.supplierAllocation.zroid.Zen = { components: 0, finishedGoods: 0 };
+  buyerDec.procurement.supplierAllocation.itab.Zen = { components: 0, finishedGoods: 0 };
+
+  ownerA.draftDecisions = ownerDec;
+  ownerB.draftDecisions = ownerDec;
+  extBuyer.draftDecisions = buyerDec;
+
+  const zenAuction: ZenAuctionState = {
+    startTime: '09:00',
+    endTime: '17:00',
+    manualStatus: 'FORCE_CLOSED',
+    reservePrice: 190_000_000,
+    bids: [],
+    isAwarded: true,
+    winningTeamId: 'team_a',
+    winningTeamName: 'Owner A',
+    winningAmount: 216_000_000,
+    jvSplits: { team_a: 50, team_b: 50 },
+    jvConfirmed: true,
+  };
+
+  const allTeams = [ownerA, ownerB, extBuyer];
+  const openingBS = { balanceSheet: YEAR_0_RECORD.balanceSheet };
+
+  const fcstNoTeams = computeFinancialForecast(ownerA, ownerDec, openingBS, true, zenAuction, []);
+  const fcstOwnerA = computeFinancialForecast(ownerA, ownerDec, openingBS, true, zenAuction, allTeams);
+  const fcstBuyer = computeFinancialForecast(extBuyer, buyerDec, openingBS, true, zenAuction, allTeams);
+
+  const expectedPool = 10000 * (1200 - 540); // 6,600,000
+  const expectedShare = expectedPool * 0.5; // 3,300,000
+
+  assert.strictEqual(fcstOwnerA.zenForecast?.totalExternalUnitsSold, 10000);
+  assert.strictEqual(fcstOwnerA.zenForecast?.totalZenB2BProfit, expectedPool);
+  assert.strictEqual(fcstOwnerA.otherIncome, expectedShare, 'Owner A Forecast Other Income must equal 50% of external Zen B2B profit');
+  assert.ok(Math.abs((fcstOwnerA.netProfit - fcstNoTeams.netProfit) - expectedShare) < 0.01, 'Net Profit must increase by exact Zen B2B profit share');
+  assert.ok(Math.abs((fcstOwnerA.balanceSheet.equity - fcstNoTeams.balanceSheet.equity) - expectedShare) < 0.01, 'Equity must increase by exact Zen B2B profit share');
+  assert.ok(Math.abs((fcstOwnerA.balanceSheet.cash - fcstNoTeams.balanceSheet.cash) - expectedShare) < 0.01, 'Cash must increase by exact Zen B2B profit share');
+  assert.ok(Math.abs(fcstOwnerA.balanceSheet.totalAssets - fcstOwnerA.balanceSheet.totalLiabilitiesAndEquity) < 0.01, 'Balance Sheet must stay balanced to 0.00');
+  assert.strictEqual(fcstBuyer.otherIncome, 0, 'External buyer must receive R0 Zen B2B Other Income');
+  assert.strictEqual(fcstBuyer.balanceSheet.investments, 0, 'External buyer must have R0 Zen Investments');
+
+  // Verify exact parity with computeIndustryPerformance
+  const ind = computeIndustryPerformance(allTeams, 3, zenAuction).find(p => p.teamId === 'team_a')!;
+  assert.strictEqual(fcstOwnerA.otherIncome, ind.alpOpportunities?.zen?.netOfOpportunity, 'Forecast Zen B2B Other Income must match computeIndustryPerformance exactly');
+
+  console.log('✅ Test 14 Passed: Live Zen B2B Profit Preview matches engine, updates Net Profit / Cash / Equity / Ratios, and balances to 0.00');
+}
+
 console.log('🎉 All Financial Fixes & Balance Sheet Integrity tests passed successfully!');

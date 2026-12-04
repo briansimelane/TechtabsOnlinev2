@@ -175,8 +175,8 @@ const Dashboard: React.FC = () => {
 
   // --- Unified Forecast calculations (100% aligned with Financial Reports & DecisionsSummary) ---
   const domesticForecast = React.useMemo(
-    () => computeFinancialForecast(currentTeam, decisions, openingActuals, isALP, currentClass?.zenAuction),
-    [currentTeam, decisions, openingActuals, isALP, currentClass?.zenAuction]
+    () => computeFinancialForecast(currentTeam, decisions, openingActuals, isALP, currentClass?.zenAuction, realTeams),
+    [currentTeam, decisions, openingActuals, isALP, currentClass?.zenAuction, realTeams]
   );
 
   const forecastedRevenue = domesticForecast.revenue.total;
