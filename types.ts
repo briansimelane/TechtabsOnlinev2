@@ -95,6 +95,7 @@ export interface PeriodRecord {
     receivables: number;
     inventory: number;
     fixedAssets: number;
+    investments?: number;
     totalAssets: number;
     equity: number;
     longTermDebt: number;

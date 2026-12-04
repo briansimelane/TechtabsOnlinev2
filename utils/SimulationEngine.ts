@@ -110,7 +110,8 @@ export const processTurn = (
     decisions: TurnDecisions, 
     events: MarketEvent[] = [],
     edition?: EditionConfig | null,
-    competitiveMarketOverride?: CompetitiveMarketOverride
+    competitiveMarketOverride?: CompetitiveMarketOverride,
+    zenInvestment: number = 0
 ): SimulationResult => {
     if (edition) {
         return processTurnGlobalMarkets(team, decisions, events, edition);
@@ -473,13 +474,16 @@ export const processTurn = (
     const startInventoryValue = prevRecord.balanceSheet?.inventory ?? 112334926;
     const startCreditors = prevRecord.balanceSheet?.currentLiabilities ?? 236598156;
     const startPPE = prevRecord.balanceSheet?.fixedAssets ?? 299459535;
+    const startInvestments = prevRecord.balanceSheet?.investments ?? 0;
     const startEquity = team.shareholdersEquity ?? prevRecord.balanceSheet?.equity ?? 341050070;
     const startDebt = team.longTermDebt ?? prevRecord.balanceSheet?.longTermDebt ?? 0;
 
     const dividends = decisions.finance?.dividends || 0;
+    const periodZenInvestment = Math.max(0, Number(zenInvestment) || 0);
 
     // Calculations
     const endPPE = startPPE + capeX - depreciation;
+    const endInvestments = startInvestments + periodZenInvestment;
     const endDebtors = Math.max(0, startDebtors + changeInDebtors);
     
     const productionCost = (Object.keys(scaledProduction) as ProductId[]).reduce((s, pid) => s + (scaledProduction[pid] * (720 + laborCostPerUnit)), 0);
@@ -489,10 +493,11 @@ export const processTurn = (
     const endEquity = startEquity + netProfit + equityChange - dividends;
 
     // Reconciled cash balance (makes balance sheet check net to 0)
-    const endCash = endEquity + endDebt + endCreditors - endDebtors - endInventoryValue - endPPE;
+    const endCash = endEquity + endDebt + endCreditors - endDebtors - endInventoryValue - endPPE - endInvestments;
 
     const netCashFlow = endCash - startCash;
-    const investingCashFlow = capeX === 0 ? 0 : -capeX;
+    const totalInvestingOutflow = capeX + periodZenInvestment;
+    const investingCashFlow = totalInvestingOutflow === 0 ? 0 : -totalInvestingOutflow;
     const financingCashFlow = debtChange + equityChange - dividends;
     const operatingCashFlow = netCashFlow - investingCashFlow - financingCashFlow;
     
@@ -764,7 +769,8 @@ export const processTurn = (
             receivables: endDebtors,
             inventory: endInventoryValue,
             fixedAssets: endPPE,
-            totalAssets: endCash + endDebtors + endInventoryValue + endPPE,
+            ...(endInvestments > 0 ? { investments: endInvestments } : {}),
+            totalAssets: endCash + endDebtors + endInventoryValue + endPPE + endInvestments,
             equity: endEquity,
             longTermDebt: endDebt,
             currentLiabilities: endCreditors,

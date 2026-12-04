@@ -31,8 +31,8 @@ const DecisionsSummary: React.FC = () => {
   );
 
   const domesticForecast = useMemo(
-    () => computeFinancialForecast(currentTeam, decisions, openingActuals, isALP),
-    [currentTeam, decisions, openingActuals, isALP]
+    () => computeFinancialForecast(currentTeam, decisions, openingActuals, isALP, currentClass?.zenAuction),
+    [currentTeam, decisions, openingActuals, isALP, currentClass?.zenAuction]
   );
 
   const gmRec = useMemo(() => {

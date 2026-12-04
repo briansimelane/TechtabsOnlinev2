@@ -1040,7 +1040,9 @@ const MarketReports: React.FC = () => {
     const getTeamBalance = (t: typeof realTeams[0]) => {
       const bs = computeTeamPeriodBalanceSheet(t, reportPeriod, realTeams, currentClass?.zenAuction);
 
-      const nonCurrAssets = bs.fixedAssets;
+      const fixedAssetsVal = bs.fixedAssets;
+      const investmentsVal = bs.investments || 0;
+      const nonCurrAssets = fixedAssetsVal + investmentsVal;
       const cashVal = bs.cash;
       const recVal = bs.receivables;
       const invVal = bs.inventory;
@@ -1055,6 +1057,8 @@ const MarketReports: React.FC = () => {
       const liab = longTermDebt + currentLiabilities;
 
       return {
+        fixedAssets: fixedAssetsVal,
+        investments: investmentsVal,
         nonCurrentAssets: nonCurrAssets,
         currentAssets: totCurrAssets,
         cash: cashVal,
@@ -1101,7 +1105,9 @@ const MarketReports: React.FC = () => {
     };
 
     const balanceRows = [
-      { label: 'Non-Current Assets (Fixed Assets Net)', values: realTeams.map(t => formatCurrency(getTeamBalance(t).nonCurrentAssets, 0)), bold: true },
+      { label: 'Total Non-Current Assets', values: realTeams.map(t => formatCurrency(getTeamBalance(t).nonCurrentAssets, 0)), bold: true },
+      { label: '   - Fixed Assets (Net)', values: realTeams.map(t => formatCurrency(getTeamBalance(t).fixedAssets, 0)) },
+      { label: '   - Investments', values: realTeams.map(t => formatCurrency(getTeamBalance(t).investments, 0)) },
       { label: 'Total Current Assets', values: realTeams.map(t => formatCurrency(getTeamBalance(t).currentAssets, 0)), bold: true },
       { label: '   - Cash & Cash Equivalents', values: realTeams.map(t => formatCurrency(getTeamBalance(t).cash, 0)) },
       { label: '   - Accounts Receivables (Debtors)', values: realTeams.map(t => formatCurrency(getTeamBalance(t).receivables, 0)) },

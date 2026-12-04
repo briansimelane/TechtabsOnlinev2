@@ -3,6 +3,7 @@ import { PRODUCTS, SUPPLIERS, HR_ROLES, INITIAL_DECISIONS, SUPPLIER_METRICS, YEA
 import CONFIG from '../resources/config.json';
 import { processTurn } from './SimulationEngine';
 import { computeIndustryPerformance } from './industryPerformance';
+import { getTeamZenInvestmentShare } from './zenAuctionPermissions';
 
 const EMPLOYEE_PRODUCTIVITY = (CONFIG as any).employee_productivity || {};
 const TRAINING_PROGRAMS = (CONFIG as any).training_programs || {};
@@ -695,7 +696,8 @@ export function computeTeamPeriodBalanceSheet(
 
   for (let p = 1; p <= targetPeriod; p++) {
     const decs = getDecisionsForTeamPeriod(team, p);
-    const result = processTurn(currentTeamState, decs, []);
+    const zenInvestment = getTeamZenInvestmentShare(team.id, p, zenAuction);
+    const result = processTurn(currentTeamState, decs, [], undefined, undefined, zenInvestment);
     lastOpeningEquity = currentTeamState.shareholdersEquity;
     
     // Ensure Net Profit matches computeIndustryPerformance single source of truth exactly
@@ -712,11 +714,12 @@ export function computeTeamPeriodBalanceSheet(
         const netProfitDiff = lastNetProfit - result.periodRecord.netProfit;
         const adjustedEquity = teamPerf.equity ?? (result.periodRecord.balanceSheet.equity + netProfitDiff);
         const adjustedCash = result.periodRecord.balanceSheet.cash + (adjustedEquity - result.periodRecord.balanceSheet.equity);
+        const invVal = result.periodRecord.balanceSheet.investments || 0;
         lastBs = {
           ...result.periodRecord.balanceSheet,
           equity: adjustedEquity,
           cash: adjustedCash,
-          totalAssets: result.periodRecord.balanceSheet.fixedAssets + adjustedCash + result.periodRecord.balanceSheet.receivables + result.periodRecord.balanceSheet.inventory,
+          totalAssets: result.periodRecord.balanceSheet.fixedAssets + invVal + adjustedCash + result.periodRecord.balanceSheet.receivables + result.periodRecord.balanceSheet.inventory,
           totalLiabilitiesAndEquity: adjustedEquity + result.periodRecord.balanceSheet.longTermDebt + result.periodRecord.balanceSheet.currentLiabilities
         };
       } else {

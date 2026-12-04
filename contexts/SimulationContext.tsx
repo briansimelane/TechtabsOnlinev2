@@ -8,7 +8,7 @@ import { GoogleGenAI, FunctionDeclaration, Type } from "@google/genai";
 import { processTurn } from '../utils/SimulationEngine';
 import { getEdition } from '../utils/editions';
 import { computeIndustryPerformance } from '../utils/industryPerformance';
-import { canSubmitZenBid } from '../utils/zenAuctionPermissions';
+import { canSubmitZenBid, getTeamZenInvestmentShare } from '../utils/zenAuctionPermissions';
 import { formatNumber } from '../utils/numberFormat';
 import { getAppAuth, googleProvider, getAppDb } from '../firebase';
 import {
@@ -296,7 +296,8 @@ export function reconcileTeamPeriod(team: Team, targetPeriod: number, cls?: Simu
       marketShare: rawTeamPerf.marketShare,
       units: rawTeamPerf.units
     } : undefined;
-    const result = processTurn(currentTeamState, decs, [], edition, competitiveOverride);
+    const zenInvestment = getTeamZenInvestmentShare(currentTeamState.id, p, cls?.zenAuction);
+    const result = processTurn(currentTeamState, decs, [], edition, competitiveOverride, zenInvestment);
     const otherIncome = rawTeamPerf?.otherIncome ?? 0;
     const totRev = result.periodRecord.revenue?.total ?? rawTeamPerf?.totalRevenue ?? 0;
     const totCogs = result.periodRecord.cogs?.total ?? rawTeamPerf?.totalCogs ?? 0;
@@ -2767,7 +2768,8 @@ BEHAVIOR RULES:
         marketShare: rawTeamPerf.marketShare,
         units: rawTeamPerf.units
       } : undefined;
-      const result = processTurn(team, decs, activeEvents, edition, competitiveOverride);
+      const zenInvestment = getTeamZenInvestmentShare(team.id, cls.currentPeriod, cls.zenAuction);
+      const result = processTurn(team, decs, activeEvents, edition, competitiveOverride, zenInvestment);
       const otherIncome = rawTeamPerf?.otherIncome ?? 0;
       const totRev = result.periodRecord.revenue?.total ?? rawTeamPerf?.totalRevenue ?? 0;
       const totCogs = result.periodRecord.cogs?.total ?? rawTeamPerf?.totalCogs ?? 0;

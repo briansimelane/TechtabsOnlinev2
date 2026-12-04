@@ -1,8 +1,10 @@
 import assert from 'assert';
 import { INITIAL_DECISIONS, INITIAL_STATE, YEAR_0_RECORD, FINANCE_CONSTANTS } from '../constants';
-import { Team, TurnDecisions } from '../types';
+import { Team, TurnDecisions, ZenAuctionState } from '../types';
 import { processTurn } from '../utils/SimulationEngine';
 import { computeIndustryPerformance } from '../utils/industryPerformance';
+import { computeTeamPeriodBalanceSheet } from '../utils/marketShareBackModel';
+import { getTeamZenInvestmentShare } from '../utils/zenAuctionPermissions';
 import {
   computeFinancialForecast,
   computeForecastSatisfaction,
@@ -288,6 +290,117 @@ console.log('--- Running Financial Fixes & Balance Sheet Integrity Tests ---');
   assert.ok(Math.abs(fcst.tax - fcst.ebt * 0.27) < 0.01, 'Forecast tax must be 27% of EBT');
   assert.ok(Math.abs(fcst.netProfit - (fcst.ebt - fcst.tax)) < 0.01, 'Forecast Net Profit must equal EBT - 27% Tax');
   console.log('✅ Test 12 Passed: South African corporate tax rate is 27% across engine, industry performance, and forecast');
+}
+
+// Test 13: Zen Acquisition Purchase Price -> Investments (Non-Current Asset) & Cash Deduction (idempotent across solo win + JV edits)
+{
+  const teamA = makeTeam({ id: 'team_a', name: 'Team A', currentPeriod: 3 });
+  const teamB = makeTeam({ id: 'team_b', name: 'Team B', currentPeriod: 3 });
+  const teamC = makeTeam({ id: 'team_c', name: 'Team C', currentPeriod: 3 });
+  const decs = makeDecisions();
+  teamA.draftDecisions = decs;
+  teamB.draftDecisions = decs;
+  teamC.draftDecisions = decs;
+
+  const openingBS = { balanceSheet: YEAR_0_RECORD.balanceSheet };
+
+  // 1) Before auction award: Investments = 0
+  const openAuction: ZenAuctionState = {
+    startTime: '09:00',
+    endTime: '17:00',
+    manualStatus: 'AUTO',
+    reservePrice: 190_000_000,
+    bids: [],
+    isAwarded: false,
+    jvSplits: {},
+    jvConfirmed: false,
+  };
+  const baseA = computeFinancialForecast(teamA, decs, openingBS, true, openAuction);
+  const baseB = computeFinancialForecast(teamB, decs, openingBS, true, openAuction);
+  assert.strictEqual(baseA.balanceSheet.investments, 0, 'Pre-award Investments must be R0');
+
+  // 2) Team A wins auction solo at R220m (100%)
+  const soloAward: ZenAuctionState = {
+    ...openAuction,
+    isAwarded: true,
+    manualStatus: 'FORCE_CLOSED',
+    winningTeamId: 'team_a',
+    winningTeamName: 'Team A',
+    winningAmount: 220_000_000,
+    jvSplits: { team_a: 100 },
+    jvConfirmed: false,
+  };
+  const soloA = computeFinancialForecast(teamA, decs, openingBS, true, soloAward);
+  const soloB = computeFinancialForecast(teamB, decs, openingBS, true, soloAward);
+
+  assert.strictEqual(soloA.balanceSheet.investments, 220_000_000, 'Solo winner must show 100% (R220m) in Investments');
+  assert.ok(Math.abs((baseA.balanceSheet.cash - soloA.balanceSheet.cash) - 220_000_000) < 0.01, 'Solo winner Cash must drop by exact R220m');
+  assert.ok(Math.abs((soloA.cashFlow.investing - baseA.cashFlow.investing) + 220_000_000) < 0.01, 'Investing CF must include -R220m');
+  assert.ok(Math.abs(soloA.cashFlow.operating - baseA.cashFlow.operating) < 0.01, 'Operating CF must not be distorted by Zen investment');
+  assert.ok(Math.abs(soloA.balanceSheet.totalAssets - soloA.balanceSheet.totalLiabilitiesAndEquity) < 0.01, 'Solo winner Balance Sheet must balance');
+  assert.strictEqual(soloB.balanceSheet.investments, 0, 'Non-winner must have R0 Investments');
+
+  // 3) Team A forms a 60% / 40% JV with Team B (NO over-charging on Team A!)
+  const jvSplit1: ZenAuctionState = {
+    ...soloAward,
+    jvSplits: { team_a: 60, team_b: 40 },
+    jvConfirmed: true,
+  };
+  const jv1A = computeFinancialForecast(teamA, decs, openingBS, true, jvSplit1);
+  const jv1B = computeFinancialForecast(teamB, decs, openingBS, true, jvSplit1);
+
+  assert.strictEqual(jv1A.balanceSheet.investments, 132_000_000, 'Team A Investments must update to 60% (R132m), NOT R220m + R132m');
+  assert.ok(Math.abs((baseA.balanceSheet.cash - jv1A.balanceSheet.cash) - 132_000_000) < 0.01, 'Team A Cash deduction must be ONLY R132m (not over-charged)');
+  assert.strictEqual(jv1B.balanceSheet.investments, 88_000_000, 'Team B Investments must update to 40% (R88m)');
+  assert.ok(Math.abs((baseB.balanceSheet.cash - jv1B.balanceSheet.cash) - 88_000_000) < 0.01, 'Team B Cash must drop by R88m');
+  assert.ok(Math.abs(jv1A.balanceSheet.totalAssets - jv1A.balanceSheet.totalLiabilitiesAndEquity) < 0.01, 'Team A JV Balance Sheet must balance');
+  assert.ok(Math.abs(jv1B.balanceSheet.totalAssets - jv1B.balanceSheet.totalLiabilitiesAndEquity) < 0.01, 'Team B JV Balance Sheet must balance');
+
+  // 4) JV is updated again: Team A 50% / Team C 50% (Team B removed -> fully restored to R0)
+  const jvSplit2: ZenAuctionState = {
+    ...soloAward,
+    jvSplits: { team_a: 50, team_c: 50 },
+    jvConfirmed: true,
+  };
+  const jv2A = computeFinancialForecast(teamA, decs, openingBS, true, jvSplit2);
+  const jv2B = computeFinancialForecast(teamB, decs, openingBS, true, jvSplit2);
+  const jv2C = computeFinancialForecast(teamC, decs, openingBS, true, jvSplit2);
+
+  assert.strictEqual(jv2A.balanceSheet.investments, 110_000_000, 'Team A updated JV Investments = R110m');
+  assert.ok(Math.abs((baseA.balanceSheet.cash - jv2A.balanceSheet.cash) - 110_000_000) < 0.01, 'Team A Cash reflects ONLY R110m');
+  assert.strictEqual(jv2B.balanceSheet.investments, 0, 'Removed Team B Investments returns to R0');
+  assert.ok(Math.abs(jv2B.balanceSheet.cash - baseB.balanceSheet.cash) < 0.01, 'Removed Team B Cash fully restored');
+  assert.strictEqual(jv2C.balanceSheet.investments, 110_000_000, 'New partner Team C Investments = R110m');
+
+  // 5) SimulationEngine processTurn + Period 4 carry-forward (no re-charging in Period 4)
+  const zenInvA = getTeamZenInvestmentShare('team_a', 3, jvSplit2);
+  assert.strictEqual(zenInvA, 110_000_000);
+  const baseTurnA = processTurn(teamA, decs, [], undefined, undefined, 0);
+  const zenTurnA = processTurn(teamA, decs, [], undefined, undefined, zenInvA);
+
+  assert.strictEqual(zenTurnA.periodRecord.balanceSheet.investments, 110_000_000, 'Engine Y3 record must store Investments = R110m');
+  assert.ok(Math.abs((baseTurnA.periodRecord.balanceSheet.cash - zenTurnA.periodRecord.balanceSheet.cash) - 110_000_000) < 0.01, 'Engine Y3 Cash must drop by R110m');
+  assert.ok(Math.abs(zenTurnA.periodRecord.balanceSheet.totalAssets - zenTurnA.periodRecord.balanceSheet.totalLiabilitiesAndEquity) < 0.01, 'Engine Y3 Balance Sheet must balance');
+  assert.ok(Math.abs((zenTurnA.periodRecord.cashFlow.investing - baseTurnA.periodRecord.cashFlow.investing) + 110_000_000) < 0.01, 'Engine Y3 Investing CF must include -R110m');
+
+  // Period 4 carries Investments forward without deducting cash a second time
+  const teamAP4: Team = {
+    ...zenTurnA.newTeamState,
+    currentPeriod: 4,
+    history: { ...teamA.history, 3: zenTurnA.periodRecord },
+  };
+  const zenInvAP4 = getTeamZenInvestmentShare('team_a', 4, jvSplit2);
+  assert.strictEqual(zenInvAP4, 0, 'Period 4 must NOT charge Zen purchase again');
+  const turnAP4 = processTurn(teamAP4, decs, [], undefined, undefined, zenInvAP4);
+  assert.strictEqual(turnAP4.periodRecord.balanceSheet.investments, 110_000_000, 'Period 4 must carry Investments = R110m forward');
+  assert.ok(Math.abs(turnAP4.periodRecord.balanceSheet.totalAssets - turnAP4.periodRecord.balanceSheet.totalLiabilitiesAndEquity) < 0.01, 'Period 4 Balance Sheet must balance');
+
+  // Market Reports computeTeamPeriodBalanceSheet reflects JV share cleanly
+  const bsP3A = computeTeamPeriodBalanceSheet(teamA, 3, [teamA, teamB, teamC], jvSplit2);
+  assert.strictEqual(bsP3A.investments, 110_000_000, 'Market Reports Balance Sheet must show Team A Investments = R110m');
+  assert.ok(Math.abs(bsP3A.totalAssets - bsP3A.totalLiabilitiesAndEquity) < 0.01, 'Market Reports Balance Sheet must balance');
+
+  console.log('✅ Test 13 Passed: Zen Purchase Price -> Investments & Cash deduction is live, balanced, and 100% idempotent across JV edits and turn close');
 }
 
 console.log('🎉 All Financial Fixes & Balance Sheet Integrity tests passed successfully!');

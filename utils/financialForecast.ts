@@ -25,6 +25,7 @@ import {
   getProductBuyingWeights,
 } from './SimulationEngine';
 import { capacityExpansionCost as calculateCapacityExpansionCost } from './capex';
+import { getTeamZenInvestmentShare } from './zenAuctionPermissions';
 
 const TRAINING_PROGRAMS = (CONFIG as any).training_programs || {};
 
@@ -48,6 +49,7 @@ export interface FinancialActualsSnapshot {
     receivables: number;
     inventory: number;
     fixedAssets: number;
+    investments?: number;
     equity: number;
     longTermDebt: number;
     currentLiabilities: number;
@@ -82,6 +84,7 @@ export function getTeamOpeningBalanceSheet(
       receivables: bs.receivables,
       inventory: bs.inventory,
       fixedAssets: bs.fixedAssets,
+      investments: bs.investments ?? 0,
       equity: ind?.equity ?? bs.equity,
       longTermDebt: bs.longTermDebt,
       currentLiabilities: bs.currentLiabilities,
@@ -129,6 +132,7 @@ export interface FinancialForecastResult {
     receivables: number;
     inventory: number;
     fixedAssets: number;
+    investments: number;
     totalAssets: number;
     equity: number;
     longTermDebt: number;
@@ -147,7 +151,8 @@ export function computeFinancialForecast(
   currentTeam: Team,
   decisions: TurnDecisions,
   actuals: FinancialActualsSnapshot,
-  isALPOverride?: boolean
+  isALPOverride?: boolean,
+  zenAuction?: ZenAuctionState
 ): FinancialForecastResult {
   const currentPeriod = currentTeam.currentPeriod;
   const openingStaff = getTeamOpeningStaffForPeriod(
@@ -446,16 +451,32 @@ export function computeFinancialForecast(
     startCreditors + totalComponentCost + totalFGCost - purchasesPaidThisPeriod
   );
 
-  // Reconciled Ending Cash (ensures Assets === Liabilities + Equity)
-  const endingCash =
-    endingEquity + longTermDebt + currentLiabilities - receivables - inventoryValue - fixedAssets;
+  // Investments (Non-Current Asset: opening investments + current-period Zen acquisition share)
+  const startInvestments = actuals.balanceSheet.investments ?? 0;
+  const zenInvestmentThisPeriod = getTeamZenInvestmentShare(
+    currentTeam.id,
+    currentPeriod,
+    zenAuction
+  );
+  const investments = startInvestments + zenInvestmentThisPeriod;
 
-  const totalAssets = fixedAssets + endingCash + receivables + inventoryValue;
+  // Reconciled Ending Cash (ensures Assets === Liabilities + Equity; Zen purchase share is deducted from cash)
+  const endingCash =
+    endingEquity +
+    longTermDebt +
+    currentLiabilities -
+    receivables -
+    inventoryValue -
+    fixedAssets -
+    investments;
+
+  const totalAssets = fixedAssets + investments + endingCash + receivables + inventoryValue;
   const totalLiabilitiesAndEquity = endingEquity + longTermDebt + currentLiabilities;
 
   // Cash Flow Statement (reconciled to Ending Cash)
   const netCashFlow = endingCash - openingCash;
-  const investingCashFlow = totalCapEx === 0 ? 0 : -totalCapEx;
+  const totalInvestingOutflow = totalCapEx + zenInvestmentThisPeriod;
+  const investingCashFlow = totalInvestingOutflow === 0 ? 0 : -totalInvestingOutflow;
   const financingCashFlow = debtChange + equityChange - dividends;
   const operatingCashFlow = netCashFlow - investingCashFlow - financingCashFlow;
 
@@ -494,6 +515,7 @@ export function computeFinancialForecast(
       receivables,
       inventory: inventoryValue,
       fixedAssets,
+      investments,
       totalAssets,
       equity: endingEquity,
       longTermDebt,

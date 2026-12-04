@@ -10,6 +10,7 @@ import {
 import { formatCurrency, formatNumber, formatPercent } from '../utils/numberFormat';
 import { computeIndustryPerformance, getSupplierComponentCost } from '../utils/industryPerformance';
 import { computeFinancialForecast } from '../utils/financialForecast';
+import { getTeamZenInvestmentShare } from '../utils/zenAuctionPermissions';
 import { processTurn } from '../utils/SimulationEngine';
 import { getDecisionsForTeamPeriod, computeTeamPeriodBalanceSheet } from '../utils/marketShareBackModel';
 import { getEdition } from '../utils/editions';
@@ -102,6 +103,7 @@ const FinancialReports: React.FC = () => {
         receivables: bs.receivables,
         inventory: bs.inventory,
         fixedAssets: bs.fixedAssets,
+        investments: bs.investments ?? 0,
         totalAssets: bs.totalAssets,
         equity: ind?.equity ?? bs.equity,
         openingEquity: bs.openingEquity,
@@ -201,9 +203,15 @@ const FinancialReports: React.FC = () => {
       currentTeam,
       decisions,
       actuals,
-      Boolean(currentClass?.isActionLearningProject)
+      Boolean(currentClass?.isActionLearningProject),
+      currentClass?.zenAuction
     );
-  }, [decisions, currentTeam, actuals, isGlobalMarkets, edition, currentClass?.isActionLearningProject]);
+  }, [decisions, currentTeam, actuals, isGlobalMarkets, edition, currentClass?.isActionLearningProject, currentClass?.zenAuction]);
+
+  const currentPeriodZenInvestment = useMemo(
+    () => getTeamZenInvestmentShare(currentTeam.id, currentTeam.currentPeriod, currentClass?.zenAuction),
+    [currentTeam.id, currentTeam.currentPeriod, currentClass?.zenAuction]
+  );
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-24">
@@ -265,9 +273,17 @@ const FinancialReports: React.FC = () => {
                              <span className="font-bold">{currentTeam.name}</span>
                          </div>
                          <div className="flex justify-between border-b border-slate-100 pb-2">
-                             <span className="text-slate-600">Cash Balance:</span>
-                             <span className="font-mono text-emerald-600 font-bold">R {currentTeam.cashBalance.toLocaleString()}</span>
+                             <span className="text-slate-600">Cash Balance{currentPeriodZenInvestment > 0 ? ' (after Zen Investment)' : ''}:</span>
+                             <span className={`font-mono font-bold ${(currentTeam.cashBalance - currentPeriodZenInvestment) < 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
+                               {formatCurrency(currentTeam.cashBalance - currentPeriodZenInvestment)}
+                             </span>
                          </div>
+                         {currentPeriodZenInvestment > 0 && (
+                           <div className="flex justify-between border-b border-slate-100 pb-2">
+                               <span className="text-slate-600">Zen Investment (JV Share):</span>
+                               <span className="font-mono text-indigo-700 font-bold">{formatCurrency(currentPeriodZenInvestment)}</span>
+                           </div>
+                         )}
                          <div className="flex justify-between">
                              <span className="text-slate-600">Store Count:</span>
                              <span className="font-bold">{currentTeam.storeCount}</span>
@@ -984,9 +1000,22 @@ const FinancialReports: React.FC = () => {
                            </thead>
                            <tbody className="divide-y divide-slate-100">
                                <tr className="font-bold bg-slate-50/50">
-                                   <td className="py-2 px-3">Non-Current Assets (Fixed Assets Net)</td>
-                                   <td className="py-2 px-3 text-right font-mono">{formatCurrency(forecast.balanceSheet.fixedAssets)}</td>
-                                   <td className="py-2 px-3 text-right font-mono text-slate-600">{formatCurrency(actuals.balanceSheet.fixedAssets)}</td>
+                                   <td className="py-2 px-3" colSpan={3}>Non-Current Assets</td>
+                               </tr>
+                               <tr>
+                                   <td className="py-1.5 px-6 text-slate-600">- Fixed Assets (Net)</td>
+                                   <td className="py-1.5 px-3 text-right font-mono">{formatCurrency(forecast.balanceSheet.fixedAssets)}</td>
+                                   <td className="py-1.5 px-3 text-right font-mono text-slate-400">{formatCurrency(actuals.balanceSheet.fixedAssets)}</td>
+                               </tr>
+                               <tr>
+                                   <td className="py-1.5 px-6 text-slate-600">- Investments</td>
+                                   <td className="py-1.5 px-3 text-right font-mono">{formatCurrency(forecast.balanceSheet.investments ?? 0)}</td>
+                                   <td className="py-1.5 px-3 text-right font-mono text-slate-400">{formatCurrency(actuals.balanceSheet.investments ?? 0)}</td>
+                               </tr>
+                               <tr className="font-semibold bg-slate-100/50">
+                                   <td className="py-2 px-3">Total Non-Current Assets</td>
+                                   <td className="py-2 px-3 text-right font-mono">{formatCurrency(forecast.balanceSheet.fixedAssets + (forecast.balanceSheet.investments ?? 0))}</td>
+                                   <td className="py-2 px-3 text-right font-mono text-slate-600">{formatCurrency(actuals.balanceSheet.fixedAssets + (actuals.balanceSheet.investments ?? 0))}</td>
                                </tr>
                                <tr className="font-bold bg-slate-50/50 border-t border-slate-200">
                                    <td className="py-2 px-3" colSpan={3}>Current Assets</td>
@@ -1105,7 +1134,7 @@ const FinancialReports: React.FC = () => {
                               <td className="py-2 px-4 text-right font-bold text-slate-900">{formatCurrency(forecast.cashFlow.operating)}</td>
                           </tr>
                           <tr>
-                              <td className="py-2 px-4 font-sans text-slate-700">Cash Flow from Investing Activities (CapEx / Store Expansion)</td>
+                              <td className="py-2 px-4 font-sans text-slate-700">Cash Flow from Investing Activities (CapEx / Investments)</td>
                               <td className="py-2 px-4 text-right text-rose-600">{formatCurrency(forecast.cashFlow.investing)}</td>
                           </tr>
                           <tr>
