@@ -1,5 +1,6 @@
 import assert from 'node:assert';
 import { Role, Team } from '../types';
+import { canSubmitZenBid } from '../utils/zenAuctionPermissions';
 
 function computeCanEditAndReadOnly(params: {
   isDemoMode: boolean;
@@ -89,6 +90,64 @@ console.log('--- Running Role & Decision Permissions Test ---');
   assert.strictEqual(result.isReadOnly, false, 'Facilitators are not restricted by student read-only');
   assert.strictEqual(result.canEdit, true, 'Facilitators retain management capabilities');
   console.log('✅ Case 5 passed: Facilitators are not restricted by student PIN locks');
+}
+
+// Zen Auction Bidding Permission Tests
+console.log('--- Running Zen Auction Bidding Permissions Test ---');
+
+// Case 6: Viewing Director (non-CEO student) MUST NOT be able to see or submit Zen Auction bids
+{
+  assert.strictEqual(
+    canSubmitZenBid({ isDemoMode: false, currentRole: 'STUDENT', teamCeoPin: '4321', localPin: null }),
+    false,
+    'Viewing Director (no local PIN) must be blocked from Zen Auction bidding'
+  );
+  assert.strictEqual(
+    canSubmitZenBid({ isDemoMode: false, currentRole: 'STUDENT', teamCeoPin: '4321', localPin: '9999' }),
+    false,
+    'Viewing Director (wrong local PIN) must be blocked from Zen Auction bidding'
+  );
+  console.log('✅ Case 6 passed: Viewing Directors cannot see or submit Zen Auction bids');
+}
+
+// Case 7: Unclaimed team (no CEO yet) cannot submit Zen Auction bids
+{
+  assert.strictEqual(
+    canSubmitZenBid({ isDemoMode: false, currentRole: 'STUDENT', teamCeoPin: undefined, localPin: null }),
+    false,
+    'Unclaimed team without CEO PIN must be blocked from Zen Auction bidding'
+  );
+  console.log('✅ Case 7 passed: Unclaimed teams must appoint a CEO before bidding');
+}
+
+// Case 8: Verified CEO CAN submit Zen Auction bids (even if Year 3 decisions are already Submitted!)
+{
+  assert.strictEqual(
+    canSubmitZenBid({ isDemoMode: false, currentRole: 'STUDENT', teamCeoPin: '4321', localPin: '4321' }),
+    true,
+    'Verified CEO with matching PIN must be able to submit Zen Auction bids'
+  );
+  assert.strictEqual(
+    canSubmitZenBid({ isDemoMode: false, currentRole: 'STUDENT', teamCeoPin: 4321, localPin: '4321' }),
+    true,
+    'Verified CEO with numeric stored PIN matching string localStorage PIN must be able to bid'
+  );
+  console.log('✅ Case 8 passed: Verified CEOs can submit Zen Auction bids (including teams with Submitted decisions)');
+}
+
+// Case 9: Facilitator & Admin retain Zen Auction proxy bidding access
+{
+  assert.strictEqual(
+    canSubmitZenBid({ isDemoMode: false, currentRole: 'FACILITATOR', teamCeoPin: '4321', localPin: null }),
+    true,
+    'Facilitator must retain proxy bidding access'
+  );
+  assert.strictEqual(
+    canSubmitZenBid({ isDemoMode: false, currentRole: 'ADMIN', teamCeoPin: '4321', localPin: null }),
+    true,
+    'Admin must retain proxy bidding access'
+  );
+  console.log('✅ Case 9 passed: Facilitators and Admins retain Zen Auction proxy bidding access');
 }
 
 console.log('🎉 All permission test scenarios passed successfully!');

@@ -11,9 +11,11 @@ import {
   Users,
   TrendingUp,
   CheckSquare,
-  Square
+  Square,
+  Lock
 } from 'lucide-react';
 import { useSimulation } from '../../contexts/SimulationContext';
+import { canSubmitZenBid } from '../../utils/zenAuctionPermissions';
 import { ProductId } from '../../types';
 import {
   COMPONENT_COSTS,
@@ -70,6 +72,7 @@ export const ZenAuctionAndB2BPanel: React.FC = () => {
     classes,
     currentTeam,
     currentRole,
+    isDemoMode,
     updateZenAuctionConfig,
     placeZenBid,
     awardZenAuction,
@@ -135,6 +138,15 @@ export const ZenAuctionAndB2BPanel: React.FC = () => {
   const actingTeamId = isFacilitator ? facSelectedBidderId : currentTeam.id;
   const actingTeam = activeTeams.find(t => t.id === actingTeamId) || currentTeam;
 
+  const localPin = typeof window !== 'undefined' ? localStorage.getItem('techtabs_ceo_pin') : null;
+  const effectiveCeoPin = actingTeam?.ceoPin ?? currentTeam?.ceoPin;
+  const canPlaceBid = canSubmitZenBid({
+    isDemoMode,
+    currentRole,
+    teamCeoPin: effectiveCeoPin,
+    localPin
+  });
+
   const isActingTeamHighestBidder = Boolean(currentHighBid && currentHighBid.teamId === actingTeamId);
 
   const [selectedIncrement, setSelectedIncrement] = useState<number>(5_000_000);
@@ -144,7 +156,7 @@ export const ZenAuctionAndB2BPanel: React.FC = () => {
   const proposedBidAmount = baseBidAmount + selectedIncrement;
 
   const handleSubmitBid = async (incrementOverride?: number) => {
-    if (!currentClassId) return;
+    if (!currentClassId || !canPlaceBid) return;
     const inc = incrementOverride ?? selectedIncrement;
     const res = await placeZenBid(currentClassId, actingTeamId, inc);
     setBidFeedback({
@@ -680,9 +692,13 @@ export const ZenAuctionAndB2BPanel: React.FC = () => {
                   <span className="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">
                     👑 YOU HOLD THE HIGHEST BID
                   </span>
-                ) : (
+                ) : canPlaceBid ? (
                   <span className="inline-block mt-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">
                     ELIGIBLE TO BID
+                  </span>
+                ) : (
+                  <span className="inline-block mt-1 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">
+                    VIEWING ONLY (CEO BIDS)
                   </span>
                 )}
               </div>
@@ -716,63 +732,85 @@ export const ZenAuctionAndB2BPanel: React.FC = () => {
               </div>
             )}
 
-            {/* Increment Selector: +R1m, +R5m, +R10m, +R25m, +R50m */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Select Bid Increment Above Current High ({formatMillions(baseBidAmount)})
-                </label>
-                <span className="text-xs font-bold text-indigo-600">
-                  New Bid: {formatZAR(proposedBidAmount)}
-                </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                {INCREMENT_OPTIONS.map(inc => {
-                  const active = selectedIncrement === inc.value;
-                  return (
-                    <button
-                      key={inc.value}
-                      type="button"
-                      disabled={isActingTeamHighestBidder || auctionStatus !== 'OPEN'}
-                      onClick={() => setSelectedIncrement(inc.value)}
-                      className={`p-3 rounded-xl border text-center transition flex flex-col items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed ${
-                        active
-                          ? 'border-indigo-600 bg-indigo-50 text-indigo-950 font-bold'
-                          : 'border-slate-200 bg-white hover:border-indigo-300 text-slate-700'
-                      }`}
-                    >
-                      <span className="text-sm font-black text-indigo-600">{inc.label}</span>
-                      <span className="text-[11px] text-slate-500 mt-0.5">
-                        → {formatMillions(baseBidAmount + inc.value)}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            {canPlaceBid ? (
+              <>
+                {/* Increment Selector: +R1m, +R5m, +R10m, +R25m, +R50m */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Select Bid Increment Above Current High ({formatMillions(baseBidAmount)})
+                    </label>
+                    <span className="text-xs font-bold text-indigo-600">
+                      New Bid: {formatZAR(proposedBidAmount)}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                    {INCREMENT_OPTIONS.map(inc => {
+                      const active = selectedIncrement === inc.value;
+                      return (
+                        <button
+                          key={inc.value}
+                          type="button"
+                          disabled={isActingTeamHighestBidder || auctionStatus !== 'OPEN'}
+                          onClick={() => setSelectedIncrement(inc.value)}
+                          className={`p-3 rounded-xl border text-center transition flex flex-col items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed ${
+                            active
+                              ? 'border-indigo-600 bg-indigo-50 text-indigo-950 font-bold'
+                              : 'border-slate-200 bg-white hover:border-indigo-300 text-slate-700'
+                          }`}
+                        >
+                          <span className="text-sm font-black text-indigo-600">{inc.label}</span>
+                          <span className="text-[11px] text-slate-500 mt-0.5">
+                            → {formatMillions(baseBidAmount + inc.value)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-            {/* Submit Bid Button (Blocked if team currently holds the highest bid!) */}
-            <div className="pt-1">
-              <button
-                type="button"
-                disabled={isActingTeamHighestBidder || auctionStatus !== 'OPEN'}
-                onClick={() => handleSubmitBid()}
-                className={`w-full py-3.5 px-6 rounded-xl font-black text-sm transition flex items-center justify-center gap-2 ${
-                  isActingTeamHighestBidder
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-not-allowed'
-                    : auctionStatus === 'OPEN'
-                    ? 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                }`}
-              >
-                <Gavel className="w-4 h-4" />
-                {isActingTeamHighestBidder
-                  ? `${actingTeam?.name} Already Holds the Highest Bid (Cannot Outbid Yourself)`
-                  : auctionStatus === 'OPEN'
-                  ? `Submit Bid of ${formatZAR(proposedBidAmount)} (+${formatMillions(selectedIncrement)})`
-                  : 'Bidding Currently Closed'}
-              </button>
-            </div>
+                {/* Submit Bid Button (Blocked if team currently holds the highest bid!) */}
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    disabled={isActingTeamHighestBidder || auctionStatus !== 'OPEN'}
+                    onClick={() => handleSubmitBid()}
+                    className={`w-full py-3.5 px-6 rounded-xl font-black text-sm transition flex items-center justify-center gap-2 ${
+                      isActingTeamHighestBidder
+                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-not-allowed'
+                        : auctionStatus === 'OPEN'
+                        ? 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm'
+                        : 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+                    }`}
+                  >
+                    <Gavel className="w-4 h-4" />
+                    {isActingTeamHighestBidder
+                      ? `${actingTeam?.name} Already Holds the Highest Bid (Cannot Outbid Yourself)`
+                      : auctionStatus === 'OPEN'
+                      ? `Submit Bid of ${formatZAR(proposedBidAmount)} (+${formatMillions(selectedIncrement)})`
+                      : 'Bidding Currently Closed'}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 text-xs font-medium flex items-start gap-3">
+                <Lock className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-bold text-blue-950">
+                    {effectiveCeoPin ? 'Viewing Director Mode (Read-Only)' : 'No CEO Appointed Yet'}
+                  </div>
+                  <p className="mt-0.5 text-blue-800">
+                    {effectiveCeoPin ? (
+                      <>
+                        Only CEO <strong className="text-slate-900">{actingTeam?.ceoName || currentTeam?.ceoName || 'Assigned CEO'}</strong> can submit bids in the Zen Auction. You can follow all live bids here in real time.
+                      </>
+                    ) : (
+                      'Your team must appoint a CEO on the Dashboard before submitting bids in the Zen Auction.'
+                    )}
+                  </p>
+                </div>
+              </div>
+            )}
 
             {bidFeedback && (
               <div

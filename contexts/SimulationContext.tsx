@@ -8,6 +8,7 @@ import { GoogleGenAI, FunctionDeclaration, Type } from "@google/genai";
 import { processTurn } from '../utils/SimulationEngine';
 import { getEdition } from '../utils/editions';
 import { computeIndustryPerformance } from '../utils/industryPerformance';
+import { canSubmitZenBid } from '../utils/zenAuctionPermissions';
 import { formatNumber } from '../utils/numberFormat';
 import { getAppAuth, googleProvider, getAppDb } from '../firebase';
 import {
@@ -3531,6 +3532,22 @@ BEHAVIOR RULES:
 
     const team = targetClass.teams.find(t => t.id === teamId);
     if (!team) return { success: false, message: 'Team not found.' };
+
+    const activeLocalPin = typeof window !== 'undefined' ? localStorage.getItem('techtabs_ceo_pin') : null;
+    if (
+      !canSubmitZenBid({
+        isDemoMode,
+        currentRole: state.currentRole,
+        teamCeoPin: team.ceoPin ?? state.currentTeam?.ceoPin,
+        localPin: activeLocalPin
+      }) ||
+      (!isDemoMode && state.currentRole === 'STUDENT' && teamId !== state.currentTeam.id)
+    ) {
+      return {
+        success: false,
+        message: 'Only the verified CEO can submit bids in the Zen Auction.'
+      };
+    }
 
     if (!isDemoMode) {
       try {
