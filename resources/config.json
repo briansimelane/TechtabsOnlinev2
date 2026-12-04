@@ -227,9 +227,9 @@
   },
   "financial_parameters": {
     "interest_income_rate": 0.065,
-    "tax_rate": 0.28,
+    "tax_rate": 0.27,
     "wacc": 0.132,
-    "description": "Core financial rates: 6.5% interest income, 28% corporate tax, 13.2% weighted average cost of capital"
+    "description": "Core financial rates: 6.5% interest income, 27% corporate tax, 13.2% weighted average cost of capital"
   },
   "payment_timing_factors": {
     "description": "Cash collection patterns based on payment terms offered to customers",

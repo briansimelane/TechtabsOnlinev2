@@ -822,7 +822,7 @@ export const SimulationConfig: React.FC = () => {
                     {[
                       { key: 'interest_income_rate', label: 'Interest Income Rate', defaultVal: 0.065 },
                       { key: 'overdraft_interest_rate', label: 'Overdraft Interest Rate', defaultVal: 0.15 },
-                      { key: 'tax_rate', label: 'Corporate Tax Rate', defaultVal: 0.28 },
+                      { key: 'tax_rate', label: 'Corporate Tax Rate', defaultVal: 0.27 },
                       { key: 'wacc', label: 'WACC Rate', defaultVal: 0.132 }
                     ].map(row => {
                       const baseVal = config.financial_parameters?.[row.key] ?? row.defaultVal;

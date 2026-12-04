@@ -2383,24 +2383,24 @@
         "depreciation": 1535965,
         "interest": 0,
         "ebt": 127446501.0801905,
-        "tax": 35685020.30245334,
-        "netProfit": 91761480.77773716,
+        "tax": 34410555.291651435,
+        "netProfit": 93035945.78853905,
         "balanceSheet": {
-          "cash": 252391282.9675467,
+          "cash": 253665747.9783485,
           "receivables": 18547918,
           "inventory": 104382165.8101905,
           "fixedAssets": 297923570,
-          "totalAssets": 673244936.7777371,
-          "equity": 432811550.77773714,
+          "totalAssets": 674519401.7885389,
+          "equity": 434086015.78853905,
           "longTermDebt": 0,
           "currentLiabilities": 240433386,
-          "totalLiabilitiesAndEquity": 673244936.7777371
+          "totalLiabilitiesAndEquity": 674519401.788539
         },
         "cashFlow": {
-          "operating": 105085435.9675467,
+          "operating": 106359900.9783485,
           "investing": 0,
           "financing": 0,
-          "net": 105085435.9675467
+          "net": 106359900.9783485
         },
         "debtorDays": {
           "techbook": 0,
@@ -2411,7 +2411,7 @@
         "interestCoverage": 0,
         "kpis": {
           "revenue": 437495350,
-          "netProfit": 91761480.77773716,
+          "netProfit": 93035945.78853905,
           "marketShare": {
             "techbook": 0.13424791692945698,
             "zroid": 0.15375919170307717,
@@ -2542,24 +2542,24 @@
         "depreciation": 1535965,
         "interest": 0,
         "ebt": 84792589.37,
-        "tax": 23741925.023600005,
-        "netProfit": 61050664.3464,
+        "tax": 22893999.1299,
+        "netProfit": 61898590.240100004,
         "balanceSheet": {
-          "cash": 216697777.34640002,
+          "cash": 217545703.24010003,
           "receivables": 18547918,
           "inventory": 109364855,
           "fixedAssets": 297923570,
-          "totalAssets": 642534120.3464,
-          "equity": 402100734.3464,
+          "totalAssets": 643382046.2401,
+          "equity": 402948660.2401,
           "longTermDebt": 0,
           "currentLiabilities": 240433386,
-          "totalLiabilitiesAndEquity": 642534120.3464
+          "totalLiabilitiesAndEquity": 643382046.2401
         },
         "cashFlow": {
-          "operating": 69391930.34640002,
+          "operating": 70239856.24010003,
           "investing": 0,
           "financing": 0,
-          "net": 69391930.34640002
+          "net": 70239856.24010003
         },
         "debtorDays": {
           "techbook": 0,
@@ -2570,7 +2570,7 @@
         "interestCoverage": 0,
         "kpis": {
           "revenue": 378630850,
-          "netProfit": 61050664.3464,
+          "netProfit": 61898590.240100004,
           "marketShare": {
             "techbook": 0.13341896711408233,
             "zroid": 0.14589919931563766,
@@ -2701,24 +2701,24 @@
         "depreciation": 1535965,
         "interest": 650000,
         "ebt": 74370624.44,
-        "tax": 20823774.843200002,
-        "netProfit": 53546849.5968,
+        "tax": 20080068.5988,
+        "netProfit": 54290555.841199994,
         "balanceSheet": {
-          "cash": 229380891.59679997,
+          "cash": 230124597.8412,
           "receivables": 18547918,
           "inventory": 99177926,
           "fixedAssets": 297923570,
-          "totalAssets": 645030305.5968,
-          "equity": 394596919.59679997,
+          "totalAssets": 645774011.8412,
+          "equity": 395340625.8412,
           "longTermDebt": 10000000,
           "currentLiabilities": 240433386,
-          "totalLiabilitiesAndEquity": 645030305.5968
+          "totalLiabilitiesAndEquity": 645774011.8412
         },
         "cashFlow": {
-          "operating": 72075044.59679997,
+          "operating": 72818750.8412,
           "investing": 0,
           "financing": 10000000,
-          "net": 82075044.59679997
+          "net": 82818750.8412
         },
         "debtorDays": {
           "techbook": 0,
@@ -2729,7 +2729,7 @@
         "interestCoverage": 115.41634529230768,
         "kpis": {
           "revenue": 423370200,
-          "netProfit": 53546849.5968,
+          "netProfit": 54290555.841199994,
           "marketShare": {
             "techbook": 0.14188142116222338,
             "zroid": 0.15792862312175207,
@@ -2860,24 +2860,24 @@
         "depreciation": 1535965,
         "interest": 0,
         "ebt": 98990815.52000001,
-        "tax": 27717428.345600005,
-        "netProfit": 71273387.1744,
+        "tax": 26727520.190400004,
+        "netProfit": 72263295.3296,
         "balanceSheet": {
-          "cash": 229209716.37439996,
+          "cash": 230199624.52959996,
           "receivables": 18547918,
           "inventory": 107075638.80000001,
           "fixedAssets": 297923570,
-          "totalAssets": 652756843.1744,
-          "equity": 412323457.1744,
+          "totalAssets": 653746751.3296,
+          "equity": 413313365.3296,
           "longTermDebt": 0,
           "currentLiabilities": 240433386,
-          "totalLiabilitiesAndEquity": 652756843.1744
+          "totalLiabilitiesAndEquity": 653746751.3296
         },
         "cashFlow": {
-          "operating": 81903869.37439996,
+          "operating": 82893777.52959996,
           "investing": 0,
           "financing": 0,
-          "net": 81903869.37439996
+          "net": 82893777.52959996
         },
         "debtorDays": {
           "techbook": 0,
@@ -2888,7 +2888,7 @@
         "interestCoverage": 0,
         "kpis": {
           "revenue": 401422600,
-          "netProfit": 71273387.1744,
+          "netProfit": 72263295.3296,
           "marketShare": {
             "techbook": 0.13388910095398662,
             "zroid": 0.14935149899583944,
@@ -3021,24 +3021,24 @@
         "depreciation": 1535965,
         "interest": 0,
         "ebt": 151322825.62,
-        "tax": 42370391.1736,
-        "netProfit": 108952434.4464,
+        "tax": 40857162.9174,
+        "netProfit": 110465662.7026,
         "balanceSheet": {
-          "cash": 378055616.4139466,
+          "cash": 380843309.6809485,
           "receivables": 18547918,
           "inventory": 93041461.8101905,
           "fixedAssets": 296387605,
-          "totalAssets": 786032601.2241371,
-          "equity": 541763985.2241372,
+          "totalAssets": 788820294.4911389,
+          "equity": 544551678.491139,
           "longTermDebt": 0,
           "currentLiabilities": 244268616,
-          "totalLiabilitiesAndEquity": 786032601.2241372
+          "totalLiabilitiesAndEquity": 788820294.491139
         },
         "cashFlow": {
-          "operating": 125664333.44639993,
+          "operating": 127177561.7026,
           "investing": 0,
           "financing": 0,
-          "net": 125664333.44639993
+          "net": 127177561.7026
         },
         "debtorDays": {
           "techbook": 0,
@@ -3049,7 +3049,7 @@
         "interestCoverage": 0,
         "kpis": {
           "revenue": 454832100,
-          "netProfit": 108952434.4464,
+          "netProfit": 110465662.7026,
           "marketShare": {
             "techbook": 0.13445722376479183,
             "zroid": 0.15475970517458554,
@@ -3180,24 +3180,24 @@
         "depreciation": 1535965,
         "interest": 0,
         "ebt": 114678362.76,
-        "tax": 32109941.572800003,
-        "netProfit": 82568421.18720001,
+        "tax": 30963157.945200004,
+        "netProfit": 83715204.8148,
         "balanceSheet": {
-          "cash": 318202393.5336001,
+          "cash": 320197103.05490005,
           "receivables": 18547918,
           "inventory": 95799855,
           "fixedAssets": 296387605,
-          "totalAssets": 728937771.5336001,
-          "equity": 484669155.53360003,
+          "totalAssets": 730932481.0549,
+          "equity": 486663865.05490005,
           "longTermDebt": 0,
           "currentLiabilities": 244268616,
-          "totalLiabilitiesAndEquity": 728937771.5336001
+          "totalLiabilitiesAndEquity": 730932481.0549
         },
         "cashFlow": {
-          "operating": 101504616.18720007,
+          "operating": 102651399.81480002,
           "investing": 0,
           "financing": 0,
-          "net": 101504616.18720007
+          "net": 102651399.81480002
         },
         "debtorDays": {
           "techbook": 0,
@@ -3208,7 +3208,7 @@
         "interestCoverage": 0,
         "kpis": {
           "revenue": 409580800,
-          "netProfit": 82568421.18720001,
+          "netProfit": 83715204.8148,
           "marketShare": {
             "techbook": 0.13341896711408233,
             "zroid": 0.14589919931563766,
@@ -3339,24 +3339,24 @@
         "depreciation": 1535965,
         "interest": 1300000,
         "ebt": 65666231.360000014,
-        "tax": 18386544.780800007,
-        "netProfit": 47279686.57920001,
+        "tax": 17729882.467200004,
+        "netProfit": 47936348.89280001,
         "balanceSheet": {
-          "cash": 304146273.176,
+          "cash": 305546641.73399997,
           "receivables": 18547918,
           "inventory": 87063426,
           "fixedAssets": 296387605,
-          "totalAssets": 706145222.176,
-          "equity": 441876606.176,
+          "totalAssets": 707545590.734,
+          "equity": 443276974.734,
           "longTermDebt": 20000000,
           "currentLiabilities": 244268616,
-          "totalLiabilitiesAndEquity": 706145222.176
+          "totalLiabilitiesAndEquity": 707545590.734
         },
         "cashFlow": {
-          "operating": 64765381.57920003,
+          "operating": 65422043.89279997,
           "investing": 0,
           "financing": 10000000,
-          "net": 74765381.57920003
+          "net": 75422043.89279997
         },
         "debtorDays": {
           "techbook": 0,
@@ -3367,7 +3367,7 @@
         "interestCoverage": 51.51248566153847,
         "kpis": {
           "revenue": 415888800,
-          "netProfit": 47279686.57920001,
+          "netProfit": 47936348.89280001,
           "marketShare": {
             "techbook": 0.14691485238964583,
             "zroid": 0.16333035419508346,
@@ -3498,24 +3498,24 @@
         "depreciation": 1535965,
         "interest": 0,
         "ebt": 126213092.48,
-        "tax": 35339665.89440001,
-        "netProfit": 90873426.58559999,
+        "tax": 34077534.96960001,
+        "netProfit": 92135557.5104,
         "balanceSheet": {
-          "cash": 338839337.96000004,
+          "cash": 341091377.03999996,
           "receivables": 18547918,
           "inventory": 93690638.80000001,
           "fixedAssets": 296387605,
-          "totalAssets": 747465499.76,
-          "equity": 503196883.76,
+          "totalAssets": 749717538.8399999,
+          "equity": 505448922.84,
           "longTermDebt": 0,
           "currentLiabilities": 244268616,
-          "totalLiabilitiesAndEquity": 747465499.76
+          "totalLiabilitiesAndEquity": 749717538.8399999
         },
         "cashFlow": {
-          "operating": 109629621.58560008,
+          "operating": 110891752.5104,
           "investing": 0,
           "financing": 0,
-          "net": 109629621.58560008
+          "net": 110891752.5104
         },
         "debtorDays": {
           "techbook": 0,
@@ -3526,7 +3526,7 @@
         "interestCoverage": 0,
         "kpis": {
           "revenue": 426073400,
-          "netProfit": 90873426.58559999,
+          "netProfit": 92135557.5104,
           "marketShare": {
             "techbook": 0.13388910095398662,
             "zroid": 0.14935149899583944,
@@ -3659,24 +3659,24 @@
         "depreciation": 1535965,
         "interest": 0,
         "ebt": 147598089.92000002,
-        "tax": 41327465.17760001,
-        "netProfit": 106270624.7424,
+        "tax": 39851484.278400004,
+        "netProfit": 107746605.64160001,
         "balanceSheet": {
-          "cash": 494210140.1563468,
+          "cash": 498473814.3225486,
           "receivables": 18547918,
           "inventory": 88528757.8101905,
           "fixedAssets": 294851640,
-          "totalAssets": 896138455.9665372,
-          "equity": 648034609.9665372,
+          "totalAssets": 900402130.1327391,
+          "equity": 652298284.1327391,
           "longTermDebt": 0,
           "currentLiabilities": 248103846,
-          "totalLiabilitiesAndEquity": 896138455.9665372
+          "totalLiabilitiesAndEquity": 900402130.1327391
         },
         "cashFlow": {
-          "operating": 116154523.74240017,
+          "operating": 117630504.64160013,
           "investing": 0,
           "financing": 0,
-          "net": 116154523.74240017
+          "net": 117630504.64160013
         },
         "debtorDays": {
           "techbook": 0,
@@ -3687,7 +3687,7 @@
         "interestCoverage": 0,
         "kpis": {
           "revenue": 436358600,
-          "netProfit": 106270624.7424,
+          "netProfit": 107746605.64160001,
           "marketShare": {
             "techbook": 0.1346662732653267,
             "zroid": 0.15574457190756585,
@@ -3818,24 +3818,24 @@
         "depreciation": 1535965,
         "interest": 0,
         "ebt": 107290527.28,
-        "tax": 30041347.638400003,
-        "netProfit": 77249179.6416,
+        "tax": 28968442.3656,
+        "netProfit": 78322084.9144,
         "balanceSheet": {
-          "cash": 407952768.1752,
+          "cash": 411020382.96930003,
           "receivables": 18547918,
           "inventory": 88669855,
           "fixedAssets": 294851640,
-          "totalAssets": 810022181.1752,
-          "equity": 561918335.1752,
+          "totalAssets": 813089795.9693,
+          "equity": 564985949.9693,
           "longTermDebt": 0,
           "currentLiabilities": 248103846,
-          "totalLiabilitiesAndEquity": 810022181.1752
+          "totalLiabilitiesAndEquity": 813089795.9693
         },
         "cashFlow": {
-          "operating": 89750374.6415999,
+          "operating": 90823279.91439998,
           "investing": 0,
           "financing": 0,
-          "net": 89750374.6415999
+          "net": 90823279.91439998
         },
         "debtorDays": {
           "techbook": 0,
@@ -3846,7 +3846,7 @@
         "interestCoverage": 0,
         "kpis": {
           "revenue": 387602400,
-          "netProfit": 77249179.6416,
+          "netProfit": 78322084.9144,
           "marketShare": {
             "techbook": 0.13341896711408233,
             "zroid": 0.14589919931563766,
@@ -3977,24 +3977,24 @@
         "depreciation": 1535965,
         "interest": 1950000,
         "ebt": 42924640,
-        "tax": 12018899.200000001,
-        "netProfit": 30905740.799999997,
+        "tax": 11589652.8,
+        "netProfit": 31334987.2,
         "balanceSheet": {
-          "cash": 349759208.9760001,
+          "cash": 351588823.934,
           "receivables": 18547918,
           "inventory": 87727426,
           "fixedAssets": 294851640,
-          "totalAssets": 750886192.9760001,
-          "equity": 472782346.976,
+          "totalAssets": 752715807.934,
+          "equity": 474611961.934,
           "longTermDebt": 30000000,
           "currentLiabilities": 248103846,
-          "totalLiabilitiesAndEquity": 750886192.9760001
+          "totalLiabilitiesAndEquity": 752715807.934
         },
         "cashFlow": {
-          "operating": 35612935.80000007,
+          "operating": 36042182.20000005,
           "investing": 0,
           "financing": 10000000,
-          "net": 45612935.80000007
+          "net": 46042182.20000005
         },
         "debtorDays": {
           "techbook": 0,
@@ -4005,7 +4005,7 @@
         "interestCoverage": 23.012635897435896,
         "kpis": {
           "revenue": 384750000,
-          "netProfit": 30905740.799999997,
+          "netProfit": 31334987.2,
           "marketShare": {
             "techbook": 0.15132132730992134,
             "zroid": 0.16805925410952546,
@@ -4136,24 +4136,24 @@
         "depreciation": 1535965,
         "interest": 0,
         "ebt": 113990776.6,
-        "tax": 31917417.448000003,
-        "netProfit": 82073359.152,
+        "tax": 30777509.682,
+        "netProfit": 83213266.918,
         "balanceSheet": {
-          "cash": 431501392.112,
+          "cash": 434893338.95799994,
           "receivables": 18547918,
           "inventory": 88473138.80000001,
           "fixedAssets": 294851640,
-          "totalAssets": 833374088.912,
-          "equity": 585270242.912,
+          "totalAssets": 836766035.7579999,
+          "equity": 588662189.758,
           "longTermDebt": 0,
           "currentLiabilities": 248103846,
-          "totalLiabilitiesAndEquity": 833374088.912
+          "totalLiabilitiesAndEquity": 836766035.758
         },
         "cashFlow": {
-          "operating": 92662054.15199995,
+          "operating": 93801961.91799998,
           "investing": 0,
           "financing": 0,
-          "net": 92662054.15199995
+          "net": 93801961.91799998
         },
         "debtorDays": {
           "techbook": 0,
@@ -4164,7 +4164,7 @@
         "interestCoverage": 0,
         "kpis": {
           "revenue": 396513000,
-          "netProfit": 82073359.152,
+          "netProfit": 83213266.918,
           "marketShare": {
             "techbook": 0.13388910095398662,
             "zroid": 0.14935149899583944,
@@ -4290,11 +4290,11 @@
         "depreciation": 1535965,
         "financeCharges": 0,
         "ebt": 191260656.60465115,
-        "taxation": 53552984,
-        "netProfit": 137707672.60465115,
-        "npMargin": 28.369872380728257,
-        "equity": 478757742.60465115,
-        "roe": 28.76353954203671,
+        "taxation": 51640377,
+        "netProfit": 139620279.60465115,
+        "npMargin": 28.763898475848354,
+        "equity": 480670349.60465115,
+        "roe": 29.04699233466098,
         "units": {
           "techbook": {
             "marketSize": 187588,
@@ -4381,11 +4381,11 @@
         "depreciation": 1535965,
         "financeCharges": 0,
         "ebt": 153737346.39999998,
-        "taxation": 43046457,
-        "netProfit": 110690889.39999998,
-        "npMargin": 25.366638108707622,
-        "equity": 451740959.4,
-        "roe": 24.503177561543023,
+        "taxation": 41509084,
+        "netProfit": 112228262.39999998,
+        "npMargin": 25.718952420576347,
+        "equity": 453278332.4,
+        "roe": 24.759238282090003,
         "units": {
           "techbook": {
             "marketSize": 187588,
@@ -4472,11 +4472,11 @@
         "depreciation": 1535965,
         "financeCharges": 650000,
         "ebt": 125717375.60000002,
-        "taxation": 35200865,
-        "netProfit": 90516510.60000002,
-        "npMargin": 19.915229533408585,
-        "equity": 431566580.6,
-        "roe": 20.97393882402951,
+        "taxation": 33943691,
+        "netProfit": 91773684.60000002,
+        "npMargin": 20.191829996765744,
+        "equity": 432823754.6,
+        "roe": 21.203476848172052,
         "units": {
           "techbook": {
             "marketSize": 187588,
@@ -4563,11 +4563,11 @@
         "depreciation": 1535965,
         "financeCharges": 0,
         "ebt": 161867860.60000002,
-        "taxation": 45323001,
-        "netProfit": 116544859.60000002,
-        "npMargin": 25.641925594432678,
-        "equity": 457594929.6,
-        "roe": 25.469001525405016,
+        "taxation": 43704322,
+        "netProfit": 118163538.60000002,
+        "npMargin": 25.998063536695646,
+        "equity": 459213608.6,
+        "roe": 25.731715347078683,
         "units": {
           "techbook": {
             "marketSize": 187588,
@@ -4656,11 +4656,11 @@
         "depreciation": 1535965,
         "financeCharges": 0,
         "ebt": 198949602.39534885,
-        "taxation": 55705889,
-        "netProfit": 143243713.39534885,
-        "npMargin": 30.71228909869548,
-        "equity": 576055264.1730859,
-        "roe": 24.866314450050535,
+        "taxation": 53716393,
+        "netProfit": 145233209.39534885,
+        "npMargin": 31.13884866535554,
+        "equity": 579319225.183888,
+        "roe": 25.069633991388567,
         "units": {
           "techbook": {
             "marketSize": 197905,
@@ -4747,11 +4747,11 @@
         "depreciation": 1535965,
         "financeCharges": 0,
         "ebt": 164787729.8,
-        "taxation": 46140564,
-        "netProfit": 118647165.80000001,
-        "npMargin": 27.756436956876723,
-        "equity": 520747900.14640003,
-        "roe": 22.783993131156986,
+        "taxation": 44492687,
+        "netProfit": 120295042.80000001,
+        "npMargin": 28.14194295489009,
+        "equity": 523243703.04010004,
+        "roe": 22.990251406958816,
         "units": {
           "techbook": {
             "marketSize": 197905,
@@ -4838,11 +4838,11 @@
         "depreciation": 1535965,
         "financeCharges": 1300000,
         "ebt": 108249968,
-        "taxation": 30309991,
-        "netProfit": 77939977,
-        "npMargin": 18.740580895662497,
-        "equity": 472536896.59679997,
-        "roe": 16.49394524773027,
+        "taxation": 29227491,
+        "netProfit": 79022477,
+        "npMargin": 19.000866818245647,
+        "equity": 474363102.8412,
+        "roe": 16.658647463661172,
         "units": {
           "techbook": {
             "marketSize": 197905,
@@ -4929,11 +4929,11 @@
         "depreciation": 1535965,
         "financeCharges": 0,
         "ebt": 170394565.8,
-        "taxation": 47710478,
-        "netProfit": 122684087.80000001,
-        "npMargin": 28.020531824215624,
-        "equity": 535007544.9744,
-        "roe": 22.931281801992238,
+        "taxation": 46006533,
+        "netProfit": 124388032.80000001,
+        "npMargin": 28.409705725700285,
+        "equity": 537701398.1296,
+        "roe": 23.13329168060286,
         "units": {
           "techbook": {
             "marketSize": 197905,
@@ -5022,11 +5022,11 @@
         "depreciation": 1535965,
         "financeCharges": 0,
         "ebt": 183705094.58370167,
-        "taxation": 51437426,
-        "netProfit": 132267668.58370167,
-        "npMargin": 31.820211299392,
-        "equity": 674031653.8078389,
-        "roe": 19.623361579011263,
+        "taxation": 49600376,
+        "netProfit": 134104718.58370167,
+        "npMargin": 32.26215844939076,
+        "equity": 678656397.0748408,
+        "roe": 19.760326309708812,
         "units": {
           "techbook": {
             "marketSize": 208790,
@@ -5113,11 +5113,11 @@
         "depreciation": 1535965,
         "financeCharges": 0,
         "ebt": 142280470.04062104,
-        "taxation": 39838532,
-        "netProfit": 102441938.04062104,
-        "npMargin": 28.154945996899848,
-        "equity": 587111093.5742211,
-        "roe": 17.44847596337755,
+        "taxation": 38415727,
+        "netProfit": 103864743.04062104,
+        "npMargin": 28.545986997346702,
+        "equity": 590528608.0955211,
+        "roe": 17.588435448637973,
         "units": {
           "techbook": {
             "marketSize": 208790,
@@ -5204,11 +5204,11 @@
         "depreciation": 1535965,
         "financeCharges": 1950000,
         "ebt": 90920356.86650032,
-        "taxation": 25457700,
-        "netProfit": 65462656.86650032,
-        "npMargin": 17.123575690032087,
-        "equity": 507339263.0425003,
-        "roe": 12.903132407675777,
+        "taxation": 24548496,
+        "netProfit": 66371860.86650032,
+        "npMargin": 17.361403243280186,
+        "equity": 509648835.60050035,
+        "roe": 13.023057491791738,
         "units": {
           "techbook": {
             "marketSize": 208790,
@@ -5295,11 +5295,11 @@
         "depreciation": 1535965,
         "financeCharges": 0,
         "ebt": 148447969.1891456,
-        "taxation": 41565431,
-        "netProfit": 106882538.1891456,
-        "npMargin": 28.596887608507547,
-        "equity": 610079421.9491456,
-        "roe": 17.519446541511936,
+        "taxation": 40080952,
+        "netProfit": 108367017.1891456,
+        "npMargin": 28.994066416565655,
+        "equity": 613815940.0291456,
+        "roe": 17.654643700520396,
         "units": {
           "techbook": {
             "marketSize": 208790,

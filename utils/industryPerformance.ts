@@ -384,7 +384,7 @@ export function computeIndustryPerformance(
     const debtInterest = forecastedLongTermDebt > 0 ? Math.round(forecastedLongTermDebt * (FINANCE_CONSTANTS?.interestRate || 0.065)) : 0;
     const finCharges = debtInterest + overdraftInterest;
     const ebt = ebitda - depr - finCharges;
-    const taxation = ebt > 0 ? Math.round(ebt * (FINANCE_CONSTANTS?.taxRate || 0.28)) : 0;
+    const taxation = ebt > 0 ? Math.round(ebt * (FINANCE_CONSTANTS?.taxRate ?? 0.27)) : 0;
 
     // 7. ALP Regional Market Opportunities (Botswana & Mozambique in Year 2; Botswana & Zen Acquisition in Year 3)
     const isALPActive = getActiveClassIsALP() || rawBotswanaEnteringCount > 0 || rawMozambiqueEnteringCount > 0 || hasZenAward || Boolean(t.history?.[period]?.alpOpportunities);

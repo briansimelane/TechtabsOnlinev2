@@ -806,7 +806,7 @@ const FinancialReports: React.FC = () => {
                                        <td className={`py-1.5 px-4 text-right ${getVarColor(forecast.ebt, actuals.ebt)}`}>{calculateVar(forecast.ebt, actuals.ebt)}</td>
                                    </tr>
                                    <tr>
-                                       <td className="py-1 px-8 text-slate-500">Less: Taxation (28%)</td>
+                                       <td className="py-1 px-8 text-slate-500">Less: Taxation (27%)</td>
                                        <td className="py-1 px-4 text-right">{formatCurrency(forecast.tax)}</td>
                                        <td className="py-1 px-4 text-right text-slate-400">{formatCurrency(actuals.tax)}</td>
                                        <td className={`py-1 px-4 text-right ${getVarColor(forecast.tax, actuals.tax, true)}`}>{calculateVar(forecast.tax, actuals.tax)}</td>

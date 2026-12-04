@@ -271,4 +271,23 @@ console.log('--- Running Financial Fixes & Balance Sheet Integrity Tests ---');
   console.log('✅ Test 11 Passed: Unified training costs & shared CSAT/ESAT forecast verified');
 }
 
+// Test 12: South African corporate tax rate is 27% across engine, industry performance, and forecast
+{
+  assert.strictEqual(FINANCE_CONSTANTS.taxRate, 0.27, 'FINANCE_CONSTANTS.taxRate must be 0.27 (27%)');
+  const team = makeTeam();
+  const decs = makeDecisions();
+  team.draftDecisions = decs;
+
+  const ind = computeIndustryPerformance([team], 1)[0];
+  const turn = processTurn(team, decs, []);
+  const fcst = computeFinancialForecast(team, decs, { balanceSheet: YEAR_0_RECORD.balanceSheet });
+
+  assert.ok(turn.periodRecord.ebt > 0, 'EBT must be positive for tax test');
+  assert.strictEqual(ind.taxation, Math.round(ind.ebt * 0.27), 'Industry performance tax must be 27% of EBT');
+  assert.ok(Math.abs(turn.periodRecord.tax - turn.periodRecord.ebt * 0.27) < 0.01, 'Engine tax must be 27% of EBT');
+  assert.ok(Math.abs(fcst.tax - fcst.ebt * 0.27) < 0.01, 'Forecast tax must be 27% of EBT');
+  assert.ok(Math.abs(fcst.netProfit - (fcst.ebt - fcst.tax)) < 0.01, 'Forecast Net Profit must equal EBT - 27% Tax');
+  console.log('✅ Test 12 Passed: South African corporate tax rate is 27% across engine, industry performance, and forecast');
+}
+
 console.log('🎉 All Financial Fixes & Balance Sheet Integrity tests passed successfully!');
